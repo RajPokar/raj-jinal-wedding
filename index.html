@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>શુભ વિવાહ નિમંત્રણ | ચિ. રાજ અને ચિ. જીનલ</title>
+
+    <!-- Open Graph Meta Tags for rich WhatsApp Link Previews -->
+    <meta property="og:title" content="શુભ વિવાહ નિમંત્રણ | ચિ. રાજ અને ચિ. જીનલ">
+    <meta property="og:description" content="ગુરુવાર, ૧૧ ફેબ્રુઆરી ૨૦૨૭ — આપશ્રીને સહપરિવાર પધારવા સસ્નેહ નિમંત્રણ. લિ. પોકાર પરિવાર (નાશિક)">
+    <meta property="og:type" content="website">
+
+    <!-- Google Fonts: Noto Serif Gujarati & Noto Sans Gujarati -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@300;400;500;600;700&family=Noto+Serif+Gujarati:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Theme Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FDF8F0',
+                        cream: '#F7EFE0',
+                        maroon: {
+                            DEFAULT: '#7A1C1C',
+                            dark: '#581111',
+                            light: '#9A2B2B',
+                        },
+                        gold: {
+                            DEFAULT: '#C59B27',
+                            light: '#E3C565',
+                            dark: '#9E7918',
+                        },
+                        marigold: '#D97706',
+                    },
+                    fontFamily: {
+                        serifGu: ['"Noto Serif Gujarati"', 'serif'],
+                        sansGu: ['"Noto Sans Gujarati"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth scrolling and subtle background texture */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #F4EBD9;
+            background-image: radial-gradient(#C59B27 0.45px, transparent 0.45px), radial-gradient(#C59B27 0.45px, #F4EBD9 0.45px);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+            font-family: 'Noto Sans Gujarati', sans-serif;
+            color: #3D1A1A;
+        }
+
+        /* Double royal gold border frame */
+        .royal-frame {
+            position: relative;
+            box-shadow: 0 20px 50px rgba(88, 17, 17, 0.18), 0 0 0 1px rgba(197, 155, 39, 0.35);
+        }
+
+        .inner-gold-border {
+            border: 1.5px solid rgba(197, 155, 39, 0.55);
+            box-shadow: inset 0 0 0 4px #FDF8F0, inset 0 0 0 5px rgba(197, 155, 39, 0.3);
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Subtle shimmer for gold divider */
+        .gold-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #C59B27, #E8A838, #C59B27, transparent);
+        }
+
+        /* Gentle floating animation for sacred ornament */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+        .float-slow {
+            animation: gentleFloat 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center py-0 sm:py-6 px-0 sm:px-4 antialiased">
+
+    <!-- Discreet Demo Preview Bar (Only shown when NO ?id= parameter is in the URL) -->
+    <div id="demoBar" class="hidden w-full max-w-[540px] mb-2 sm:mb-3 px-3 py-2 bg-maroon-dark/95 text-ivory sm:rounded-2xl shadow-md border border-gold/50 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-semibold text-gold-light">Preview Guest ID (Demo Only):</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" data-demo-id="101" class="demo-btn px-2 py-1 rounded-lg bg-ivory/15 hover:bg-gold hover:text-maroon-dark transition-colors">ID 101 (સહપરિવાર)</button>
+                <button type="button" data-demo-id="102" class="demo-btn px-2 py-1 rounded-lg bg-ivory/15 hover:bg-gold hover:text-maroon-dark transition-colors">ID 102 (આપ બંને)</button>
+                <button type="button" data-demo-id="103" class="demo-btn px-2 py-1 rounded-lg bg-ivory/15 hover:bg-gold hover:text-maroon-dark transition-colors">ID 103 (સહપરિવાર)</button>
+                <button type="button" id="hideDemoBarBtn" class="px-2 py-1 rounded-lg bg-maroon hover:bg-maroon-light border border-gold/40 text-gold-light transition-colors">Hide</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Mobile-First Container (max-width 540px) -->
+    <main class="w-full max-w-[540px] bg-ivory royal-frame sm:rounded-3xl overflow-hidden relative">
+
+        <!-- Decorative Outer Padding & Inner Gold Frame -->
+        <div class="p-3 sm:p-4 pb-0 sm:pb-0">
+            <div class="inner-gold-border rounded-2xl p-4 sm:p-6 relative overflow-hidden bg-ivory">
+
+                <!-- Subtle Corner Mandala Ornaments (SVG) -->
+                <svg class="absolute top-0 left-0 w-16 h-16 text-gold/30 pointer-events-none" viewBox="0 0 100 100" fill="none">
+                    <path d="M0 0 L100 0 C55 5 5 55 0 100 Z" fill="currentColor" opacity="0.18"/>
+                    <path d="M8 8 C35 8 52 25 52 52 M8 8 C8 35 25 52 52 52" stroke="currentColor" stroke-width="1.2"/>
+                    <circle cx="24" cy="24" r="5" stroke="currentColor" stroke-width="1.2"/>
+                </svg>
+                <svg class="absolute top-0 right-0 w-16 h-16 text-gold/30 pointer-events-none transform scale-x-[-1]" viewBox="0 0 100 100" fill="none">
+                    <path d="M0 0 L100 0 C55 5 5 55 0 100 Z" fill="currentColor" opacity="0.18"/>
+                    <path d="M8 8 C35 8 52 25 52 52 M8 8 C8 35 25 52 52 52" stroke="currentColor" stroke-width="1.2"/>
+                    <circle cx="24" cy="24" r="5" stroke="currentColor" stroke-width="1.2"/>
+                </svg>
+
+                <!-- 1. TOP SACRED HEADER -->
+                <header class="pt-1 pb-4 relative z-10 text-center">
+                    <div class="flex items-center justify-between gap-2 text-[11px] sm:text-xs font-serifGu font-bold text-maroon tracking-wide">
+                        <!-- Left: Swastik + Ganeshay Namah -->
+                        <div class="flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-gold-dark shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3c-2 0-3 1.5-2.5 3.5h5C15 4.5 14 3 12 3z"/>
+                                <path d="M8.5 7.5h7l-1 2.5h-5l-1-2.5z"/>
+                                <path d="M9.5 10c-3 1.5-3.5 6.5-1 9.5 1.5 1.5 5.5 1.5 7 0 2.5-3 2-8-1-9.5"/>
+                                <circle cx="12" cy="15" r="1" fill="currentColor" stroke="none"/>
+                            </svg>
+                            <span>|| શ્રી ગણેશાય નમઃ ||</span>
+                        </div>
+                        <!-- Right: Umiya Matay Namah + Kalash -->
+                        <div class="flex items-center gap-1.5">
+                            <span>|| શ્રી ઉમિયા માતાય નમઃ ||</span>
+                            <svg class="w-4 h-4 text-gold-dark shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                <path d="M12 3v18M3 12h18M12 3h6M12 21H6M3 12V6M21 12v6"/>
+                                <circle cx="7.5" cy="7.5" r="1" fill="currentColor" stroke="none"/>
+                                <circle cx="16.5" cy="7.5" r="1" fill="currentColor" stroke="none"/>
+                                <circle cx="7.5" cy="16.5" r="1" fill="currentColor" stroke="none"/>
+                                <circle cx="16.5" cy="16.5" r="1" fill="currentColor" stroke="none"/>
+                            </svg>
+                            
+                        </div>
+                    </div>
+
+                    <!-- Devotional Verse -->
+                    <p class="mt-3.5 px-2 text-xs sm:text-[13px] font-serifGu font-semibold text-maroon/90 leading-relaxed">
+                        રાખી તુજમાં વિશ્વાસ, શુભ કાર્ય આરંભુ છું, <br> પાર પાડજો માં ઉમિયા એવું હું તમને યાચું છું.
+                    </p>
+                </header>
+
+                <div class="gold-divider mb-5"></div>
+
+                <!-- 2. PERSONALIZED INVITEE LINE (Dynamic via ?id=) -->
+                <section class="mb-5 relative z-10 reveal visible">
+                    <div class="flex items-baseline gap-2 bg-cream/60 px-3.5 py-2.5 rounded-xl border border-gold/35">
+                        <span class="font-serifGu text-sm sm:text-base font-bold text-maroon shrink-0">સ્નેહી શ્રી,</span>
+                        <span id="inviteeName" class="flex-1 font-serifGu text-base sm:text-lg font-bold text-maroon-dark border-b-2 border-dotted border-gold pb-0.5 pl-1">
+                            પંકજ પ્રવિણ પોકાર
+                        </span>
+                    </div>
+                </section>
+
+                <!-- 3. MAIN TRADITIONAL INVITATION FLOW -->
+                <section class="text-center relative z-10 reveal visible space-y-4">
+                    <!-- Opening Text (Groom Side) -->
+                    <p class="text-[13px] sm:text-sm font-serifGu text-gray-800 leading-7 px-1">
+                        સહર્ષ જણાવવાનું કે કુળદેવી શ્રી ઉમિયામાતાજીની અસીમ કૃપાથી તેમજ વડિલશ્રીઓના આશિર્વાદથી ગામ
+                        <span class="font-semibold text-maroon">મંગવાણા</span> હાલ <span class="font-semibold text-maroon">નાશિક</span> નિવાસી
+                        <span class="font-semibold text-maroon">અ.સૌ. ગૌરીબેન તથા શ્રી પ્રવિણભાઈ ખીમજી પોકાર</span> ના સુપુત્ર
+                    </p>
+
+                    <!-- Prominent Couple Highlight Block (Stacked 3 Centered Lines) -->
+                    <div class="py-4 px-3 sm:px-6 bg-gradient-to-r from-transparent via-cream to-transparent border-y border-gold/40 my-2">
+                        <div class="flex items-center justify-center sm:justify-between gap-4">
+
+                            <!-- Left Traditional Motif -->
+                            <svg class="w-6 h-6 text-gold-dark shrink-0 hidden sm:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="#E8A838" fill-opacity="0.25"/>
+                            </svg>
+
+                            <!-- Center Stacked Couple Names -->
+                            <div class="flex flex-col items-center justify-center space-y-1.5 text-center">
+                                <!-- Line 1: Groom Name -->
+                                <div class="font-serifGu text-3xl sm:text-4xl font-extrabold text-maroon tracking-wide">
+                                    ચિ. રાજ
+                                </div>
+                                <!-- Line 2: Connector -->
+                                <div class="flex items-center justify-center gap-2 py-0.5">
+                                    <span class="w-8 h-[1px] bg-gold/60"></span>
+                                    <span class="font-serifGu text-sm sm:text-base font-semibold italic text-gold-dark">નાં શુભ લગ્ન</span>
+                                    <span class="w-8 h-[1px] bg-gold/60"></span>
+                                </div>
+                                <!-- Line 3: Bride Name -->
+                                <div class="font-serifGu text-3xl sm:text-4xl font-extrabold text-maroon tracking-wide">
+                                    ચિ. જીનલ
+                                </div>
+                            </div>
+
+                            <!-- Right Traditional Motif -->
+                            <svg class="w-6 h-6 text-gold-dark shrink-0 hidden sm:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="#E8A838" fill-opacity="0.25"/>
+                            </svg>
+
+                        </div>
+                    </div>
+
+                    <!-- Continuation Text (Bride Side + Wedding Date/Tithi + Dynamic Member Count) -->
+                    <p class="text-[13px] sm:text-sm font-serifGu text-gray-800 leading-7 px-1">
+                        ગામ <span class="font-semibold text-maroon">વડવા કાંયા</span> હાલ <span class="font-semibold text-maroon">નાગપુર</span> નિવાસી
+                        <span class="font-semibold text-maroon">અ.સૌ. જયશ્રીબેન તથા શ્રી ચંદુલાલ પ્રેમજી ઠાકરાણી</span> ની સુપુત્રી સાથે
+                        સંવત ૨૦૮૩ ના મહા સુદ ૫ (વસંત પંચમી) ને ગુરુવાર <span class="font-bold text-maroon">તા. ૧૧/૦૨/૨૦૨૭</span> ના શુભ દિને આપશ્રી
+                        <span id="dynamicMemberText" class="font-bold text-maroon bg-marigold/15 px-1.5 py-0.5 rounded">સહપરિવાર</span>
+                        આશિર્વાદ આપવા પધારી શોભામાં અભિવૃદ્ધિ કરશોજી.
+                    </p>
+                </section>
+
+                <div class="gold-divider my-6"></div>
+
+                <!-- 4. શુભ પ્રસંગો (3-DAY EVENT SCHEDULE) — ABOVE COUNTDOWN -->
+                <section class="reveal">
+                    <div class="text-center mb-4">
+                        <h2 class="font-serifGu text-xl font-bold text-maroon">❀ શુભ પ્રસંગો ❀</h2>
+                    </div>
+
+                    <!-- Day 1: Tuesday, 09-02-2027 (7 Events) -->
+                    <div class="mb-4 bg-cream/60 border border-gold/40 rounded-2xl p-3.5 shadow-sm">
+                        <div class="inline-block bg-maroon text-ivory text-xs sm:text-sm font-serifGu font-semibold px-3.5 py-1 rounded-full mb-3 shadow-sm">
+                            મંગળવાર, તા. ૦૯-૦૨-૨૦૨૭
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between bg-white/90 border border-gold/30 rounded-xl px-3.5 py-2 shadow-sm">
+                                <span class="font-serifGu text-sm sm:text-base font-bold text-maroon">ગણેશ સ્થાપના</span>
+                                <span class="text-xs sm:text-sm font-medium text-gray-700">સવારે ૫:૩૦ કલાકે</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-white/90 border border-gold/30 rounded-xl px-3.5 py-2 shadow-sm">
+                                <span class="font-serifGu text-sm sm:text-base font-bold text-maroon">માંડવા</span>
+                                <span class="text-xs sm:text-sm font-medium text-gray-700">સવારે ૮:૦૦ કલાકે</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-white/90 border border-gold/30 rounded-xl px-3.5 py-2 shadow-sm">
+                                <span class="font-serifGu text-sm sm:text-base font-bold text-maroon">મામેરુ</span>
+                                <span class="text-xs sm:text-sm font-medium text-gray-700">સવારે ૯:૩૦ કલાકે</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-white/90 border border-gold/30 rounded-xl px-3.5 py-2 shadow-sm">
+                                <span class="font-serifGu text-sm sm:text-base font-bold text-maroon">ભોજન</span>
+                                <span class="text-xs sm:text-sm font-medium text-gray-700">બપોરે ૧૨:૦૦ કલાકે</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-white/90 border border-gold/30 rounded-xl px-3.5 py-2 shadow-sm">
+                                <span class="font-serifGu text-sm sm:text-base font-bold text-maroon">વરધ</span>
+                                <span class="text-xs sm:text-sm font-medium text-gray-700">સાંજે ૪:૦૦ કલાકે</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-white/90 border border-gold/30 rounded-xl px-3.5 py-2 shadow-sm">
+                                <span class="font-serifGu text-sm sm:text-base font-bold text-maroon">રાસગરબા</span>
+                                <span class="text-xs sm:text-sm font-medium text-gray-700">સાંજે ૫:૩૦ કલાકે</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-white/90 border border-gold/30 rounded-xl px-3.5 py-2 shadow-sm">
+                                <span class="font-serifGu text-sm sm:text-base font-bold text-maroon">ભોજન</span>
+                                <span class="text-xs sm:text-sm font-medium text-gray-700">સાંજે ૭:૩૦ કલાકે</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Day 2: Wednesday, 10-02-2027 (1 Event) -->
+                    <div class="mb-4 bg-cream/60 border border-gold/40 rounded-2xl p-3.5 shadow-sm">
+                        <div class="inline-block bg-maroon text-ivory text-xs sm:text-sm font-serifGu font-semibold px-3.5 py-1 rounded-full mb-3 shadow-sm">
+                            બુધવાર, તા. ૧૦-૦૨-૨૦૨૭
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between bg-white/90 border border-gold/30 rounded-xl px-3.5 py-2 shadow-sm">
+                                <span class="font-serifGu text-sm sm:text-base font-bold text-maroon">જાન પ્રસ્થાન</span>
+                                <span class="text-xs sm:text-sm font-medium text-gray-700">સવારે ૪:૦૦ કલાકે</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Day 3: Thursday, 11-02-2027 (2 Events) -->
+                    <div class="mb-5 bg-cream/75 border border-gold/55 rounded-2xl p-3.5 shadow-sm">
+                        <div class="inline-block bg-maroon text-ivory text-xs sm:text-sm font-serifGu font-semibold px-3.5 py-1 rounded-full mb-3 shadow-sm">
+                            ગુરુવાર, તા. ૧૧-૦૨-૨૦૨૭
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between bg-white/95 border border-gold/35 rounded-xl px-3.5 py-2 shadow-sm">
+                                <span class="font-serifGu text-sm sm:text-base font-bold text-maroon">જાન સામૈયું</span>
+                                <span class="text-xs sm:text-sm font-medium text-gray-700">...</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-white/95 border border-gold/35 rounded-xl px-3.5 py-2 shadow-sm">
+                                <span class="font-serifGu text-sm sm:text-base font-bold text-maroon">હસ્તમેળાપ</span>
+                                <span class="text-xs sm:text-sm font-semibold text-maroon">...</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="gold-divider my-6"></div>
+
+                <!-- 5. રૂડું મામેરું શોભાવશે -->
+                <section class="text-center reveal">
+                    <div class="mb-5">
+                        <h2 class="font-serifGu text-base sm:text-lg font-bold text-maroon mb-3">❀ રૂડું મામેરું શોભાવશે ❀</h2>
+                        <p class="font-serifGu text-base sm:text-lg font-bold text-maroon mb-3">નાકરાણી પરિવાર, ગામ લક્ષ્મીપર - તરા, હાલે - ભુજ.</p>
+                        <div class="grid grid-cols-2 gap-x-3 gap-y-2 text-xs sm:text-[13px] font-serifGu text-gray-800 bg-cream/55 border border-gold/30 rounded-xl p-3.5">
+                            <p>નાની માં ગં. સ્વ. દેવકાબેન ધનજીભાઈ નાકરાણી</p>
+                            <p>નાના બાપા સ્વ. ધનજીભાઈ રાજા નાકરાણી</p>
+                            <p class="col-span-2 text-center">મામા સ્વ. દેવેન્દ્ર ધનજીભાઈ નાકરાણી</p>
+                            <p>મામા શ્રી મનસુખભાઈ ધનજીભાઈ નાકરાણી</p>
+                            <p>મામી શ્રીમતી વિમળાબેન મનસુખભાઈ નાકરાણી</p>
+                            <p class="col-span-2 text-center">અને સમસ્ત નાકરાણી પરિવાર</p>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="gold-divider my-6"></div>
+
+                <!-- 6. સ્વાગતોત્સુક -->
+                <section class="text-center reveal">
+                    <div class="mb-5">
+                        <h2 class="font-serifGu text-base sm:text-lg font-bold text-maroon mb-3">❀ સ્વાગતોત્સુક ❀</h2>
+                        <div class="grid grid-cols-2 gap-x-3 gap-y-2 text-xs sm:text-[13px] font-serifGu text-gray-800 bg-cream/55 border border-gold/30 rounded-xl p-3.5">
+                            <p>શ્રી પ્રવીણ ખીમજી પોકાર</p>
+                            <p>અ.સૌ. ગૌરીબેન પ્રવીણભાઈ પોકાર</p>
+                            <p>શ્રી પંકજ પ્રવીણભાઈ પોકાર</p>
+                            <p>અ.સૌ. મયુરીબેન પંકજભાઈ પોકાર</p>
+                            <p>શ્રી મયંક પ્રવીણભાઈ પોકાર</p>
+                            <p>દીર્ઘ પંકજ પોકાર</p>
+                            <p class="col-span-2 text-center">અને સમસ્ત પોકાર પરિવાર</p>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="gold-divider my-6"></div>
+
+                <!-- 7. સ્થળ (VENUES & GOOGLE MAPS) -->
+                <section class="reveal">
+                    <div class="text-center mb-4">
+                        <h2 class="font-serifGu text-xl font-bold text-maroon">❀ શુભ સ્થળ ❀</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <!-- Home Address Card -->
+                        <div class="bg-cream/85 border border-gold/45 rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+                            <div class="flex items-start gap-2.5">
+                                <div class="w-8 h-8 rounded-full bg-maroon text-ivory flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11v10a1 1 0 01-1 1h-3m-6 0v-6h6v6"/>
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-serifGu text-sm sm:text-base font-bold text-maroon">નિવાસ સ્થાન</h3>
+                                    <p class="text-xs text-gray-700 mt-1 leading-relaxed">
+                                        A 603 & 604, અક્ષરનેસ્ટ, શ્રીરામ નગર, ઔદુંબર લોન્સ ની સામે, રાસબિહારી-મેરી રોડ લિંક રોડ, પંચવટી, નાશિક, મહારાષ્ટ્ર - ૪૨૨૦૦૩
+                                    </p>
+                                </div>
+                            </div>
+                            <a href="https://maps.app.goo.gl/vwV9zXALi874hTXe7" target="_blank" rel="noopener noreferrer"
+                               class="mt-3 inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-maroon bg-white hover:bg-maroon hover:text-ivory border border-maroon/30 px-3 py-2 rounded-lg transition-colors w-full">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                                Google Maps પર જુઓ
+                            </a>
+                        </div>
+
+                        <!-- Wedding Venue Card -->
+                        <div class="bg-cream/85 border border-gold/45 rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+                            <div class="flex items-start gap-2.5">
+                                <div class="w-8 h-8 rounded-full bg-maroon text-ivory flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5"/>
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-serifGu text-sm sm:text-base font-bold text-maroon">અવસર નું આંગણું</h3>
+                                    <p class="text-xs text-gray-700 mt-1 leading-relaxed">
+                                        અભિષેક ઈડન ગાર્ડન, ગ્લોબલ ઈન્ટરનેશન સ્કૂલ ની સામે, ધકામ્બે, નાશિક, મહારાષ્ટ્ર - ૪૨૨૦૦૪.
+                                    </p>
+                                </div>
+                            </div>
+                            <a href="https://maps.app.goo.gl/5vEWm1eFRcCEecuB9?g_st=ac" target="_blank" rel="noopener noreferrer"
+                               class="mt-3 inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-maroon bg-white hover:bg-maroon hover:text-ivory border border-maroon/30 px-3 py-2 rounded-lg transition-colors w-full">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                                Google Maps પર જુઓ
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="gold-divider my-6"></div>
+
+                <!-- 8. LIVE GUJARATI COUNTDOWN TIMER -->
+                <section class="text-center reveal">
+                    <h2 class="font-serifGu text-base sm:text-lg font-bold text-maroon mb-3.5">શુભ લગ્ન ને બાકી સમય</h2>
+                    <div id="countdownGrid" class="grid grid-cols-4 gap-2">
+                        <div class="bg-cream/90 border border-gold/50 rounded-xl py-2.5 px-1 shadow-sm">
+                            <div id="cd-days" class="font-serifGu text-2xl sm:text-3xl font-bold text-maroon">૦૦</div>
+                            <div class="text-[11px] sm:text-xs text-gold-dark font-medium mt-0.5">દિવસ</div>
+                        </div>
+                        <div class="bg-cream/90 border border-gold/50 rounded-xl py-2.5 px-1 shadow-sm">
+                            <div id="cd-hours" class="font-serifGu text-2xl sm:text-3xl font-bold text-maroon">૦૦</div>
+                            <div class="text-[11px] sm:text-xs text-gold-dark font-medium mt-0.5">કલાક</div>
+                        </div>
+                        <div class="bg-cream/90 border border-gold/50 rounded-xl py-2.5 px-1 shadow-sm">
+                            <div id="cd-minutes" class="font-serifGu text-2xl sm:text-3xl font-bold text-maroon">૦૦</div>
+                            <div class="text-[11px] sm:text-xs text-gold-dark font-medium mt-0.5">મિનિટ</div>
+                        </div>
+                        <div class="bg-cream/90 border border-gold/50 rounded-xl py-2.5 px-1 shadow-sm">
+                            <div id="cd-seconds" class="font-serifGu text-2xl sm:text-3xl font-bold text-maroon">૦૦</div>
+                            <div class="text-[11px] sm:text-xs text-gold-dark font-medium mt-0.5">સેકન્ડ</div>
+                        </div>
+                    </div>
+                    <p id="countdownDoneMsg" class="hidden mt-3 text-sm font-semibold text-maroon bg-marigold/15 py-2 px-4 rounded-xl">
+                        શુભ વિવાહ પ્રસંગનો મંગલ પ્રારંભ થઈ ચૂક્યો છે!
+                    </p>
+                </section>
+
+                <div class="gold-divider my-6"></div>
+
+                <!-- 9. ADD TO CALENDAR BUTTON -->
+                <section class="reveal">
+                    <button id="addToCalendarBtn" type="button"
+                            class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-gold-dark via-gold to-gold-dark hover:brightness-105 text-white font-semibold text-sm py-3 px-4 rounded-xl shadow-md transition-all active:scale-[0.98]">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        <span>કેલેન્ડરમાં ઉમેરો (૧૧ ફેબ્રુઆરી ૨૦૨૭)</span>
+                    </button>
+                </section>
+                
+                <div class="gold-divider my-6"></div>
+
+                <!-- 10. TRADITIONAL CLOSING FOOTER -->
+                <section class="text-center reveal">
+                    <footer class="pt-2 pb-3">
+                        <p class="font-serifGu text-lg sm:text-xl font-bold text-maroon tracking-wide">
+                            સમસ્ત પોકાર પરિવાર
+                        </p>
+                        <p class="font-serifGu text-base sm:text-lg font-semibold text-gold-dark mt-1">
+                            ના જય લક્ષ્મીનારાયણ
+                        </p>
+                    </footer>
+                </section>
+
+            </div>
+        </div>
+
+        <!-- Traditional Decorative Floral / Lotus Bottom Border -->
+        <div class="w-full h-10 bg-maroon-dark/95 border-t-2 border-gold flex items-center justify-around px-2 overflow-hidden mt-3">
+            <svg class="w-6 h-6 text-gold-light" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-1.5 3-4 5-4 8a4 4 0 008 0c0-3-2.5-5-4-8zm-6.5 5c-.5 2.5.5 5.5 2.5 7 1-2 .5-5-2.5-7zm13 0c-3 2-3.5 5-2.5 7 2-1.5 3-4.5 2.5-7zM4 17c2.5 1.5 5.5 2 8 2s5.5-.5 8-2c-2.5-.5-5.5 0-8 0s-5.5-.5-8 0z"/></svg>
+            <span class="text-gold text-xs">✦</span>
+            <svg class="w-6 h-6 text-gold-light" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-1.5 3-4 5-4 8a4 4 0 008 0c0-3-2.5-5-4-8zm-6.5 5c-.5 2.5.5 5.5 2.5 7 1-2 .5-5-2.5-7zm13 0c-3 2-3.5 5-2.5 7 2-1.5 3-4.5 2.5-7zM4 17c2.5 1.5 5.5 2 8 2s5.5-.5 8-2c-2.5-.5-5.5 0-8 0s-5.5-.5-8 0z"/></svg>
+            <span class="text-gold text-xs">✦</span>
+            <svg class="w-6 h-6 text-gold-light" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-1.5 3-4 5-4 8a4 4 0 008 0c0-3-2.5-5-4-8zm-6.5 5c-.5 2.5.5 5.5 2.5 7 1-2 .5-5-2.5-7zm13 0c-3 2-3.5 5-2.5 7 2-1.5 3-4.5 2.5-7zM4 17c2.5 1.5 5.5 2 8 2s5.5-.5 8-2c-2.5-.5-5.5 0-8 0s-5.5-.5-8 0z"/></svg>
+            <span class="text-gold text-xs">✦</span>
+            <svg class="w-6 h-6 text-gold-light" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-1.5 3-4 5-4 8a4 4 0 008 0c0-3-2.5-5-4-8zm-6.5 5c-.5 2.5.5 5.5 2.5 7 1-2 .5-5-2.5-7zm13 0c-3 2-3.5 5-2.5 7 2-1.5 3-4.5 2.5-7zM4 17c2.5 1.5 5.5 2 8 2s5.5-.5 8-2c-2.5-.5-5.5 0-8 0s-5.5-.5-8 0z"/></svg>
+            <span class="text-gold text-xs">✦</span>
+            <svg class="w-6 h-6 text-gold-light" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-1.5 3-4 5-4 8a4 4 0 008 0c0-3-2.5-5-4-8zm-6.5 5c-.5 2.5.5 5.5 2.5 7 1-2 .5-5-2.5-7zm13 0c-3 2-3.5 5-2.5 7 2-1.5 3-4.5 2.5-7zM4 17c2.5 1.5 5.5 2 8 2s5.5-.5 8-2c-2.5-.5-5.5 0-8 0s-5.5-.5-8 0z"/></svg>
+        </div>
+    </main>
+
+    <script>
+        // =========================================================================
+        // OPTION 1: GOOGLE SHEETS LIVE CSV INTEGRATION
+        // 1. In Google Sheets: File -> Share -> Publish to the web
+        // 2. Select your "Guests" tab & choose "Comma-separated values (.csv)"
+        // 3. Paste the published CSV URL inside the quotes below:
+        // =========================================================================
+        const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYIrbnydop0BAHWRCjRAXtiu_s95_78QaZKU8xiUQN4HWo9oy9QIo_nHXIMmo8gnsoE2G3OvDSyXHm/pub?gid=0&single=true&output=csv";
+
+        // Fallback Guest List (used if SHEET_CSV_URL is empty or fails to load)
+        // Format: "ID": { name: "Guest Name in Gujarati", members: "સહપરિવાર" or "આપ બંને" }
+        // Example URL: https://yourinvite.com/?id=101
+        const GUEST_LIST = {
+            "101": { name: "પંકજ પ્રવિણ પોકાર", members: "સહપરિવાર" },
+            "102": { name: "રમેશભાઈ પટેલ", members: "આપ બંને" },
+            "103": { name: "મહેશભાઈ શાહ", members: "સહપરિવાર" }
+        };
+
+        /**
+         * Clean CSV row parser that handles quoted fields containing commas.
+         * Expects columns: [0] ID, [1] Guest Name, [2] Members
+         */
+        function parseCSVToGuestMap(csvText) {
+            const guestMap = {};
+            const lines = csvText.split(/\r?\n/).filter(line => line.trim() !== "");
+
+            // Skip header row (index 0)
+            for (let i = 1; i < lines.length; i++) {
+                const row = [];
+                let current = "";
+                let inQuotes = false;
+
+                for (let j = 0; j < lines[i].length; j++) {
+                    const char = lines[i][j];
+                    if (char === '"') {
+                        if (inQuotes && lines[i][j + 1] === '"') {
+                            current += '"';
+                            j++;
+                        } else {
+                            inQuotes = !inQuotes;
+                        }
+                    } else if (char === ',' && !inQuotes) {
+                        row.push(current.trim());
+                        current = "";
+                    } else {
+                        current += char;
+                    }
+                }
+                row.push(current.trim());
+
+                const id = row[0];
+                const name = row[1];
+                const members = row[2] || "સહપરિવાર";
+
+                if (id && name) {
+                    guestMap[id] = { name, members };
+                }
+            }
+            return guestMap;
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            // 1. Convert English digits to Gujarati digits
+            const guDigits = ['૦', '૧', '૨', '૩', '૪', '૫', '૬', '૭', '૮', '૯'];
+            function toGujaratiNum(num) {
+                return String(num).padStart(2, '0').replace(/\d/g, d => guDigits[d]);
+            }
+
+            // 2. Render Guest Details by ID (Live Google Sheet CSV with Local Fallback)
+            const inviteeNameEl = document.getElementById('inviteeName');
+            const dynamicMemberEl = document.getElementById('dynamicMemberText');
+            const demoBarEl = document.getElementById('demoBar');
+
+            let activeGuestMap = { ...GUEST_LIST };
+
+            // If a published Google Sheets CSV URL is configured, fetch live guest data
+            if (SHEET_CSV_URL && SHEET_CSV_URL.trim() !== "") {
+                try {
+                    const response = await fetch(SHEET_CSV_URL.trim());
+                    if (response.ok) {
+                        const csvText = await response.text();
+                        const parsedGuests = parseCSVToGuestMap(csvText);
+                        if (Object.keys(parsedGuests).length > 0) {
+                            activeGuestMap = { ...activeGuestMap, ...parsedGuests };
+                        }
+                    }
+                } catch (err) {
+                    console.warn('Could not load live Google Sheet CSV, using fallback GUEST_LIST:', err);
+                }
+            }
+
+            function applyGuest(guestId) {
+                const guest = (guestId && activeGuestMap[guestId])
+                    ? activeGuestMap[guestId]
+                    : (activeGuestMap["101"] || GUEST_LIST["101"]);
+                inviteeNameEl.textContent = guest.name;
+                dynamicMemberEl.textContent = guest.members;
+            }
+
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const urlId = params.get('id');
+
+                if (urlId && activeGuestMap[urlId.trim()]) {
+                    // Real guest link opened: apply guest and keep demo bar completely hidden
+                    applyGuest(urlId.trim());
+                } else {
+                    // No ?id= in URL: default to ID "101" and display discreet Demo Preview Bar
+                    applyGuest("101");
+                    demoBarEl.classList.remove('hidden');
+                }
+            } catch (err) {
+                console.error('Error reading guest ID:', err);
+                applyGuest("101");
+            }
+
+            // Demo Bar Button Listeners
+            document.querySelectorAll('.demo-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const demoId = btn.getAttribute('data-demo-id');
+                    applyGuest(demoId);
+                });
+            });
+
+            document.getElementById('hideDemoBarBtn').addEventListener('click', () => {
+                demoBarEl.classList.add('hidden');
+            });
+
+            // 3. Live Countdown Timer to Feb 11, 2027, 12:00 AM IST
+            const targetDate = new Date('2027-02-11T00:00:00+05:30').getTime();
+            const daysEl = document.getElementById('cd-days');
+            const hoursEl = document.getElementById('cd-hours');
+            const minsEl = document.getElementById('cd-minutes');
+            const secsEl = document.getElementById('cd-seconds');
+            const doneMsg = document.getElementById('countdownDoneMsg');
+
+            function updateCountdown() {
+                const now = Date.now();
+                const diff = targetDate - now;
+
+                if (diff <= 0) {
+                    daysEl.textContent = '૦૦';
+                    hoursEl.textContent = '૦૦';
+                    minsEl.textContent = '૦૦';
+                    secsEl.textContent = '૦૦';
+                    doneMsg.classList.remove('hidden');
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                daysEl.textContent = toGujaratiNum(days);
+                hoursEl.textContent = toGujaratiNum(hours);
+                minsEl.textContent = toGujaratiNum(minutes);
+                secsEl.textContent = toGujaratiNum(seconds);
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+            // 4. Scroll Reveal Animation
+            const revealElements = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+
+                revealElements.forEach(el => observer.observe(el));
+            } else {
+                revealElements.forEach(el => el.classList.add('visible'));
+            }
+
+            // 5. Add to Calendar (.ics file download for Feb 11, 2027, 09:00 AM IST)
+            document.getElementById('addToCalendarBtn').addEventListener('click', () => {
+                const icsContent = [
+                    'BEGIN:VCALENDAR',
+                    'VERSION:2.0',
+                    'PRODID:-//Pokar Family//Gujarati Wedding Invite//GU',
+                    'CALSCALE:GREGORIAN',
+                    'BEGIN:VEVENT',
+                    'DTSTART:20270211T033000Z', // 09:00 AM IST
+                    'DTEND:20270211T163000Z',   // 10:00 PM IST
+                    'SUMMARY:શુભ વિવાહ - ચિ. રાજ અને ચિ. જીનલ',
+                    'DESCRIPTION:શુભ લગ્ન — જાન સામૈયું અને હસ્તમેળાપ (ગુરુવાર, ૧૧ ફેબ્રુઆરી ૨૦૨૭). સમસ્ત પોકાર પરિવાર (નાશિક)',
+                    'LOCATION:નાશિક, મહારાષ્ટ્ર',
+                    'END:VEVENT',
+                    'END:VCALENDAR'
+                ].join('\r\n');
+
+                const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'Raj_Jinal_Wedding_Invite.ics';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+            });
+        });
+    </script>
+</body>
+</html>
