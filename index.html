@@ -32,9 +32,9 @@
                             light: '#9A2B2B',
                         },
                         gold: {
-                            DEFAULT: '#C59B27',
-                            light: '#E3C565',
-                            dark: '#9E7918',
+                            DEFAULT: '#E0A81E',
+                            light: '#F7D76B',
+                            dark: '#B8820B',
                         },
                         marigold: '#D97706',
                     },
@@ -55,7 +55,7 @@
 
         body {
             background-color: #F4EBD9;
-            background-image: radial-gradient(#C59B27 0.45px, transparent 0.45px), radial-gradient(#C59B27 0.45px, #F4EBD9 0.45px);
+            background-image: radial-gradient(#E0A81E 0.5px, transparent 0.5px), radial-gradient(#E0A81E 0.5px, #F4EBD9 0.5px);
             background-size: 28px 28px;
             background-position: 0 0, 14px 14px;
             font-family: 'Noto Sans Gujarati', sans-serif;
@@ -65,12 +65,12 @@
         /* Double royal gold border frame */
         .royal-frame {
             position: relative;
-            box-shadow: 0 20px 50px rgba(88, 17, 17, 0.18), 0 0 0 1px rgba(197, 155, 39, 0.35);
+            box-shadow: 0 20px 50px rgba(88, 17, 17, 0.16), 0 0 0 1.5px rgba(224, 168, 30, 0.55);
         }
 
         .inner-gold-border {
-            border: 1.5px solid rgba(197, 155, 39, 0.55);
-            box-shadow: inset 0 0 0 4px #FDF8F0, inset 0 0 0 5px rgba(197, 155, 39, 0.3);
+            border: 1.5px solid rgba(224, 168, 30, 0.78);
+            box-shadow: inset 0 0 0 4px #FDF8F0, inset 0 0 0 5.5px rgba(242, 198, 72, 0.5);
         }
 
         /* Scroll Reveal Animation */
@@ -87,8 +87,8 @@
 
         /* Subtle shimmer for gold divider */
         .gold-divider {
-            height: 1px;
-            background: linear-gradient(90deg, transparent, #C59B27, #E8A838, #C59B27, transparent);
+            height: 1.5px;
+            background: linear-gradient(90deg, transparent, #D99B16, #F7D76B, #E0A81E, #F7D76B, #D99B16, transparent);
         }
 
         /* Gentle floating animation for sacred ornament */
@@ -99,18 +99,41 @@
         .float-slow {
             animation: gentleFloat 4s ease-in-out infinite;
         }
+
+        /* Wave 2: Symmetrical Voice-Note Wave (9 rounded pills pulsing from center) */
+        @keyframes vnPulse {
+            0%, 100% { transform: scaleY(0.32); opacity: 0.72; }
+            50% { transform: scaleY(1); opacity: 1; }
+        }
+        .vn-wave {
+            display: inline-flex;
+            align-items: center;
+            gap: 2.5px;
+            height: 18px;
+        }
+        .vn-bar {
+            width: 2.5px;
+            border-radius: 9999px;
+            transform-origin: center;
+            animation: vnPulse 0.9s ease-in-out infinite;
+        }
+        .vn-bar:nth-child(1), .vn-bar:nth-child(9) { height: 34%; animation-delay: 0.36s; }
+        .vn-bar:nth-child(2), .vn-bar:nth-child(8) { height: 56%; animation-delay: 0.24s; }
+        .vn-bar:nth-child(3), .vn-bar:nth-child(7) { height: 78%; animation-delay: 0.14s; }
+        .vn-bar:nth-child(4), .vn-bar:nth-child(6) { height: 92%; animation-delay: 0.06s; }
+        .vn-bar:nth-child(5) { height: 100%; animation-delay: 0s; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col items-center py-0 sm:py-6 px-0 sm:px-4 antialiased">
 
-    <!-- Discreet Demo Preview Bar (Only shown when NO ?id= parameter is in the URL) -->
+    <!-- Discreet Demo Preview Bar (Only shown when ?demo=1 is in the URL) -->
     <div id="demoBar" class="hidden w-full max-w-[540px] mb-2 sm:mb-3 px-3 py-2 bg-maroon-dark/95 text-ivory sm:rounded-2xl shadow-md border border-gold/50 text-xs">
         <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="font-semibold text-gold-light">Preview Guest ID (Demo Only):</span>
             <div class="flex flex-wrap items-center gap-1.5">
-                <button type="button" data-demo-id="101" class="demo-btn px-2 py-1 rounded-lg bg-ivory/15 hover:bg-gold hover:text-maroon-dark transition-colors">ID 101 (સહપરિવાર)</button>
-                <button type="button" data-demo-id="102" class="demo-btn px-2 py-1 rounded-lg bg-ivory/15 hover:bg-gold hover:text-maroon-dark transition-colors">ID 102 (આપ બંને)</button>
-                <button type="button" data-demo-id="103" class="demo-btn px-2 py-1 rounded-lg bg-ivory/15 hover:bg-gold hover:text-maroon-dark transition-colors">ID 103 (સહપરિવાર)</button>
+                <button type="button" data-demo-id="101" class="demo-btn px-2 py-1 rounded-lg bg-ivory/15 hover:bg-gold hover:text-maroon-dark transition-colors">ID 101 (સહપરિવાર • All)</button>
+                <button type="button" data-demo-id="102" class="demo-btn px-2 py-1 rounded-lg bg-ivory/15 hover:bg-gold hover:text-maroon-dark transition-colors">ID 102 (બંને • Morning)</button>
+                <button type="button" data-demo-id="103" class="demo-btn px-2 py-1 rounded-lg bg-ivory/15 hover:bg-gold hover:text-maroon-dark transition-colors">ID 103 (સહપરિવાર • All)</button>
                 <button type="button" id="hideDemoBarBtn" class="px-2 py-1 rounded-lg bg-maroon hover:bg-maroon-light border border-gold/40 text-gold-light transition-colors">Hide</button>
             </div>
         </div>
@@ -124,33 +147,28 @@
             <div class="inner-gold-border rounded-2xl p-4 sm:p-6 relative overflow-hidden bg-ivory">
 
                 <!-- Subtle Corner Mandala Ornaments (SVG) -->
-                <svg class="absolute top-0 left-0 w-16 h-16 text-gold/30 pointer-events-none" viewBox="0 0 100 100" fill="none">
-                    <path d="M0 0 L100 0 C55 5 5 55 0 100 Z" fill="currentColor" opacity="0.18"/>
-                    <path d="M8 8 C35 8 52 25 52 52 M8 8 C8 35 25 52 52 52" stroke="currentColor" stroke-width="1.2"/>
-                    <circle cx="24" cy="24" r="5" stroke="currentColor" stroke-width="1.2"/>
+                <svg class="absolute top-0 left-0 w-16 h-16 text-gold/45 pointer-events-none" viewBox="0 0 100 100" fill="none">
+                    <path d="M0 0 L100 0 C55 5 5 55 0 100 Z" fill="currentColor" opacity="0.22"/>
+                    <path d="M8 8 C35 8 52 25 52 52 M8 8 C8 35 25 52 52 52" stroke="currentColor" stroke-width="1.3"/>
+                    <circle cx="24" cy="24" r="5" stroke="currentColor" stroke-width="1.3"/>
                 </svg>
-                <svg class="absolute top-0 right-0 w-16 h-16 text-gold/30 pointer-events-none transform scale-x-[-1]" viewBox="0 0 100 100" fill="none">
-                    <path d="M0 0 L100 0 C55 5 5 55 0 100 Z" fill="currentColor" opacity="0.18"/>
-                    <path d="M8 8 C35 8 52 25 52 52 M8 8 C8 35 25 52 52 52" stroke="currentColor" stroke-width="1.2"/>
-                    <circle cx="24" cy="24" r="5" stroke="currentColor" stroke-width="1.2"/>
+                <svg class="absolute top-0 right-0 w-16 h-16 text-gold/45 pointer-events-none transform scale-x-[-1]" viewBox="0 0 100 100" fill="none">
+                    <path d="M0 0 L100 0 C55 5 5 55 0 100 Z" fill="currentColor" opacity="0.22"/>
+                    <path d="M8 8 C35 8 52 25 52 52 M8 8 C8 35 25 52 52 52" stroke="currentColor" stroke-width="1.3"/>
+                    <circle cx="24" cy="24" r="5" stroke="currentColor" stroke-width="1.3"/>
                 </svg>
 
                 <!-- 1. TOP SACRED HEADER -->
-                <header class="pt-1 pb-4 relative z-10 text-center">
+                <header class="mt-6 sm:mt-4 pt-1 pb-4 relative z-10 text-center">
                     <div class="flex items-center justify-between gap-2 text-[11px] sm:text-xs font-serifGu font-bold text-maroon tracking-wide">
-                        <!-- Left: Swastik + Ganeshay Namah -->
                         <div class="flex items-center gap-1.5">
-                            <svg class="w-4 h-4 text-gold-dark shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 3c-2 0-3 1.5-2.5 3.5h5C15 4.5 14 3 12 3z"/>
-                                <path d="M8.5 7.5h7l-1 2.5h-5l-1-2.5z"/>
-                                <path d="M9.5 10c-3 1.5-3.5 6.5-1 9.5 1.5 1.5 5.5 1.5 7 0 2.5-3 2-8-1-9.5"/>
-                                <circle cx="12" cy="15" r="1" fill="currentColor" stroke="none"/>
-                            </svg>
+                            <!-- Sacred Om (ॐ) -->
+                            <span class="text-gold-dark text-base leading-none font-bold shrink-0" aria-label="ॐ">ॐ</span>
                             <span>|| શ્રી ગણેશાય નમઃ ||</span>
                         </div>
-                        <!-- Right: Umiya Matay Namah + Kalash -->
                         <div class="flex items-center gap-1.5">
                             <span>|| શ્રી ઉમિયા માતાય નમઃ ||</span>
+                            <!-- Swastik SVG -->
                             <svg class="w-4 h-4 text-gold-dark shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                                 <path d="M12 3v18M3 12h18M12 3h6M12 21H6M3 12V6M21 12v6"/>
                                 <circle cx="7.5" cy="7.5" r="1" fill="currentColor" stroke="none"/>
@@ -158,12 +176,11 @@
                                 <circle cx="7.5" cy="16.5" r="1" fill="currentColor" stroke="none"/>
                                 <circle cx="16.5" cy="16.5" r="1" fill="currentColor" stroke="none"/>
                             </svg>
-                            
                         </div>
                     </div>
 
                     <!-- Devotional Verse -->
-                    <p class="mt-3.5 px-2 text-xs sm:text-[13px] font-serifGu font-semibold text-maroon/90 leading-relaxed">
+                    <p class="mt-3 px-2 text-xs sm:text-[13px] font-serifGu font-semibold text-maroon/90 leading-relaxed">
                         રાખી તુજમાં વિશ્વાસ, શુભ કાર્ય આરંભુ છું, <br> પાર પાડજો માં ઉમિયા એવું હું તમને યાચું છું.
                     </p>
                 </header>
@@ -189,36 +206,33 @@
                         <span class="font-semibold text-maroon">અ.સૌ. ગૌરીબેન તથા શ્રી પ્રવિણભાઈ ખીમજી પોકાર</span> ના સુપુત્ર
                     </p>
 
-                    <!-- Prominent Couple Highlight Block (Stacked 3 Centered Lines) -->
+                    <!-- Prominent Couple Highlight Block (Stacked 3 Centered Lines, Stars Visible on Mobile & Desktop) -->
                     <div class="py-4 px-3 sm:px-6 bg-gradient-to-r from-transparent via-cream to-transparent border-y border-gold/40 my-2">
-                        <div class="flex items-center justify-center sm:justify-between gap-4">
+                        <div class="flex items-center justify-between gap-2 sm:gap-4">
 
                             <!-- Left Traditional Motif -->
-                            <svg class="w-6 h-6 text-gold-dark shrink-0 hidden sm:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                                <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="#E8A838" fill-opacity="0.25"/>
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                                <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="#F7D76B" fill-opacity="0.45"/>
                             </svg>
 
                             <!-- Center Stacked Couple Names -->
                             <div class="flex flex-col items-center justify-center space-y-1.5 text-center">
-                                <!-- Line 1: Groom Name -->
                                 <div class="font-serifGu text-3xl sm:text-4xl font-extrabold text-maroon tracking-wide">
                                     ચિ. રાજ
                                 </div>
-                                <!-- Line 2: Connector -->
                                 <div class="flex items-center justify-center gap-2 py-0.5">
-                                    <span class="w-8 h-[1px] bg-gold/60"></span>
+                                    <span class="w-8 h-[1px] bg-gold/80"></span>
                                     <span class="font-serifGu text-sm sm:text-base font-semibold italic text-gold-dark">નાં શુભ લગ્ન</span>
-                                    <span class="w-8 h-[1px] bg-gold/60"></span>
+                                    <span class="w-8 h-[1px] bg-gold/80"></span>
                                 </div>
-                                <!-- Line 3: Bride Name -->
                                 <div class="font-serifGu text-3xl sm:text-4xl font-extrabold text-maroon tracking-wide">
                                     ચિ. જીનલ
                                 </div>
                             </div>
 
                             <!-- Right Traditional Motif -->
-                            <svg class="w-6 h-6 text-gold-dark shrink-0 hidden sm:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                                <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="#E8A838" fill-opacity="0.25"/>
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                                <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="#F7D76B" fill-opacity="0.45"/>
                             </svg>
 
                         </div>
@@ -229,25 +243,26 @@
                         ગામ <span class="font-semibold text-maroon">વડવા કાંયા</span> હાલ <span class="font-semibold text-maroon">નાગપુર</span> નિવાસી
                         <span class="font-semibold text-maroon">અ.સૌ. જયશ્રીબેન તથા શ્રી ચંદુલાલ પ્રેમજી ઠાકરાણી</span> ની સુપુત્રી સાથે
                         સંવત ૨૦૮૩ ના મહા સુદ ૫ (વસંત પંચમી) ને ગુરુવાર <span class="font-bold text-maroon">તા. ૧૧/૦૨/૨૦૨૭</span> ના શુભ દિને આપશ્રી
-                        <span id="dynamicMemberText" class="font-bold text-maroon bg-marigold/15 px-1.5 py-0.5 rounded">સહપરિવાર</span>
+                        <span id="dynamicMemberText" class="font-bold text-maroon">સહપરિવાર</span>
                         આશિર્વાદ આપવા પધારી શોભામાં અભિવૃદ્ધિ કરશોજી.
                     </p>
                 </section>
 
                 <div class="gold-divider my-6"></div>
 
-                <!-- 4. શુભ પ્રસંગો (3-DAY EVENT SCHEDULE) — ABOVE COUNTDOWN -->
+                <!-- 4. શુભ પ્રસંગો (DYNAMIC 3-DAY EVENT SCHEDULE: All vs Morning) -->
                 <section class="reveal">
                     <div class="text-center mb-4">
                         <h2 class="font-serifGu text-xl font-bold text-maroon">❀ શુભ પ્રસંગો ❀</h2>
                     </div>
 
-                    <!-- Day 1: Tuesday, 09-02-2027 (7 Events) -->
+                    <!-- Day 1: Tuesday, 09-02-2027 (Morning events always shown; Evening events hidden for Morning group) -->
                     <div class="mb-4 bg-cream/60 border border-gold/40 rounded-2xl p-3.5 shadow-sm">
                         <div class="inline-block bg-maroon text-ivory text-xs sm:text-sm font-serifGu font-semibold px-3.5 py-1 rounded-full mb-3 shadow-sm">
                             મંગળવાર, તા. ૦૯-૦૨-૨૦૨૭
                         </div>
                         <div class="space-y-2">
+                            <!-- Morning Events (Visible for both All and Morning) -->
                             <div class="flex items-center justify-between bg-white/90 border border-gold/30 rounded-xl px-3.5 py-2 shadow-sm">
                                 <span class="font-serifGu text-sm sm:text-base font-bold text-maroon">ગણેશ સ્થાપના</span>
                                 <span class="text-xs sm:text-sm font-medium text-gray-700">સવારે ૫:૩૦ કલાકે</span>
@@ -264,23 +279,25 @@
                                 <span class="font-serifGu text-sm sm:text-base font-bold text-maroon">ભોજન</span>
                                 <span class="text-xs sm:text-sm font-medium text-gray-700">બપોરે ૧૨:૦૦ કલાકે</span>
                             </div>
-                            <div class="flex items-center justify-between bg-white/90 border border-gold/30 rounded-xl px-3.5 py-2 shadow-sm">
+
+                            <!-- Evening Events (Visible only for All group) -->
+                            <div class="all-only-event flex items-center justify-between bg-white/90 border border-gold/30 rounded-xl px-3.5 py-2 shadow-sm">
                                 <span class="font-serifGu text-sm sm:text-base font-bold text-maroon">વરધ</span>
                                 <span class="text-xs sm:text-sm font-medium text-gray-700">સાંજે ૪:૦૦ કલાકે</span>
                             </div>
-                            <div class="flex items-center justify-between bg-white/90 border border-gold/30 rounded-xl px-3.5 py-2 shadow-sm">
+                            <div class="all-only-event flex items-center justify-between bg-white/90 border border-gold/30 rounded-xl px-3.5 py-2 shadow-sm">
                                 <span class="font-serifGu text-sm sm:text-base font-bold text-maroon">રાસગરબા</span>
                                 <span class="text-xs sm:text-sm font-medium text-gray-700">સાંજે ૫:૩૦ કલાકે</span>
                             </div>
-                            <div class="flex items-center justify-between bg-white/90 border border-gold/30 rounded-xl px-3.5 py-2 shadow-sm">
+                            <div class="all-only-event flex items-center justify-between bg-white/90 border border-gold/30 rounded-xl px-3.5 py-2 shadow-sm">
                                 <span class="font-serifGu text-sm sm:text-base font-bold text-maroon">ભોજન</span>
                                 <span class="text-xs sm:text-sm font-medium text-gray-700">સાંજે ૭:૩૦ કલાકે</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Day 2: Wednesday, 10-02-2027 (1 Event) -->
-                    <div class="mb-4 bg-cream/60 border border-gold/40 rounded-2xl p-3.5 shadow-sm">
+                    <!-- Day 2: Wednesday, 10-02-2027 (Visible only for All group) -->
+                    <div class="all-only-event mb-4 bg-cream/60 border border-gold/40 rounded-2xl p-3.5 shadow-sm">
                         <div class="inline-block bg-maroon text-ivory text-xs sm:text-sm font-serifGu font-semibold px-3.5 py-1 rounded-full mb-3 shadow-sm">
                             બુધવાર, તા. ૧૦-૦૨-૨૦૨૭
                         </div>
@@ -292,8 +309,8 @@
                         </div>
                     </div>
 
-                    <!-- Day 3: Thursday, 11-02-2027 (2 Events) -->
-                    <div class="mb-5 bg-cream/75 border border-gold/55 rounded-2xl p-3.5 shadow-sm">
+                    <!-- Day 3: Thursday, 11-02-2027 (Visible only for All group) -->
+                    <div class="all-only-event mb-5 bg-cream/75 border border-gold/55 rounded-2xl p-3.5 shadow-sm">
                         <div class="inline-block bg-maroon text-ivory text-xs sm:text-sm font-serifGu font-semibold px-3.5 py-1 rounded-full mb-3 shadow-sm">
                             ગુરુવાર, તા. ૧૧-૦૨-૨૦૨૭
                         </div>
@@ -312,7 +329,7 @@
 
                 <div class="gold-divider my-6"></div>
 
-                <!-- 5. રૂડું મામેરું શોભાવશે -->
+                <!-- 5. રૂડું મામેરું શોભાવશે (NAKRAANI FAMILY) -->
                 <section class="text-center reveal">
                     <div class="mb-5">
                         <h2 class="font-serifGu text-base sm:text-lg font-bold text-maroon mb-3">❀ રૂડું મામેરું શોભાવશે ❀</h2>
@@ -330,8 +347,8 @@
 
                 <div class="gold-divider my-6"></div>
 
-                <!-- 6. સ્વાગતોત્સુક -->
-                <section class="text-center reveal">
+                <!-- 6. સ્વાગતોત્સુક (AUDIO OPTION 2 + WAVE 2: VOICE-NOTE WAVE & LIVE GUJARATI CAPTION) -->
+                <section id="swagatSection" class="text-center reveal">
                     <div class="mb-5">
                         <h2 class="font-serifGu text-base sm:text-lg font-bold text-maroon mb-3">❀ સ્વાગતોત્સુક ❀</h2>
                         <div class="grid grid-cols-2 gap-x-3 gap-y-2 text-xs sm:text-[13px] font-serifGu text-gray-800 bg-cream/55 border border-gold/30 rounded-xl p-3.5">
@@ -340,15 +357,45 @@
                             <p>શ્રી પંકજ પ્રવીણભાઈ પોકાર</p>
                             <p>અ.સૌ. મયુરીબેન પંકજભાઈ પોકાર</p>
                             <p>શ્રી મયંક પ્રવીણભાઈ પોકાર</p>
-                            <p>દીર્ઘ પંકજ પોકાર</p>
+                            <p>ચિ. દીર્ઘ પંકજ પોકાર</p>
                             <p class="col-span-2 text-center">અને સમસ્ત પોકાર પરિવાર</p>
+
+                            <!-- Soft Maroon Ribbon with Wave 2 & Live Gujarati Caption -->
+                            <div class="col-span-2 pt-2 mt-1">
+                                <div id="audioUI" class="bg-maroon/10 border border-maroon/25 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-center gap-2.5">
+                                    <div data-state="playing" class="hidden items-center gap-2">
+                                        <span class="vn-wave shrink-0" aria-hidden="true">
+                                            <span class="vn-bar bg-gold-dark"></span>
+                                            <span class="vn-bar bg-maroon"></span>
+                                            <span class="vn-bar bg-gold-dark"></span>
+                                            <span class="vn-bar bg-maroon"></span>
+                                            <span class="vn-bar bg-maroon"></span>
+                                            <span class="vn-bar bg-maroon"></span>
+                                            <span class="vn-bar bg-gold-dark"></span>
+                                            <span class="vn-bar bg-maroon"></span>
+                                            <span class="vn-bar bg-gold-dark"></span>
+                                        </span>
+                                    </div>
+                                    <span class="text-xs sm:text-[13px] font-serifGu font-bold text-maroon italic">
+                                        “મારા ચાચુના લગનમાં જરૂર જરૂર આવજો!” <span class="not-italic text-gold-dark font-semibold">— દીર્ઘ</span>
+                                    </span>
+                                    <button type="button" data-state="ended" data-replay-voice
+                                            class="hidden items-center gap-1 bg-ivory hover:bg-maroon hover:text-ivory border border-maroon/30 text-maroon text-[11px] font-serifGu font-bold px-2.5 py-1 rounded-full transition-colors shrink-0">
+                                        <span>↻ ફરી સાંભળો</span>
+                                    </button>
+                                    <button type="button" data-state="blocked" data-replay-voice
+                                            class="inline-flex items-center gap-1 bg-ivory hover:bg-maroon hover:text-ivory border border-maroon/30 text-maroon text-[11px] font-serifGu font-bold px-2.5 py-1 rounded-full transition-colors shrink-0">
+                                        <span>▶ સાંભળો</span>
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </section>
 
                 <div class="gold-divider my-6"></div>
 
-                <!-- 7. સ્થળ (VENUES & GOOGLE MAPS) -->
+                <!-- 7. શુભ સ્થળ (VENUES & GOOGLE MAPS — Visible for Everyone) -->
                 <section class="reveal">
                     <div class="text-center mb-4">
                         <h2 class="font-serifGu text-xl font-bold text-maroon">❀ શુભ સ્થળ ❀</h2>
@@ -409,9 +456,30 @@
 
                 <div class="gold-divider my-6"></div>
 
-                <!-- 8. LIVE GUJARATI COUNTDOWN TIMER -->
+                <!-- 8. સંપર્ક (CONTACT DETAILS — OPTION 2: MINIMAL INLINE TEXT LIST) -->
+                <section class="reveal text-center">
+                    <h2 class="font-serifGu text-xl font-bold text-maroon mb-3">❀ સંપર્ક ❀</h2>
+                    <div class="space-y-1.5 text-xs sm:text-sm font-serifGu text-gray-800">
+                        <p>
+                            <span class="font-bold text-maroon">પંકજ પોકાર:</span>
+                            <a href="tel:+918407969489" class="inline-block py-0.5 pl-1 text-maroon hover:underline">+91 84079 69489</a>
+                        </p>
+                        <p>
+                            <span class="font-bold text-maroon">મયંક પોકાર:</span>
+                            <a href="tel:+919673337175" class="inline-block py-0.5 pl-1 text-maroon hover:underline">+91 96733 37175</a>
+                        </p>
+                        <p>
+                            <span class="font-bold text-maroon">મીત પોકાર:</span>
+                            <a href="tel:+918407905092" class="inline-block py-0.5 pl-1 text-maroon hover:underline">+91 84079 05092</a>
+                        </p>
+                    </div>
+                </section>
+
+                <div class="gold-divider my-6"></div>
+
+                <!-- 9. LIVE GUJARATI COUNTDOWN TIMER -->
                 <section class="text-center reveal">
-                    <h2 class="font-serifGu text-base sm:text-lg font-bold text-maroon mb-3.5">શુભ લગ્ન ને બાકી સમય</h2>
+                    <h2 id="countdownTitle" class="font-serifGu text-base sm:text-lg font-bold text-maroon mb-3.5">શુભ લગ્ન ને બાકી સમય</h2>
                     <div id="countdownGrid" class="grid grid-cols-4 gap-2">
                         <div class="bg-cream/90 border border-gold/50 rounded-xl py-2.5 px-1 shadow-sm">
                             <div id="cd-days" class="font-serifGu text-2xl sm:text-3xl font-bold text-maroon">૦૦</div>
@@ -437,20 +505,20 @@
 
                 <div class="gold-divider my-6"></div>
 
-                <!-- 9. ADD TO CALENDAR BUTTON -->
+                <!-- 10. ADD TO CALENDAR BUTTON -->
                 <section class="reveal">
                     <button id="addToCalendarBtn" type="button"
                             class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-gold-dark via-gold to-gold-dark hover:brightness-105 text-white font-semibold text-sm py-3 px-4 rounded-xl shadow-md transition-all active:scale-[0.98]">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                         </svg>
-                        <span>કેલેન્ડરમાં ઉમેરો (૧૧ ફેબ્રુઆરી ૨૦૨૭)</span>
+                        <span id="addToCalendarLabel">કેલેન્ડરમાં ઉમેરો (૧૧ ફેબ્રુઆરી ૨૦૨૭)</span>
                     </button>
                 </section>
-                
+
                 <div class="gold-divider my-6"></div>
 
-                <!-- 10. TRADITIONAL CLOSING FOOTER -->
+                <!-- 11. TRADITIONAL CLOSING FOOTER -->
                 <section class="text-center reveal">
                     <footer class="pt-2 pb-3">
                         <p class="font-serifGu text-lg sm:text-xl font-bold text-maroon tracking-wide">
@@ -479,66 +547,78 @@
         </div>
     </main>
 
+    <!-- Voice Message Audio Element (Upload dirgh.wav in the same folder as index.html) -->
+    <audio id="dirghVoiceAudio" src="dirgh.wav" preload="auto" playsinline></audio>
+
     <script>
         // =========================================================================
+        // VOICE MESSAGE AUDIO CONFIG (Production Ready)
+        // Upload dirgh.wav in the same GitHub folder as index.html.
+        // Automatically falls back to Dirgh.wav if capitalized on disk.
+        // =========================================================================
+        const AUDIO_SOURCES = ["dirgh.wav", "Dirgh.wav"];
+
+        // =========================================================================
         // OPTION 1: GOOGLE SHEETS LIVE CSV INTEGRATION
-        // 1. In Google Sheets: File -> Share -> Publish to the web
-        // 2. Select your "Guests" tab & choose "Comma-separated values (.csv)"
-        // 3. Paste the published CSV URL inside the quotes below:
+        // Columns expected: Col A = ID, Col B = Guest Name, Col C = Members, Col I = Event Group (All / Morning)
         // =========================================================================
         const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYIrbnydop0BAHWRCjRAXtiu_s95_78QaZKU8xiUQN4HWo9oy9QIo_nHXIMmo8gnsoE2G3OvDSyXHm/pub?gid=0&single=true&output=csv";
 
-        // Fallback Guest List (used if SHEET_CSV_URL is empty or fails to load)
-        // Format: "ID": { name: "Guest Name in Gujarati", members: "સહપરિવાર" or "આપ બંને" }
-        // Example URL: https://yourinvite.com/?id=101
+        // Fallback Guest List (empty like index git.html so real guests never see a sample name flash)
+        // Format: "ID": { name: "Guest Name in Gujarati", members: "સહપરિવાર" or "બંને", group: "All" or "Morning" }
         const GUEST_LIST = {
-           
         };
 
-        /**
-         * Clean CSV row parser that handles quoted fields containing commas.
-         * Expects columns: [0] ID, [1] Guest Name, [2] Members
-         */
-        function parseCSVToGuestMap(csvText) {
-            const guestMap = {};
-            const lines = csvText.split(/\r?\n/).filter(line => line.trim() !== "");
+        // Lightweight RFC-4180 CSV parser (handles quoted cells and commas safely)
+        function parseCSV(csvText) {
+            const rows = [];
+            let currentRow = [];
+            let currentVal = '';
+            let inQuotes = false;
 
-            // Skip header row (index 0)
-            for (let i = 1; i < lines.length; i++) {
-                const row = [];
-                let current = "";
-                let inQuotes = false;
+            for (let i = 0; i < csvText.length; i++) {
+                const char = csvText[i];
+                const nextChar = csvText[i + 1];
 
-                for (let j = 0; j < lines[i].length; j++) {
-                    const char = lines[i][j];
-                    if (char === '"') {
-                        if (inQuotes && lines[i][j + 1] === '"') {
-                            current += '"';
-                            j++;
-                        } else {
-                            inQuotes = !inQuotes;
-                        }
-                    } else if (char === ',' && !inQuotes) {
-                        row.push(current.trim());
-                        current = "";
+                if (inQuotes) {
+                    if (char === '"' && nextChar === '"') {
+                        currentVal += '"';
+                        i++;
+                    } else if (char === '"') {
+                        inQuotes = false;
                     } else {
-                        current += char;
+                        currentVal += char;
+                    }
+                } else {
+                    if (char === '"') {
+                        inQuotes = true;
+                    } else if (char === ',') {
+                        currentRow.push(currentVal.trim());
+                        currentVal = '';
+                    } else if (char === '\r' && nextChar === '\n') {
+                        currentRow.push(currentVal.trim());
+                        rows.push(currentRow);
+                        currentRow = [];
+                        currentVal = '';
+                        i++;
+                    } else if (char === '\n' || char === '\r') {
+                        currentRow.push(currentVal.trim());
+                        rows.push(currentRow);
+                        currentRow = [];
+                        currentVal = '';
+                    } else {
+                        currentVal += char;
                     }
                 }
-                row.push(current.trim());
-
-                const id = row[0];
-                const name = row[1];
-                const members = row[2] || "સહપરિવાર";
-
-                if (id && name) {
-                    guestMap[id] = { name, members };
-                }
             }
-            return guestMap;
+            if (currentVal.length > 0 || currentRow.length > 0) {
+                currentRow.push(currentVal.trim());
+                rows.push(currentRow);
+            }
+            return rows;
         }
 
-        document.addEventListener('DOMContentLoaded', async () => {
+        document.addEventListener('DOMContentLoaded', () => {
             // 1. Convert English digits to Gujarati digits
             const guDigits = ['૦', '૧', '૨', '૩', '૪', '૫', '૬', '૭', '૮', '૯'];
             function toGujaratiNum(num) {
@@ -549,55 +629,118 @@
             const inviteeNameEl = document.getElementById('inviteeName');
             const dynamicMemberEl = document.getElementById('dynamicMemberText');
             const demoBarEl = document.getElementById('demoBar');
+            const allOnlyEvents = document.querySelectorAll('.all-only-event');
+            const countdownTitleEl = document.getElementById('countdownTitle');
+            const addToCalendarLabelEl = document.getElementById('addToCalendarLabel');
 
             let activeGuestMap = { ...GUEST_LIST };
+            let currentGroup = 'All'; // 'All' or 'Morning'
+            let targetDate = new Date('2027-02-11T00:00:00+05:30').getTime();
 
-            // If a published Google Sheets CSV URL is configured, fetch live guest data
-            if (SHEET_CSV_URL && SHEET_CSV_URL.trim() !== "") {
-                try {
-                    const response = await fetch(SHEET_CSV_URL.trim());
-                    if (response.ok) {
-                        const csvText = await response.text();
-                        const parsedGuests = parseCSVToGuestMap(csvText);
-                        if (Object.keys(parsedGuests).length > 0) {
-                            activeGuestMap = { ...activeGuestMap, ...parsedGuests };
-                        }
+            function applyGuestObject(guest) {
+                if (!guest) return;
+                inviteeNameEl.textContent = guest.name || '';
+                dynamicMemberEl.textContent = guest.members || "સહપરિવાર";
+
+                const normalizedGroup = (guest.group || 'All').trim().toLowerCase();
+                currentGroup = (normalizedGroup === 'morning') ? 'Morning' : 'All';
+                const isMorning = currentGroup === 'Morning';
+
+                // Show/hide Evening (9th) & Days 10-11 based on Event Group
+                allOnlyEvents.forEach(el => {
+                    if (isMorning) {
+                        el.classList.add('hidden');
+                    } else {
+                        el.classList.remove('hidden');
                     }
-                } catch (err) {
-                    console.warn('Could not load live Google Sheet CSV, using fallback GUEST_LIST:', err);
+                });
+
+                // Update Countdown target & Add to Calendar button label
+                if (isMorning) {
+                    targetDate = new Date('2027-02-09T05:30:00+05:30').getTime();
+                    countdownTitleEl.textContent = 'શુભ પ્રસંગ ને બાકી સમય';
+                    addToCalendarLabelEl.textContent = 'કેલેન્ડરમાં ઉમેરો (૯ ફેબ્રુઆરી ૨૦૨૭)';
+                } else {
+                    targetDate = new Date('2027-02-11T00:00:00+05:30').getTime();
+                    countdownTitleEl.textContent = 'શુભ લગ્ન ને બાકી સમય';
+                    addToCalendarLabelEl.textContent = 'કેલેન્ડરમાં ઉમેરો (૧૧ ફેબ્રુઆરી ૨૦૨૭)';
+                }
+
+                updateCountdown();
+            }
+
+            function applyGuestById(guestId, guestMap) {
+                const map = guestMap || activeGuestMap;
+                const guest = (guestId && map[guestId])
+                    ? map[guestId]
+                    : (map["101"] || GUEST_LIST["101"]);
+
+                if (guest) {
+                    applyGuestObject(guest);
+                } else {
+                    applyGuestObject({ name: '', members: 'સહપરિવાર', group: 'All' });
                 }
             }
 
-            function applyGuest(guestId) {
-                const guest = (guestId && activeGuestMap[guestId])
-                    ? activeGuestMap[guestId]
-                    : (activeGuestMap["101"] || GUEST_LIST["101"]);
-                inviteeNameEl.textContent = guest.name;
-                dynamicMemberEl.textContent = guest.members;
-            }
+            async function loadGuestData() {
+                let urlId = null;
+                let showDemo = false;
+                try {
+                    const params = new URLSearchParams(window.location.search);
+                    urlId = params.get('id') ? params.get('id').trim() : null;
+                    showDemo = params.get('demo') === '1';
+                } catch (err) {
+                    console.error('Error reading URL params:', err);
+                }
 
-            try {
-                const params = new URLSearchParams(window.location.search);
-                const urlId = params.get('id');
-
-                if (urlId && activeGuestMap[urlId.trim()]) {
-                    // Real guest link opened: apply guest and keep demo bar completely hidden
-                    applyGuest(urlId.trim());
-                } else {
-                    // No ?id= in URL: default to ID "101" and display discreet Demo Preview Bar
-                    applyGuest("101");
+                // Show Demo Preview Bar only when ?demo=1 is present (keeps live root URL clean)
+                if (showDemo) {
                     demoBarEl.classList.remove('hidden');
                 }
-            } catch (err) {
-                console.error('Error reading guest ID:', err);
-                applyGuest("101");
+
+                // Start countdown immediately while live CSV loads (keeps invitee name blank until matched)
+                updateCountdown();
+
+                // If Google Sheets CSV URL is configured, fetch live data
+                if (SHEET_CSV_URL && SHEET_CSV_URL.trim().length > 0) {
+                    try {
+                        const response = await fetch(SHEET_CSV_URL.trim(), { cache: 'no-store' });
+                        if (!response.ok) throw new Error('Network response was not ok');
+                        const csvText = await response.text();
+                        const rows = parseCSV(csvText);
+                        const liveGuests = {};
+
+                        // Skip header row (index 0)
+                        for (let i = 1; i < rows.length; i++) {
+                            const row = rows[i];
+                            const id = row[0] ? row[0].trim() : '';
+                            const name = row[1] ? row[1].trim() : '';
+                            const members = row[2] ? row[2].trim() : 'સહપરિવાર';
+                            const group = row[8] ? row[8].trim() : 'All'; // Column I (index 8)
+
+                            if (id && name) {
+                                liveGuests[id] = { name, members, group };
+                            }
+                        }
+
+                        activeGuestMap = { ...GUEST_LIST, ...liveGuests };
+
+                        if (urlId && activeGuestMap[urlId]) {
+                            applyGuestObject(activeGuestMap[urlId]);
+                        } else if (!urlId && activeGuestMap["101"]) {
+                            applyGuestObject(activeGuestMap["101"]);
+                        }
+                    } catch (err) {
+                        console.warn('Could not load live Google Sheet CSV; keeping default view.', err);
+                    }
+                }
             }
 
             // Demo Bar Button Listeners
             document.querySelectorAll('.demo-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const demoId = btn.getAttribute('data-demo-id');
-                    applyGuest(demoId);
+                    applyGuestById(demoId, activeGuestMap);
                 });
             });
 
@@ -605,8 +748,7 @@
                 demoBarEl.classList.add('hidden');
             });
 
-            // 3. Live Countdown Timer to Feb 11, 2027, 12:00 AM IST
-            const targetDate = new Date('2027-02-11T00:00:00+05:30').getTime();
+            // 3. Live Countdown Timer
             const daysEl = document.getElementById('cd-days');
             const hoursEl = document.getElementById('cd-hours');
             const minsEl = document.getElementById('cd-minutes');
@@ -626,6 +768,7 @@
                     return;
                 }
 
+                doneMsg.classList.add('hidden');
                 const days = Math.floor(diff / (1000 * 60 * 60 * 24));
                 const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
                 const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
@@ -637,7 +780,8 @@
                 secsEl.textContent = toGujaratiNum(seconds);
             }
 
-            updateCountdown();
+            // Initialize guest data and start countdown interval
+            loadGuestData();
             setInterval(updateCountdown, 1000);
 
             // 4. Scroll Reveal Animation
@@ -657,33 +801,203 @@
                 revealElements.forEach(el => el.classList.add('visible'));
             }
 
-            // 5. Add to Calendar (.ics file download for Feb 11, 2027, 09:00 AM IST)
+            // 5. Add to Calendar (.ics file download tailored to All vs Morning)
             document.getElementById('addToCalendarBtn').addEventListener('click', () => {
-                const icsContent = [
+                const isMorning = currentGroup === 'Morning';
+                const icsLines = isMorning ? [
                     'BEGIN:VCALENDAR',
                     'VERSION:2.0',
                     'PRODID:-//Pokar Family//Gujarati Wedding Invite//GU',
                     'CALSCALE:GREGORIAN',
                     'BEGIN:VEVENT',
-                    'DTSTART:20270211T033000Z', // 09:00 AM IST
-                    'DTEND:20270211T163000Z',   // 10:00 PM IST
+                    'DTSTART:20270209T000000Z', // 05:30 AM IST (Feb 9, 2027)
+                    'DTEND:20270209T093000Z',   // 03:00 PM IST (Feb 9, 2027)
+                    'SUMMARY:શુભ પ્રસંગો - ચિ. રાજ અને ચિ. જીનલ',
+                    'DESCRIPTION:ગણેશ સ્થાપના, માંડવા, મામેરુ અને બપોરનું ભોજન (મંગળવાર, ૯ ફેબ્રુઆરી ૨૦૨૭). સમસ્ત પોકાર પરિવાર (નાશિક)',
+                    'LOCATION:અભિષેક ઈડન ગાર્ડન, ધકામ્બે, નાશિક, મહારાષ્ટ્ર',
+                    'END:VEVENT',
+                    'END:VCALENDAR'
+                ] : [
+                    'BEGIN:VCALENDAR',
+                    'VERSION:2.0',
+                    'PRODID:-//Pokar Family//Gujarati Wedding Invite//GU',
+                    'CALSCALE:GREGORIAN',
+                    'BEGIN:VEVENT',
+                    'DTSTART:20270211T033000Z', // 09:00 AM IST (Feb 11, 2027)
+                    'DTEND:20270211T163000Z',   // 10:00 PM IST (Feb 11, 2027)
                     'SUMMARY:શુભ વિવાહ - ચિ. રાજ અને ચિ. જીનલ',
                     'DESCRIPTION:શુભ લગ્ન — જાન સામૈયું અને હસ્તમેળાપ (ગુરુવાર, ૧૧ ફેબ્રુઆરી ૨૦૨૭). સમસ્ત પોકાર પરિવાર (નાશિક)',
                     'LOCATION:નાશિક, મહારાષ્ટ્ર',
                     'END:VEVENT',
                     'END:VCALENDAR'
-                ].join('\r\n');
+                ];
 
-                const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+                const blob = new Blob([icsLines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
                 const url = URL.createObjectURL(blob);
                 const link = document.createElement('a');
                 link.href = url;
-                link.download = 'Raj_Jinal_Wedding_Invite.ics';
+                link.download = isMorning ? 'Raj_Jinal_Morning_Invite.ics' : 'Raj_Jinal_Wedding_Invite.ics';
                 document.body.appendChild(link);
                 link.click();
                 document.body.removeChild(link);
                 URL.revokeObjectURL(url);
             });
+
+            // =========================================================================
+            // 6. SCROLL-TRIGGERED VOICE MESSAGE (AUDIO OPTION 2 + WAVE 2 — PLAY ONCE)
+            // Plays dirgh.wav once when સ્વાગતોત્સુક scrolls into view (falls back to Dirgh.wav).
+            // =========================================================================
+            const audioEl = document.getElementById('dirghVoiceAudio');
+            const audioUIEl = document.getElementById('audioUI');
+            let currentSourceIndex = 0;
+            let audioAllSourcesFailed = false;
+
+            let hasVoicePlayed = false;
+            let isVoicePlaying = false;
+
+            function setVoiceUIState(state) {
+                if (!audioUIEl) return;
+                audioUIEl.querySelectorAll('[data-state]').forEach(el => {
+                    const isMatch = el.getAttribute('data-state') === state;
+                    if (isMatch) {
+                        el.classList.remove('hidden');
+                        el.classList.add('inline-flex');
+                    } else {
+                        el.classList.add('hidden');
+                        el.classList.remove('inline-flex');
+                    }
+                });
+            }
+
+            function stopActiveAudio(resetUI = true) {
+                if (audioEl) {
+                    if (!audioEl.paused) {
+                        audioEl.pause();
+                    }
+                    if (audioEl.readyState > 0) {
+                        try {
+                            audioEl.currentTime = 0;
+                        } catch (e) {
+                            // Ignore seek errors on unready media streams
+                        }
+                    }
+                }
+
+                if (isVoicePlaying) {
+                    isVoicePlaying = false;
+                    if (resetUI) setVoiceUIState('ended');
+                }
+            }
+
+            function handleAudioLoadError(isUserClick, sourceIdxAtCall) {
+                if (sourceIdxAtCall !== currentSourceIndex) return;
+
+                if (currentSourceIndex < AUDIO_SOURCES.length - 1) {
+                    currentSourceIndex++;
+                    audioEl.src = AUDIO_SOURCES[currentSourceIndex];
+                    audioEl.load();
+                    attemptRealAudioPlay(isUserClick);
+                    return;
+                }
+
+                if (audioAllSourcesFailed) return;
+                audioAllSourcesFailed = true;
+                isVoicePlaying = false;
+                setVoiceUIState('blocked');
+                console.warn(
+                    'Audio file not found (tried dirgh.wav and Dirgh.wav). Please upload dirgh.wav in the same folder as index.html on GitHub.'
+                );
+            }
+
+            function attemptRealAudioPlay(isUserClick) {
+                const attemptIdx = currentSourceIndex;
+                const playPromise = audioEl.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch((err) => {
+                        if (!isVoicePlaying) return;
+                        if (err && err.name === 'NotAllowedError' && !isUserClick) {
+                            isVoicePlaying = false;
+                            setVoiceUIState('blocked');
+                        } else if (err && err.name === 'AbortError') {
+                            // Ignore aborts caused by pause/source switch
+                        } else {
+                            handleAudioLoadError(isUserClick, attemptIdx);
+                        }
+                    });
+                }
+            }
+
+            function triggerVoiceMessage(isUserClick = false) {
+                stopActiveAudio(false);
+                isVoicePlaying = true;
+                hasVoicePlayed = true;
+                setVoiceUIState('playing');
+
+                if (!audioEl) return;
+
+                if (isUserClick && audioAllSourcesFailed) {
+                    audioAllSourcesFailed = false;
+                    currentSourceIndex = 0;
+                    audioEl.src = AUDIO_SOURCES[0];
+                    audioEl.load();
+                }
+
+                audioEl.onended = () => {
+                    if (isVoicePlaying) {
+                        isVoicePlaying = false;
+                        setVoiceUIState('ended');
+                    }
+                };
+
+                audioEl.onerror = () => {
+                    if (isVoicePlaying) {
+                        handleAudioLoadError(isUserClick, currentSourceIndex);
+                    }
+                };
+
+                attemptRealAudioPlay(isUserClick);
+            }
+
+            // Safely preload real audio on the guest's first tap (without interrupting active playback)
+            function unlockAudioOnce() {
+                try {
+                    if (!isVoicePlaying && audioEl && audioEl.readyState === 0 && audioEl.networkState === 0 && !audioAllSourcesFailed) {
+                        audioEl.load();
+                    }
+                    document.removeEventListener('pointerdown', unlockAudioOnce);
+                    document.removeEventListener('touchstart', unlockAudioOnce);
+                    document.removeEventListener('click', unlockAudioOnce);
+                } catch (e) {
+                    // Ignore browser load restrictions
+                }
+            }
+            document.addEventListener('pointerdown', unlockAudioOnce, { passive: true });
+            document.addEventListener('touchstart', unlockAudioOnce, { passive: true });
+            document.addEventListener('click', unlockAudioOnce, { passive: true });
+
+            // Replay / Tap-to-Play button listeners
+            document.querySelectorAll('[data-replay-voice]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    triggerVoiceMessage(true);
+                });
+            });
+
+            // Scroll observer: triggers playback automatically ONCE when સ્વાગતોત્સુક enters view
+            const swagatSection = document.getElementById('swagatSection');
+            if ('IntersectionObserver' in window && swagatSection) {
+                const audioObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            if (!hasVoicePlayed) {
+                                triggerVoiceMessage(false);
+                            }
+                            audioObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.35 });
+
+                audioObserver.observe(swagatSection);
+            }
         });
     </script>
 </body>
