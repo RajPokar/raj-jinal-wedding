@@ -3,12 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#581111">
     <title>શુભ વિવાહ નિમંત્રણ | ચિ. રાજ અને ચિ. જીનલ</title>
 
     <!-- Open Graph Meta Tags for rich WhatsApp Link Previews -->
     <meta property="og:title" content="શુભ વિવાહ નિમંત્રણ | ચિ. રાજ અને ચિ. જીનલ">
     <meta property="og:description" content="ચિ. રાજ અને ચિ. જીનલના શુભ વિવાહ પ્રસંગે આપશ્રીને પધારવા સસ્નેહ નિમંત્રણ. લિ. સમસ્ત પોકાર પરિવાર (નાશિક)">
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="gu_IN">
     <meta property="og:url" content="https://rajpokar.github.io/raj-jinal-wedding/">
     <meta property="og:image" content="https://rajpokar.github.io/raj-jinal-wedding/preview.jpg">
     <meta property="og:image:secure_url" content="https://rajpokar.github.io/raj-jinal-wedding/preview.jpg">
@@ -54,6 +56,15 @@
             }
         }
     </script>
+
+    <!-- Graceful fallback if JavaScript is disabled -->
+    <noscript>
+        <style>
+            .kankotri-cover { display: none !important; }
+            html.cover-locked, body.cover-locked { overflow: auto !important; }
+            .reveal { opacity: 1 !important; transform: none !important; }
+        </style>
+    </noscript>
 
     <style>
         /* Smooth scrolling and subtle golden dot background texture */
@@ -144,9 +155,520 @@
             border-color: rgba(224, 168, 30, 0.9);
             box-shadow: 0 0 0 3px rgba(247, 215, 107, 0.32), 0 6px 18px rgba(122, 28, 28, 0.12);
         }
+
+        /* =================================================================
+           3D Gatefold Kankotri Cover (Identical 540px Proportions on Phone & Laptop)
+           ================================================================= */
+        html.cover-locked,
+        body.cover-locked {
+            overflow: hidden !important;
+            overscroll-behavior: none;
+        }
+
+        .kankotri-cover {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: pointer;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            transition: opacity 0.65s ease;
+        }
+
+        .kankotri-cover.is-done {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Full-viewport cream dotted backdrop matching body on desktop margins */
+        .kankotri-scrim {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background-color: #F4EBD9;
+            background-image: radial-gradient(#E0A81E 0.5px, transparent 0.5px), radial-gradient(#E0A81E 0.5px, #F4EBD9 0.5px);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+            pointer-events: none;
+            transition: opacity 1.5s ease 0.4s;
+        }
+
+        /* Centered 540px stage matching <main> so phone & laptop look identical */
+        .kankotri-stage {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 540px;
+            height: 100%;
+            perspective: 1800px;
+            transform-style: preserve-3d;
+            box-shadow: 0 24px 60px rgba(88, 17, 17, 0.24);
+            transition: box-shadow 0.8s ease 0.2s;
+        }
+
+        .kankotri-door {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 50.25%;
+            z-index: 1;
+            overflow: hidden;
+            transform: rotateY(0deg) translateZ(0);
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            will-change: transform;
+            /* Slow, graceful cardstock swing */
+            transition: transform 2.1s cubic-bezier(0.38, 0.08, 0.22, 1) 0.2s;
+            box-shadow: inset 0 0 56px rgba(34, 4, 4, 0.52);
+        }
+
+        .kankotri-door::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(rgba(247, 215, 107, 0.24) 0.75px, transparent 0.75px),
+                radial-gradient(rgba(224, 168, 30, 0.16) 0.75px, transparent 0.75px);
+            background-size: 26px 26px;
+            background-position: 0 0, 13px 13px;
+            pointer-events: none;
+        }
+
+        /* Soft 3D fold shading that deepens gradually as the doors swing outward */
+        .kankotri-door::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.7s ease 0.2s;
+        }
+
+        .kankotri-door-left {
+            left: 0;
+            transform-origin: left center;
+            background: linear-gradient(135deg, #4B0D0D 0%, #741919 58%, #571010 100%);
+        }
+
+        .kankotri-door-left::after {
+            background: linear-gradient(90deg, rgba(20, 3, 3, 0.48), transparent 65%);
+        }
+
+        .kankotri-door-right {
+            right: 0;
+            transform-origin: right center;
+            background: linear-gradient(225deg, #4B0D0D 0%, #741919 58%, #571010 100%);
+        }
+
+        .kankotri-door-right::after {
+            background: linear-gradient(270deg, rgba(20, 3, 3, 0.48), transparent 65%);
+        }
+
+        /* Symmetric double gold cardstock borders identical on phone & laptop */
+        .door-frame-left {
+            position: absolute;
+            top: 14px;
+            bottom: 14px;
+            left: 14px;
+            right: 0;
+            border: 1.5px solid rgba(247, 215, 107, 0.72);
+            border-right: none;
+            border-radius: 14px 0 0 14px;
+            pointer-events: none;
+        }
+
+        .door-frame-left::before {
+            content: '';
+            position: absolute;
+            top: 4px;
+            bottom: 4px;
+            left: 4px;
+            right: 0;
+            border: 1px solid rgba(224, 168, 30, 0.42);
+            border-right: none;
+            border-radius: 10px 0 0 10px;
+            pointer-events: none;
+        }
+
+        .door-frame-right {
+            position: absolute;
+            top: 14px;
+            bottom: 14px;
+            right: 14px;
+            left: 0;
+            border: 1.5px solid rgba(247, 215, 107, 0.72);
+            border-left: none;
+            border-radius: 0 14px 14px 0;
+            pointer-events: none;
+        }
+
+        .door-frame-right::before {
+            content: '';
+            position: absolute;
+            top: 4px;
+            bottom: 4px;
+            right: 4px;
+            left: 0;
+            border: 1px solid rgba(224, 168, 30, 0.42);
+            border-left: none;
+            border-radius: 0 10px 10px 0;
+            pointer-events: none;
+        }
+
+        /* Crisp vertical center gold seam mathematically locked at 50% */
+        .cover-seam-line {
+            position: absolute;
+            top: 14px;
+            bottom: 14px;
+            left: 50%;
+            width: 1px;
+            transform: translateX(-50%);
+            z-index: 2;
+            background: linear-gradient(
+                180deg,
+                rgba(247, 215, 107, 0.72) 0%,
+                rgba(247, 215, 107, 0.42) 22%,
+                rgba(247, 215, 107, 0.42) 78%,
+                rgba(247, 215, 107, 0.72) 100%
+            );
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        /* Center seal & minimal classic text layered cleanly across the exact seam */
+        .cover-center-content {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+            text-align: center;
+            pointer-events: none;
+            transition: opacity 0.55s ease, transform 0.6s ease;
+        }
+
+        .cover-sacred-line {
+            font-family: 'Noto Serif Gujarati', serif;
+            font-size: 15px;
+            line-height: 1.4;
+            font-weight: 700;
+            letter-spacing: 0;
+            color: #F7D76B;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+            margin-bottom: 20px;
+        }
+
+        .kankotri-seal {
+            position: relative;
+            width: 148px;
+            height: 148px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, #7D1C1C 0%, #4C0C0C 78%, #3B0808 100%);
+            border: 2px solid #F7D76B;
+            box-shadow:
+                0 0 0 5px rgba(88, 17, 17, 0.92),
+                0 0 0 6.5px rgba(224, 168, 30, 0.68),
+                0 14px 36px rgba(0, 0, 0, 0.45),
+                inset 0 0 18px rgba(247, 215, 107, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 24px;
+            animation: sealHaloPulse 3.4s ease-in-out infinite;
+        }
+
+        @keyframes sealHaloPulse {
+            0%, 100% {
+                box-shadow:
+                    0 0 0 5px rgba(88, 17, 17, 0.92),
+                    0 0 0 6.5px rgba(224, 168, 30, 0.68),
+                    0 0 22px rgba(247, 215, 107, 0.28),
+                    0 14px 36px rgba(0, 0, 0, 0.45);
+            }
+            50% {
+                box-shadow:
+                    0 0 0 5px rgba(88, 17, 17, 0.92),
+                    0 0 0 6.5px rgba(247, 215, 107, 0.96),
+                    0 0 38px rgba(247, 215, 107, 0.52),
+                    0 14px 36px rgba(0, 0, 0, 0.45);
+            }
+        }
+
+        /* Symmetric 3-column grid locks the heart strictly at 50% under the Ganeshji seal */
+        .cover-couple-row {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            column-gap: 12px;
+            width: 100%;
+            max-width: 360px;
+            margin-bottom: 20px;
+            font-family: 'Noto Serif Gujarati', serif;
+            font-size: 25px;
+            font-weight: 700;
+            line-height: 1.25;
+            letter-spacing: 0;
+            color: #FDF8F0;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+        }
+
+        .cover-couple-left {
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .cover-couple-right {
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        .cover-couple-heart {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Optical vertical alignment for Gujarati serif metrics */
+            transform: translateY(-0.09em);
+        }
+
+        .cover-divider {
+            width: 164px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(247, 215, 107, 0.85), transparent);
+            margin-bottom: 22px;
+        }
+
+        @keyframes tapPromptPulse {
+            0%, 100% { transform: scale(1); opacity: 0.94; }
+            50% { transform: scale(1.035); opacity: 1; }
+        }
+
+        .cover-tap-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 22px;
+            border-radius: 9999px;
+            background: rgba(224, 168, 30, 0.16);
+            border: 1px solid rgba(247, 215, 107, 0.78);
+            color: #F7D76B;
+            font-family: 'Noto Serif Gujarati', serif;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.25;
+            letter-spacing: 0;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+            backdrop-filter: blur(2px);
+            animation: tapPromptPulse 2.8s ease-in-out infinite;
+        }
+
+        .cover-tap-icon {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+            display: block;
+            transform: translateY(-0.04em);
+        }
+
+        /* Opening 3D Gatefold Swing States */
+        .kankotri-cover.is-opening .cover-center-content {
+            opacity: 0;
+            transform: scale(1.05);
+        }
+
+        .kankotri-cover.is-opening .cover-seam-line {
+            opacity: 0;
+        }
+
+        .kankotri-cover.is-opening .kankotri-scrim {
+            opacity: 0;
+        }
+
+        .kankotri-cover.is-opening .kankotri-stage {
+            box-shadow: none;
+        }
+
+        .kankotri-cover.is-opening .kankotri-door-left {
+            transform: rotateY(-112deg);
+        }
+
+        .kankotri-cover.is-opening .kankotri-door-right {
+            transform: rotateY(112deg);
+        }
+
+        .kankotri-cover.is-opening .kankotri-door::after {
+            opacity: 1;
+        }
+
+        /* Respect user reduced-motion preference */
+        @media (prefers-reduced-motion: reduce) {
+            .kankotri-door {
+                transition: opacity 0.6s ease;
+            }
+            .kankotri-cover.is-opening .kankotri-door-left,
+            .kankotri-cover.is-opening .kankotri-door-right {
+                transform: none;
+                opacity: 0;
+            }
+            .kankotri-seal,
+            .cover-tap-pill {
+                animation: none;
+            }
+        }
     </style>
 </head>
-<body class="min-h-screen flex flex-col items-center py-0 sm:py-6 px-0 sm:px-4 antialiased overflow-x-hidden">
+<body class="cover-locked min-h-screen flex flex-col items-center py-0 sm:py-6 px-0 sm:px-4 antialiased overflow-x-hidden">
+
+    <!-- 3D Gatefold Kankotri Cover Overlay (Identical 540px Stage on Phone & Laptop) -->
+    <div id="kankotriCover" class="kankotri-cover" role="button" tabindex="0" aria-label="નિમંત્રણ પત્રિકા ખોલવા માટે ટચ કરો">
+
+        <!-- Soft cream-gold dotted backdrop matching page margins on laptop -->
+        <div class="kankotri-scrim" aria-hidden="true"></div>
+
+        <!-- Centered 540px Gatefold Stage (matches main invitation card width) -->
+        <div class="kankotri-stage">
+
+            <!-- Left Folding Door Panel -->
+            <div class="kankotri-door kankotri-door-left" aria-hidden="true">
+                <div class="door-frame-left">
+                    <!-- Top-left ornamental mandala corner -->
+                    <svg class="absolute top-0 left-0 w-16 h-16 text-gold-light/55" viewBox="0 0 100 100" fill="none">
+                        <path d="M0 0 L100 0 C55 6 6 55 0 100 Z" fill="currentColor" opacity="0.16"/>
+                        <path d="M10 10 C38 10 56 28 56 56 M10 10 C10 38 28 56 56 56" stroke="currentColor" stroke-width="1.3"/>
+                        <circle cx="26" cy="26" r="5" stroke="currentColor" stroke-width="1.3"/>
+                    </svg>
+                    <!-- Bottom-left ornamental mandala corner -->
+                    <svg class="absolute bottom-0 left-0 w-16 h-16 text-gold-light/55 transform scale-y-[-1]" viewBox="0 0 100 100" fill="none">
+                        <path d="M0 0 L100 0 C55 6 6 55 0 100 Z" fill="currentColor" opacity="0.16"/>
+                        <path d="M10 10 C38 10 56 28 56 56 M10 10 C10 38 28 56 56 56" stroke="currentColor" stroke-width="1.3"/>
+                        <circle cx="26" cy="26" r="5" stroke="currentColor" stroke-width="1.3"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Right Folding Door Panel -->
+            <div class="kankotri-door kankotri-door-right" aria-hidden="true">
+                <div class="door-frame-right">
+                    <!-- Top-right ornamental mandala corner -->
+                    <svg class="absolute top-0 right-0 w-16 h-16 text-gold-light/55 transform scale-x-[-1]" viewBox="0 0 100 100" fill="none">
+                        <path d="M0 0 L100 0 C55 6 6 55 0 100 Z" fill="currentColor" opacity="0.16"/>
+                        <path d="M10 10 C38 10 56 28 56 56 M10 10 C10 38 28 56 56 56" stroke="currentColor" stroke-width="1.3"/>
+                        <circle cx="26" cy="26" r="5" stroke="currentColor" stroke-width="1.3"/>
+                    </svg>
+                    <!-- Bottom-right ornamental mandala corner -->
+                    <svg class="absolute bottom-0 right-0 w-16 h-16 text-gold-light/55 transform scale-[-1]" viewBox="0 0 100 100" fill="none">
+                        <path d="M0 0 L100 0 C55 6 6 55 0 100 Z" fill="currentColor" opacity="0.16"/>
+                        <path d="M10 10 C38 10 56 28 56 56 M10 10 C10 38 28 56 56 56" stroke="currentColor" stroke-width="1.3"/>
+                        <circle cx="26" cy="26" r="5" stroke="currentColor" stroke-width="1.3"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Dead-center gold seam line -->
+            <div class="cover-seam-line" aria-hidden="true"></div>
+
+            <!-- Center Medallion & Minimal Classic Cover Text (Aligned Strictly at 50%) -->
+            <div class="cover-center-content">
+                <p class="cover-sacred-line">|| શ્રી ગણેશાય નમઃ ||</p>
+
+                <!-- Royal Circular Seal: Shows built-in Gold SVG by default; swaps to ganesh.png once uploaded -->
+                <div class="kankotri-seal">
+                    <!-- Optional custom image slot: upload ganesh.png next to index.html to replace the SVG automatically -->
+                    <img id="ganeshCustomImg" src="ganesh.png" alt="શ્રી ગણેશાય નમઃ" decoding="async"
+                         class="hidden w-full h-full object-contain object-center p-2.5 select-none" draggable="false">
+
+                    <!-- Built-in Royal Gold Shree Ganeshji SVG (default & automatic fallback) -->
+                    <svg id="ganeshFallbackSvg" class="w-[116px] h-[116px] block" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="ganeshGoldGrad" x1="20" y1="12" x2="100" y2="108" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FCE79C"/>
+                                <stop offset="50%" stop-color="#E5AE24"/>
+                                <stop offset="100%" stop-color="#B8820B"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Delicate Inner Seal Aura Ring -->
+                        <circle cx="60" cy="60" r="53" stroke="url(#ganeshGoldGrad)" stroke-width="1" stroke-dasharray="2.5 3" opacity="0.72"/>
+
+                        <!-- Mukut (Crown) -->
+                        <path d="M60 12 C62.8 15.8 63.2 18.8 60 21 C56.8 18.8 57.2 15.8 60 12 Z" fill="url(#ganeshGoldGrad)"/>
+                        <path d="M44 35 C45 25 52.5 22.5 60 22.5 C67.5 22.5 75 25 76 35 Z" fill="url(#ganeshGoldGrad)" opacity="0.92"/>
+                        <path d="M48 27 Q60 20 72 27" stroke="#571010" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+                        <circle cx="60" cy="30" r="2.2" fill="#571010"/>
+                        <path d="M41.5 35.5 Q60 39.5 78.5 35.5" stroke="url(#ganeshGoldGrad)" stroke-width="2.6" stroke-linecap="round"/>
+
+                        <!-- Symmetrical Royal Ears -->
+                        <path d="M41 40 C26 36 17.5 48 21.5 61.5 C24.5 71 33.5 73.5 41.5 68.5" stroke="url(#ganeshGoldGrad)" stroke-width="2.6" stroke-linecap="round"/>
+                        <path d="M37.5 46 C29 44.5 25.5 52 27.5 59.5 C29.2 65 34 66 38.5 63.5" stroke="url(#ganeshGoldGrad)" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+
+                        <path d="M79 40 C94 36 102.5 48 98.5 61.5 C95.5 71 86.5 73.5 78.5 68.5" stroke="url(#ganeshGoldGrad)" stroke-width="2.6" stroke-linecap="round"/>
+                        <path d="M82.5 46 C91 44.5 94.5 52 92.5 59.5 C90.8 65 86 66 81.5 63.5" stroke="url(#ganeshGoldGrad)" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+
+                        <!-- Head Temple Contours -->
+                        <path d="M43 39.5 C39.5 47 40 57 44 66" stroke="url(#ganeshGoldGrad)" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M77 39.5 C80.5 47 80 57 76 66" stroke="url(#ganeshGoldGrad)" stroke-width="2.2" stroke-linecap="round"/>
+
+                        <!-- Auspicious Tilak -->
+                        <path d="M60 40 C62.2 43 62.2 46 60 49 C57.8 46 57.8 43 60 40 Z" fill="url(#ganeshGoldGrad)"/>
+                        <path d="M51 44.5 Q60 47 69 44.5" stroke="url(#ganeshGoldGrad)" stroke-width="1.3" stroke-linecap="round" opacity="0.75"/>
+
+                        <!-- Brows & Serene Closed Eyes -->
+                        <path d="M45 53.5 Q51.5 48 57.5 53.2" stroke="url(#ganeshGoldGrad)" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M75 53.5 Q68.5 48 62.5 53.2" stroke="url(#ganeshGoldGrad)" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M46.5 58 Q51 60.8 55.2 58" stroke="url(#ganeshGoldGrad)" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M64.8 58 Q69 60.8 73.5 58" stroke="url(#ganeshGoldGrad)" stroke-width="1.6" stroke-linecap="round"/>
+
+                        <!-- Small Auspicious Tusks -->
+                        <path d="M52 70 L45.5 73.5 C46.8 75.8 50.2 75.6 53 73.2 Z" fill="url(#ganeshGoldGrad)"/>
+                        <path d="M65.5 68.5 L70 71 C69 72.5 67 72.5 65 71 Z" fill="url(#ganeshGoldGrad)" opacity="0.9"/>
+
+                        <!-- Graceful Vamamukhi Trunk -->
+                        <path d="M54 52 C52 63 51 75 55.5 84.5 C59.8 93.2 70.5 95 76.2 88.2 C80.2 83.5 78.2 76.5 72.8 76 C68.5 75.6 66 78.8 67.2 82 C68 84 70.4 84.5 71.9 83.2 C70.8 81.8 71.4 79.8 73.1 80.2 C74.7 80.6 74.8 83.3 73 85.4 C69.8 89 63.5 87.6 61.2 82 C59.2 77 61 65 66 52 Z"
+                              fill="url(#ganeshGoldGrad)"/>
+                        <!-- Subtle Trunk Ornament Strokes -->
+                        <path d="M55.8 62.5 Q59 64.2 62.2 62.5" stroke="#571010" stroke-width="1.15" stroke-linecap="round" opacity="0.65"/>
+                        <path d="M55.2 68.5 Q58.5 70.2 61.5 68.5" stroke="#571010" stroke-width="1.15" stroke-linecap="round" opacity="0.65"/>
+
+                        <!-- Decorative Lotus Base Arc -->
+                        <path d="M35 97 Q47.5 93 60 100 Q72.5 93 85 97" stroke="url(#ganeshGoldGrad)" stroke-width="1.6" stroke-linecap="round" opacity="0.88"/>
+                        <circle cx="60" cy="103.5" r="1.8" fill="url(#ganeshGoldGrad)" opacity="0.9"/>
+                    </svg>
+                </div>
+
+                <!-- Couple Names Row (3-Column Grid locks Heart strictly on center seam) -->
+                <div class="cover-couple-row">
+                    <span class="cover-couple-left">ચિ. રાજ</span>
+                    <span class="cover-couple-heart" aria-hidden="true">
+                        <svg class="w-5 h-5 text-gold-light block" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </span>
+                    <span class="cover-couple-right">ચિ. જીનલ</span>
+                </div>
+
+                <!-- Subtle Gold Hairline -->
+                <div class="cover-divider" aria-hidden="true"></div>
+
+                <!-- Gentle Pulsing Touch Prompt -->
+                <span class="cover-tap-pill">
+                    <svg class="cover-tap-icon" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v2m0 10v2m7-7h-2M7 12H5m11.364-4.364l-1.414 1.414M9.05 14.95l-1.414 1.414m8.728 0l-1.414-1.414M9.05 9.05L7.636 7.636"/>
+                    </svg>
+                    <span>ખોલવા માટે ટચ કરો</span>
+                </span>
+            </div>
+
+        </div>
+    </div>
 
     <!-- Discreet Demo Preview Bar (Only shown when ?demo=1 is in the URL) -->
     <div id="demoBar" class="hidden w-full max-w-[540px] mb-2 sm:mb-3 px-3 py-2 bg-maroon-dark/95 text-ivory sm:rounded-2xl shadow-md border border-gold/50 text-xs">
@@ -587,8 +1109,8 @@
         const GUEST_LIST = {};
 
         /**
-         * RFC-4180 CSV parser that handles quoted cells, escaped quotes, UTF-8 BOM, and multiline values.
-         * Maps: row[0] = ID, row[1] = Name, row[2] = Members, row[8] = Group (All / Morning).
+         * RFC-4180 CSV parser handling quoted cells, escaped quotes, UTF-8 BOM, and multiline values.
+         * Maps: row[0] = ID, row[1] = Name, row[2] = Members, row[8] = Event Group (All / Morning).
          */
         function parseCSVToGuestMap(csvText) {
             const cleanCsv = (csvText || '').replace(/^\uFEFF/, '');
@@ -641,11 +1163,11 @@
             // Skip header row (index 0)
             for (let i = 1; i < rows.length; i++) {
                 const row = rows[i];
-                const id = row[0] ? row[0].trim() : '';
-                const name = row[1] ? row[1].trim() : '';
-                const rawMembers = row[2] ? row[2].trim() : 'સહપરિવાર';
+                const id = (row[0] || '').trim();
+                const name = (row[1] || '').trim();
+                const rawMembers = (row[2] || '').trim() || 'સહપરિવાર';
                 const members = rawMembers.replace(/^આપ\s+બંને$/, 'બંને');
-                const group = row[8] ? row[8].trim() : 'All';
+                const group = (row[8] || '').trim() || 'All';
 
                 if (id && name) {
                     guestMap[id] = { name, members, group };
@@ -655,6 +1177,16 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+            // Ensure guests always begin at the top of the card behind the Kankotri cover
+            try {
+                if ('scrollRestoration' in history) {
+                    history.scrollRestoration = 'manual';
+                }
+                window.scrollTo(0, 0);
+            } catch (err) {
+                // Ignore restricted history/scroll API errors
+            }
+
             // 1. Convert English digits to Gujarati digits
             const guDigits = ['૦', '૧', '૨', '૩', '૪', '૫', '૬', '૭', '૮', '૯'];
             function toGujaratiNum(num) {
@@ -826,44 +1358,48 @@
 
             // 5. Add to Calendar (.ics download tailored to All vs Morning)
             document.getElementById('addToCalendarBtn').addEventListener('click', () => {
-                const isMorning = currentGroup === 'Morning';
-                const icsLines = isMorning ? [
-                    'BEGIN:VCALENDAR',
-                    'VERSION:2.0',
-                    'PRODID:-//Pokar Family//Gujarati Wedding Invite//GU',
-                    'CALSCALE:GREGORIAN',
-                    'BEGIN:VEVENT',
-                    'DTSTART:20270209T000000Z', // 05:30 AM IST (Feb 9, 2027)
-                    'DTEND:20270209T090000Z',   // 02:30 PM IST (Feb 9, 2027)
-                    'SUMMARY:શુભ પ્રસંગો - ચિ. રાજ અને ચિ. જીનલ',
-                    'DESCRIPTION:ગણેશ સ્થાપના, માંડવા, મામેરું અને બપોરનું ભોજન (મંગળવાર, ૦૯ ફેબ્રુઆરી ૨૦૨૭). સમસ્ત પોકાર પરિવાર (નાશિક)',
-                    'LOCATION:અભિષેક ઈડન ગાર્ડન, દિંડોરી રોડ, ધકામ્બે, નાશિક, મહારાષ્ટ્ર - 422004',
-                    'END:VEVENT',
-                    'END:VCALENDAR'
-                ] : [
-                    'BEGIN:VCALENDAR',
-                    'VERSION:2.0',
-                    'PRODID:-//Pokar Family//Gujarati Wedding Invite//GU',
-                    'CALSCALE:GREGORIAN',
-                    'BEGIN:VEVENT',
-                    'DTSTART:20270211T033000Z', // 09:00 AM IST (Feb 11, 2027)
-                    'DTEND:20270211T163000Z',   // 10:00 PM IST (Feb 11, 2027)
-                    'SUMMARY:શુભ વિવાહ - ચિ. રાજ અને ચિ. જીનલ',
-                    'DESCRIPTION:શુભ લગ્ન — જાન સામૈયું અને હસ્તમેળાપ (ગુરુવાર, ૧૧ ફેબ્રુઆરી ૨૦૨૭). સમસ્ત પોકાર પરિવાર (નાશિક)',
-                    'LOCATION:અભિષેક ઈડન ગાર્ડન, દિંડોરી રોડ, ધકામ્બે, નાશિક, મહારાષ્ટ્ર - 422004',
-                    'END:VEVENT',
-                    'END:VCALENDAR'
-                ];
+                try {
+                    const isMorning = currentGroup === 'Morning';
+                    const icsLines = isMorning ? [
+                        'BEGIN:VCALENDAR',
+                        'VERSION:2.0',
+                        'PRODID:-//Pokar Family//Gujarati Wedding Invite//GU',
+                        'CALSCALE:GREGORIAN',
+                        'BEGIN:VEVENT',
+                        'DTSTART:20270209T000000Z', // 05:30 AM IST (Feb 9, 2027)
+                        'DTEND:20270209T090000Z',   // 02:30 PM IST (Feb 9, 2027)
+                        'SUMMARY:શુભ પ્રસંગો - ચિ. રાજ અને ચિ. જીનલ',
+                        'DESCRIPTION:ગણેશ સ્થાપના, માંડવા, મામેરું અને બપોરનું ભોજન (મંગળવાર, ૦૯ ફેબ્રુઆરી ૨૦૨૭). સમસ્ત પોકાર પરિવાર (નાશિક)',
+                        'LOCATION:અભિષેક ઈડન ગાર્ડન, દિંડોરી રોડ, ધકામ્બે, નાશિક, મહારાષ્ટ્ર - 422004',
+                        'END:VEVENT',
+                        'END:VCALENDAR'
+                    ] : [
+                        'BEGIN:VCALENDAR',
+                        'VERSION:2.0',
+                        'PRODID:-//Pokar Family//Gujarati Wedding Invite//GU',
+                        'CALSCALE:GREGORIAN',
+                        'BEGIN:VEVENT',
+                        'DTSTART:20270211T033000Z', // 09:00 AM IST (Feb 11, 2027)
+                        'DTEND:20270211T163000Z',   // 10:00 PM IST (Feb 11, 2027)
+                        'SUMMARY:શુભ વિવાહ - ચિ. રાજ અને ચિ. જીનલ',
+                        'DESCRIPTION:શુભ લગ્ન — જાન સામૈયું અને હસ્તમેળાપ (ગુરુવાર, ૧૧ ફેબ્રુઆરી ૨૦૨૭). સમસ્ત પોકાર પરિવાર (નાશિક)',
+                        'LOCATION:અભિષેક ઈડન ગાર્ડન, દિંડોરી રોડ, ધકામ્બે, નાશિક, મહારાષ્ટ્ર - 422004',
+                        'END:VEVENT',
+                        'END:VCALENDAR'
+                    ];
 
-                const blob = new Blob([icsLines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
-                const url = URL.createObjectURL(blob);
-                const link = document.createElement('a');
-                link.href = url;
-                link.download = isMorning ? 'Raj_Jinal_Shubh_Prasango.ics' : 'Raj_Jinal_Wedding_Invite.ics';
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                URL.revokeObjectURL(url);
+                    const blob = new Blob([icsLines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = isMorning ? 'Raj_Jinal_Shubh_Prasango.ics' : 'Raj_Jinal_Wedding_Invite.ics';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    URL.revokeObjectURL(url);
+                } catch (err) {
+                    console.warn('Could not download calendar invite:', err);
+                }
             });
 
             // =========================================================================
@@ -879,7 +1415,10 @@
             let triedUppercaseFallback = false;
             let shouldRetryPlayOnFallback = false;
             let hasAutoTriggeredOnScroll = false;
-            let hasPreloadedOnGesture = false;
+            let hasUnlockedAudio = false;
+            let isPrimingAudio = false;
+            let isCoverFinished = false;
+            let voiceObserverStarted = false;
             let currentVoiceState = 'idle'; // 'idle' | 'playing' | 'ended'
 
             function setVoiceUI(state) {
@@ -904,10 +1443,15 @@
             if (audioEl) {
                 // Automatic filename-case fallback for GitHub Pages (dirgh.wav -> Dirgh.wav)
                 audioEl.addEventListener('error', () => {
+                    const wasPriming = isPrimingAudio;
                     if (!triedUppercaseFallback) {
-                        const retryPlay = shouldRetryPlayOnFallback;
+                        const retryPlay = shouldRetryPlayOnFallback && !wasPriming;
                         triedUppercaseFallback = true;
                         shouldRetryPlayOnFallback = false;
+                        if (wasPriming) {
+                            isPrimingAudio = false;
+                            audioEl.muted = false;
+                        }
                         audioEl.src = 'Dirgh.wav';
                         audioEl.load();
                         if (retryPlay) {
@@ -915,22 +1459,28 @@
                         }
                     } else {
                         shouldRetryPlayOnFallback = false;
+                        isPrimingAudio = false;
+                        audioEl.muted = false;
                         setVoiceUI('idle');
                     }
                 });
 
                 audioEl.addEventListener('play', () => {
+                    // Ignore silent unlock play event so the ribbon UI does not flicker
+                    if (isPrimingAudio) return;
                     shouldRetryPlayOnFallback = false;
                     setVoiceUI('playing');
                 });
 
                 audioEl.addEventListener('pause', () => {
+                    if (isPrimingAudio) return;
                     if (!audioEl.ended) {
                         setVoiceUI('idle');
                     }
                 });
 
                 audioEl.addEventListener('ended', () => {
+                    if (isPrimingAudio) return;
                     try {
                         audioEl.currentTime = 0;
                     } catch (e) {
@@ -940,9 +1490,56 @@
                 });
             }
 
+            /**
+             * Unlocks the <audio> element synchronously inside the guest's cover-open tap
+             * (muted play -> immediate pause -> reset -> unmute), satisfying iOS Safari,
+             * Android Chrome, and WhatsApp in-app browser autoplay policies.
+             */
+            function unlockAudioOnCoverTap() {
+                if (!audioEl || hasUnlockedAudio) return;
+                hasUnlockedAudio = true;
+                isPrimingAudio = true;
+
+                try {
+                    audioEl.muted = true;
+                    if (audioEl.readyState === 0 && audioEl.networkState === 0) {
+                        audioEl.load();
+                    }
+                    const primePromise = audioEl.play();
+                    if (primePromise !== undefined) {
+                        primePromise
+                            .then(() => {
+                                audioEl.pause();
+                                try {
+                                    audioEl.currentTime = 0;
+                                } catch (e) {
+                                    // Ignore seek reset errors
+                                }
+                                audioEl.muted = false;
+                                setTimeout(() => {
+                                    isPrimingAudio = false;
+                                }, 120);
+                            })
+                            .catch(() => {
+                                audioEl.muted = false;
+                                isPrimingAudio = false;
+                            });
+                    } else {
+                        audioEl.pause();
+                        audioEl.muted = false;
+                        isPrimingAudio = false;
+                    }
+                } catch (err) {
+                    audioEl.muted = false;
+                    isPrimingAudio = false;
+                }
+            }
+
             function safePlayVoice(restart = false) {
                 if (!audioEl) return;
                 try {
+                    isPrimingAudio = false;
+                    audioEl.muted = false;
                     shouldRetryPlayOnFallback = true;
                     if (restart) {
                         audioEl.currentTime = 0;
@@ -954,7 +1551,7 @@
                             if (!err || (err.name !== 'NotSupportedError' && err.name !== 'AbortError')) {
                                 shouldRetryPlayOnFallback = false;
                             }
-                            // Autoplay blocked or file missing in Preview mode — keep button clickable
+                            // Autoplay blocked or file missing — keep button clickable
                             setVoiceUI('idle');
                         });
                     }
@@ -967,6 +1564,7 @@
             // Toggle Play / Pause / Replay on manual button click
             if (voiceToggleBtn && audioEl) {
                 voiceToggleBtn.addEventListener('click', () => {
+                    hasUnlockedAudio = true;
                     if (!audioEl.paused && !audioEl.ended) {
                         shouldRetryPlayOnFallback = false;
                         audioEl.pause();
@@ -978,41 +1576,128 @@
                 });
             }
 
-            // Gently preload audio on the guest's first tap (never interrupts active playback)
-            function preloadAudioOnFirstGesture() {
-                if (hasPreloadedOnGesture || !audioEl) return;
-                hasPreloadedOnGesture = true;
-                try {
-                    if (audioEl.paused && audioEl.readyState === 0 && audioEl.networkState === 0) {
-                        audioEl.load();
-                    }
-                } catch (e) {
-                    // Ignore browser preload restrictions
-                }
-                document.removeEventListener('pointerdown', preloadAudioOnFirstGesture);
-                document.removeEventListener('touchstart', preloadAudioOnFirstGesture);
-            }
-            document.addEventListener('pointerdown', preloadAudioOnFirstGesture, { passive: true });
-            document.addEventListener('touchstart', preloadAudioOnFirstGesture, { passive: true });
+            /**
+             * Starts the center-screen scroll observer ONLY after the Kankotri doors finish opening,
+             * preventing audio from firing behind the cover on tall desktop viewports.
+             */
+            function startVoiceScrollObserver() {
+                if (voiceObserverStarted || !('IntersectionObserver' in window) || !voiceRibbon) return;
+                voiceObserverStarted = true;
 
-            // Trigger playback ONCE only after Dirgh's voice ribbon scrolls into the center zone of the screen
-            if ('IntersectionObserver' in window && voiceRibbon) {
                 const voiceObserver = new IntersectionObserver((entries) => {
                     entries.forEach(entry => {
-                        if (entry.isIntersecting && !hasAutoTriggeredOnScroll) {
+                        if (entry.isIntersecting && isCoverFinished && !hasAutoTriggeredOnScroll) {
                             hasAutoTriggeredOnScroll = true;
                             safePlayVoice(false);
                             voiceObserver.unobserve(entry.target);
                         }
                     });
                 }, {
-                    // Active zone sits between 20% from the top and 35% from the bottom (center of viewport),
-                    // preventing audio from firing early as the ribbon barely enters the bottom edge.
+                    // Active zone sits between 20% from the top and 35% from the bottom (center of viewport)
                     rootMargin: '-20% 0px -35% 0px',
                     threshold: 0.75
                 });
 
                 voiceObserver.observe(voiceRibbon);
+            }
+
+            // =========================================================================
+            // 7. 3D GATEFOLD KANKOTRI COVER + CUSTOM GANESH.PNG AUTO-FALLBACK
+            // Shows built-in gold SVG until ganesh.png is uploaded alongside index.html.
+            // =========================================================================
+            const kankotriCover = document.getElementById('kankotriCover');
+            const ganeshCustomImg = document.getElementById('ganeshCustomImg');
+            const ganeshFallbackSvg = document.getElementById('ganeshFallbackSvg');
+            let hasCoverOpened = false;
+
+            // Lock scroll on both html and body while cover is closed
+            document.documentElement.classList.add('cover-locked');
+
+            // Swap SVG -> ganesh.png automatically only when the image loads cleanly
+            function showCustomGaneshImage() {
+                if (!ganeshCustomImg || !ganeshFallbackSvg) return;
+                ganeshCustomImg.classList.remove('hidden');
+                ganeshCustomImg.classList.add('block');
+                ganeshFallbackSvg.classList.add('hidden');
+            }
+
+            function showFallbackGaneshSvg() {
+                if (!ganeshCustomImg || !ganeshFallbackSvg) return;
+                ganeshCustomImg.classList.remove('block');
+                ganeshCustomImg.classList.add('hidden');
+                ganeshFallbackSvg.classList.remove('hidden');
+            }
+
+            if (ganeshCustomImg && ganeshFallbackSvg) {
+                if (ganeshCustomImg.complete) {
+                    if (ganeshCustomImg.naturalWidth > 0) {
+                        showCustomGaneshImage();
+                    } else {
+                        showFallbackGaneshSvg();
+                    }
+                } else {
+                    ganeshCustomImg.addEventListener('load', () => {
+                        if (ganeshCustomImg.naturalWidth > 0) {
+                            showCustomGaneshImage();
+                        }
+                    });
+                    ganeshCustomImg.addEventListener('error', showFallbackGaneshSvg);
+                }
+            }
+
+            /**
+             * Unlocks mobile audio synchronously on tap, triggers the slow 2.1s 3D double-door swing,
+             * removes scroll lock as the doors complete opening, and activates the voice-note observer.
+             */
+            function openKankotriCover() {
+                if (hasCoverOpened) return;
+                hasCoverOpened = true;
+
+                // Prime audio synchronously within the user tap gesture
+                unlockAudioOnCoverTap();
+
+                if (!kankotriCover) {
+                    document.documentElement.classList.remove('cover-locked');
+                    document.body.classList.remove('cover-locked');
+                    isCoverFinished = true;
+                    startVoiceScrollObserver();
+                    return;
+                }
+
+                kankotriCover.classList.add('is-opening');
+
+                // Wait for the full 0.2s delay + 2.1s door swing before gentle fade-out
+                const prefersReducedMotion = window.matchMedia &&
+                    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                const fadeDelay = prefersReducedMotion ? 550 : 2150;
+                const hideDelay = prefersReducedMotion ? 1200 : 2850;
+
+                setTimeout(() => {
+                    kankotriCover.classList.add('is-done');
+                    document.documentElement.classList.remove('cover-locked');
+                    document.body.classList.remove('cover-locked');
+                }, fadeDelay);
+
+                setTimeout(() => {
+                    kankotriCover.style.display = 'none';
+                    isCoverFinished = true;
+                    startVoiceScrollObserver();
+                }, hideDelay);
+            }
+
+            if (kankotriCover) {
+                kankotriCover.addEventListener('click', openKankotriCover);
+                kankotriCover.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openKankotriCover();
+                    }
+                });
+            } else {
+                document.documentElement.classList.remove('cover-locked');
+                document.body.classList.remove('cover-locked');
+                isCoverFinished = true;
+                startVoiceScrollObserver();
             }
         });
     </script>
