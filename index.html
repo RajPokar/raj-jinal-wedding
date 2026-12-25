@@ -7,7 +7,7 @@
 
     <!-- Open Graph Meta Tags for rich WhatsApp Link Previews -->
     <meta property="og:title" content="શુભ વિવાહ નિમંત્રણ | ચિ. રાજ અને ચિ. જીનલ">
-    <meta property="og:description" content="ગુરુવાર, ૧૧ ફેબ્રુઆરી ૨૦૨૭ — આપશ્રીને સહપરિવાર પધારવા સસ્નેહ નિમંત્રણ. લિ. પોકાર પરિવાર (નાશિક)">
+    <meta property="og:description" content="આપશ્રીને પધારવા સસ્નેહ નિમંત્રણ. લિ. પોકાર પરિવાર (નાશિક)">
     <meta property="og:type" content="website">
 
     <!-- Google Fonts: Noto Serif Gujarati & Noto Sans Gujarati -->
@@ -48,7 +48,7 @@
     </script>
 
     <style>
-        /* Smooth scrolling and subtle background texture */
+        /* Smooth scrolling and subtle golden dot background texture */
         html {
             scroll-behavior: smooth;
         }
@@ -91,49 +91,63 @@
             background: linear-gradient(90deg, transparent, #D99B16, #F7D76B, #E0A81E, #F7D76B, #D99B16, transparent);
         }
 
-        /* Gentle floating animation for sacred ornament */
-        @keyframes gentleFloat {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-4px); }
-        }
-        .float-slow {
-            animation: gentleFloat 4s ease-in-out infinite;
-        }
-
-        /* Wave 2: Symmetrical Voice-Note Wave (9 rounded pills pulsing from center) */
+        /* Wave 2: Always-visible Symmetrical Voice-Note Wave (9 rounded pills) */
         @keyframes vnPulse {
             0%, 100% { transform: scaleY(0.32); opacity: 0.72; }
             50% { transform: scaleY(1); opacity: 1; }
         }
+
         .vn-wave {
             display: inline-flex;
             align-items: center;
             gap: 2.5px;
             height: 18px;
         }
+
         .vn-bar {
             width: 2.5px;
             border-radius: 9999px;
             transform-origin: center;
-            animation: vnPulse 0.9s ease-in-out infinite;
+            background: linear-gradient(180deg, #7A1C1C, #E0A81E);
+            transform: scaleY(0.45);
+            opacity: 0.62;
+            transition: opacity 0.25s ease, transform 0.25s ease;
         }
+
+        .vn-wave.is-playing .vn-bar {
+            animation: vnPulse 0.9s ease-in-out infinite;
+            opacity: 1;
+        }
+
         .vn-bar:nth-child(1), .vn-bar:nth-child(9) { height: 34%; animation-delay: 0.36s; }
         .vn-bar:nth-child(2), .vn-bar:nth-child(8) { height: 56%; animation-delay: 0.24s; }
         .vn-bar:nth-child(3), .vn-bar:nth-child(7) { height: 78%; animation-delay: 0.14s; }
         .vn-bar:nth-child(4), .vn-bar:nth-child(6) { height: 92%; animation-delay: 0.06s; }
         .vn-bar:nth-child(5) { height: 100%; animation-delay: 0s; }
+
+        /* Voice Ribbon Container & Active Glow */
+        .voice-ribbon {
+            background: linear-gradient(135deg, rgba(122, 28, 28, 0.08), rgba(247, 215, 107, 0.22), rgba(122, 28, 28, 0.08));
+            border: 1px solid rgba(184, 130, 11, 0.42);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .voice-ribbon.is-playing {
+            border-color: rgba(224, 168, 30, 0.9);
+            box-shadow: 0 0 0 3px rgba(247, 215, 107, 0.32), 0 6px 18px rgba(122, 28, 28, 0.12);
+        }
     </style>
 </head>
-<body class="min-h-screen flex flex-col items-center py-0 sm:py-6 px-0 sm:px-4 antialiased">
+<body class="min-h-screen flex flex-col items-center py-0 sm:py-6 px-0 sm:px-4 antialiased overflow-x-hidden">
 
     <!-- Discreet Demo Preview Bar (Only shown when ?demo=1 is in the URL) -->
     <div id="demoBar" class="hidden w-full max-w-[540px] mb-2 sm:mb-3 px-3 py-2 bg-maroon-dark/95 text-ivory sm:rounded-2xl shadow-md border border-gold/50 text-xs">
         <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="font-semibold text-gold-light">Preview Guest ID (Demo Only):</span>
             <div class="flex flex-wrap items-center gap-1.5">
-                <button type="button" data-demo-id="101" class="demo-btn px-2 py-1 rounded-lg bg-ivory/15 hover:bg-gold hover:text-maroon-dark transition-colors">ID 101 (સહપરિવાર • All)</button>
-                <button type="button" data-demo-id="102" class="demo-btn px-2 py-1 rounded-lg bg-ivory/15 hover:bg-gold hover:text-maroon-dark transition-colors">ID 102 (બંને • Morning)</button>
-                <button type="button" data-demo-id="103" class="demo-btn px-2 py-1 rounded-lg bg-ivory/15 hover:bg-gold hover:text-maroon-dark transition-colors">ID 103 (સહપરિવાર • All)</button>
+                <button type="button" data-demo-id="101" class="demo-btn px-2 py-1 rounded-lg bg-ivory/15 hover:bg-gold hover:text-maroon-dark transition-colors">ID 101 (સહપરિવાર)</button>
+                <button type="button" data-demo-id="102" class="demo-btn px-2 py-1 rounded-lg bg-ivory/15 hover:bg-gold hover:text-maroon-dark transition-colors">ID 102 (બંને)</button>
+                <button type="button" data-demo-id="103" class="demo-btn px-2 py-1 rounded-lg bg-ivory/15 hover:bg-gold hover:text-maroon-dark transition-colors">ID 103 (સહપરિવાર)</button>
                 <button type="button" id="hideDemoBarBtn" class="px-2 py-1 rounded-lg bg-maroon hover:bg-maroon-light border border-gold/40 text-gold-light transition-colors">Hide</button>
             </div>
         </div>
@@ -147,29 +161,29 @@
             <div class="inner-gold-border rounded-2xl p-4 sm:p-6 relative overflow-hidden bg-ivory">
 
                 <!-- Subtle Corner Mandala Ornaments (SVG) -->
-                <svg class="absolute top-0 left-0 w-16 h-16 text-gold/45 pointer-events-none" viewBox="0 0 100 100" fill="none">
+                <svg class="absolute top-0 left-0 w-16 h-16 text-gold/45 pointer-events-none" viewBox="0 0 100 100" fill="none" aria-hidden="true">
                     <path d="M0 0 L100 0 C55 5 5 55 0 100 Z" fill="currentColor" opacity="0.22"/>
                     <path d="M8 8 C35 8 52 25 52 52 M8 8 C8 35 25 52 52 52" stroke="currentColor" stroke-width="1.3"/>
                     <circle cx="24" cy="24" r="5" stroke="currentColor" stroke-width="1.3"/>
                 </svg>
-                <svg class="absolute top-0 right-0 w-16 h-16 text-gold/45 pointer-events-none transform scale-x-[-1]" viewBox="0 0 100 100" fill="none">
+                <svg class="absolute top-0 right-0 w-16 h-16 text-gold/45 pointer-events-none transform scale-x-[-1]" viewBox="0 0 100 100" fill="none" aria-hidden="true">
                     <path d="M0 0 L100 0 C55 5 5 55 0 100 Z" fill="currentColor" opacity="0.22"/>
                     <path d="M8 8 C35 8 52 25 52 52 M8 8 C8 35 25 52 52 52" stroke="currentColor" stroke-width="1.3"/>
                     <circle cx="24" cy="24" r="5" stroke="currentColor" stroke-width="1.3"/>
                 </svg>
 
-                <!-- 1. TOP SACRED HEADER -->
+                <!-- 1. TOP SACRED HEADER (Om + Swastik spaced cleanly below corner borders) -->
                 <header class="mt-6 sm:mt-4 pt-1 pb-4 relative z-10 text-center">
                     <div class="flex items-center justify-between gap-2 text-[11px] sm:text-xs font-serifGu font-bold text-maroon tracking-wide">
                         <div class="flex items-center gap-1.5">
                             <!-- Sacred Om (ॐ) -->
-                            <span class="text-gold-dark text-base leading-none font-bold shrink-0" aria-label="ॐ">ॐ</span>
+                            <span class="text-gold-dark text-base leading-none font-bold shrink-0" aria-hidden="true">ॐ</span>
                             <span>|| શ્રી ગણેશાય નમઃ ||</span>
                         </div>
                         <div class="flex items-center gap-1.5">
                             <span>|| શ્રી ઉમિયા માતાય નમઃ ||</span>
                             <!-- Swastik SVG -->
-                            <svg class="w-4 h-4 text-gold-dark shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <svg class="w-4 h-4 text-gold-dark shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                                 <path d="M12 3v18M3 12h18M12 3h6M12 21H6M3 12V6M21 12v6"/>
                                 <circle cx="7.5" cy="7.5" r="1" fill="currentColor" stroke="none"/>
                                 <circle cx="16.5" cy="7.5" r="1" fill="currentColor" stroke="none"/>
@@ -191,9 +205,7 @@
                 <section class="mb-5 relative z-10 reveal visible">
                     <div class="flex items-baseline gap-2 bg-cream/60 px-3.5 py-2.5 rounded-xl border border-gold/35">
                         <span class="font-serifGu text-sm sm:text-base font-bold text-maroon shrink-0">સ્નેહી શ્રી,</span>
-                        <span id="inviteeName" class="flex-1 font-serifGu text-base sm:text-lg font-bold text-maroon-dark border-b-2 border-dotted border-gold pb-0.5 pl-1">
-                            
-                        </span>
+                        <span id="inviteeName" class="flex-1 min-h-[1.75rem] font-serifGu text-base sm:text-lg font-bold text-maroon-dark border-b-2 border-dotted border-gold pb-0.5 pl-1"></span>
                     </div>
                 </section>
 
@@ -203,7 +215,7 @@
                     <p class="text-[13px] sm:text-sm font-serifGu text-gray-800 leading-7 px-1">
                         સહર્ષ જણાવવાનું કે કુળદેવી શ્રી ઉમિયામાતાજીની અસીમ કૃપાથી તેમજ વડિલશ્રીઓના આશિર્વાદથી ગામ
                         <span class="font-semibold text-maroon">મંગવાણા</span> હાલ <span class="font-semibold text-maroon">નાશિક</span> નિવાસી
-                        <span class="font-semibold text-maroon">અ.સૌ. ગૌરીબેન તથા શ્રી પ્રવિણભાઈ ખીમજી પોકાર</span> ના સુપુત્ર
+                        <span class="font-semibold text-maroon">અ.સૌ. ગૌરીબેન તથા શ્રી પ્રવીણભાઈ ખીમજી પોકાર</span> ના સુપુત્ર
                     </p>
 
                     <!-- Prominent Couple Highlight Block (Stacked 3 Centered Lines, Stars Visible on Mobile & Desktop) -->
@@ -211,7 +223,7 @@
                         <div class="flex items-center justify-between gap-2 sm:gap-4">
 
                             <!-- Left Traditional Motif -->
-                            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                                 <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="#F7D76B" fill-opacity="0.45"/>
                             </svg>
 
@@ -231,7 +243,7 @@
                             </div>
 
                             <!-- Right Traditional Motif -->
-                            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                                 <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="#F7D76B" fill-opacity="0.45"/>
                             </svg>
 
@@ -329,17 +341,31 @@
 
                 <div class="gold-divider my-6"></div>
 
-                <!-- 5. રૂડું મામેરું શોભાવશે (NAKRAANI FAMILY) -->
+                <!-- 5. રૂડું મામેરું શોભાવશે (NAKRANI FAMILY) -->
                 <section class="text-center reveal">
                     <div class="mb-5">
                         <h2 class="font-serifGu text-base sm:text-lg font-bold text-maroon mb-3">❀ રૂડું મામેરું શોભાવશે ❀</h2>
                         <p class="font-serifGu text-base sm:text-lg font-bold text-maroon mb-3">નાકરાણી પરિવાર, ગામ લક્ષ્મીપર - તરા, હાલે - ભુજ.</p>
-                        <div class="grid grid-cols-2 gap-x-3 gap-y-2 text-xs sm:text-[13px] font-serifGu text-gray-800 bg-cream/55 border border-gold/30 rounded-xl p-3.5">
-                            <p>નાની માં ગં. સ્વ. દેવકાબેન ધનજીભાઈ નાકરાણી</p>
-                            <p>નાના બાપા સ્વ. ધનજીભાઈ રાજા નાકરાણી</p>
-                            <p class="col-span-2 text-center">મામા સ્વ. દેવેન્દ્ર ધનજીભાઈ નાકરાણી</p>
-                            <p>મામા શ્રી મનસુખભાઈ ધનજીભાઈ નાકરાણી</p>
-                            <p>મામી શ્રીમતી વિમળાબેન મનસુખભાઈ નાકરાણી</p>
+                        <div class="grid grid-cols-2 gap-x-3 gap-y-3 text-xs sm:text-[13px] font-serifGu text-gray-800 bg-cream/55 border border-gold/30 rounded-xl p-3.5">
+                            <div>
+                                <p class="font-bold text-maroon mb-0.5">નાના બાપા</p>
+                                <p>સ્વ. ધનજી રાજા નાકરાણી</p>
+                            </div>
+                            <div>
+                                <p class="font-bold text-maroon mb-0.5">નાની માં</p>
+                                <p>સ્વ. દેવકાબેન ધનજી નાકરાણી</p>
+                            </div>
+                            <p class="col-span-2 text-center">
+                                <span class="font-bold text-maroon">મામા</span> સ્વ. દેવેન્દ્ર ધનજી નાકરાણી
+                            </p>
+                            <div>
+                                <p class="font-bold text-maroon mb-0.5">મામા</p>
+                                <p>શ્રી મનસુખ ધનજી નાકરાણી</p>
+                            </div>
+                            <div>
+                                <p class="font-bold text-maroon mb-0.5">મામી</p>
+                                <p>શ્રીમતી વિમળાબેન મનસુખ નાકરાણી</p>
+                            </div>
                             <p class="col-span-2 text-center">અને સમસ્ત નાકરાણી પરિવાર</p>
                         </div>
                     </div>
@@ -347,79 +373,71 @@
 
                 <div class="gold-divider my-6"></div>
 
-                <!-- 6. સ્વાગતોત્સુક (AUDIO OPTION 2 + WAVE 2: VOICE-NOTE WAVE & LIVE GUJARATI CAPTION) -->
+                <!-- 6. સ્વાગતોત્સુક & DIRGH VOICE-NOTE RIBBON -->
                 <section id="swagatSection" class="text-center reveal">
-                    <div class="mb-5">
+                    <div class="mb-4">
                         <h2 class="font-serifGu text-base sm:text-lg font-bold text-maroon mb-3">❀ સ્વાગતોત્સુક ❀</h2>
                         <div class="grid grid-cols-2 gap-x-3 gap-y-2 text-xs sm:text-[13px] font-serifGu text-gray-800 bg-cream/55 border border-gold/30 rounded-xl p-3.5">
-                            <p>શ્રી પ્રવીણ ખીમજી પોકાર</p>
+                            <p>શ્રી પ્રવીણભાઈ ખીમજી પોકાર</p>
                             <p>અ.સૌ. ગૌરીબેન પ્રવીણભાઈ પોકાર</p>
                             <p>શ્રી પંકજ પ્રવીણભાઈ પોકાર</p>
-                            <p>અ.સૌ. મયુરીબેન પંકજભાઈ પોકાર</p>
+                            <p>અ.સૌ. મયુરીબેન પંકજ પોકાર</p>
                             <p>શ્રી મયંક પ્રવીણભાઈ પોકાર</p>
-                            <p>ચિ. દીર્ઘ પંકજ પોકાર</p>
+                            <p>ચિ. દિર્ઘ પંકજ પોકાર</p>
                             <p class="col-span-2 text-center">અને સમસ્ત પોકાર પરિવાર</p>
-
-                            <!-- Soft Maroon Ribbon with Wave 2 & Live Gujarati Caption -->
-                            <div class="col-span-2 pt-2 mt-1">
-                                <div id="audioUI" class="bg-maroon/10 border border-maroon/25 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-center gap-2.5">
-                                    <div data-state="playing" class="hidden items-center gap-2">
-                                        <span class="vn-wave shrink-0" aria-hidden="true">
-                                            <span class="vn-bar bg-gold-dark"></span>
-                                            <span class="vn-bar bg-maroon"></span>
-                                            <span class="vn-bar bg-gold-dark"></span>
-                                            <span class="vn-bar bg-maroon"></span>
-                                            <span class="vn-bar bg-maroon"></span>
-                                            <span class="vn-bar bg-maroon"></span>
-                                            <span class="vn-bar bg-gold-dark"></span>
-                                            <span class="vn-bar bg-maroon"></span>
-                                            <span class="vn-bar bg-gold-dark"></span>
-                                        </span>
-                                    </div>
-                                    <span class="text-xs sm:text-[13px] font-serifGu font-bold text-maroon italic">
-                                        “મારા ચાચુના લગનમાં જરૂર જરૂર આવજો!” <span class="not-italic text-gold-dark font-semibold">— દીર્ઘ</span>
-                                    </span>
-                                    <button type="button" data-state="ended" data-replay-voice
-                                            class="hidden items-center gap-1 bg-ivory hover:bg-maroon hover:text-ivory border border-maroon/30 text-maroon text-[11px] font-serifGu font-bold px-2.5 py-1 rounded-full transition-colors shrink-0">
-                                        <span>↻ ફરી સાંભળો</span>
-                                    </button>
-                                    <button type="button" data-state="blocked" data-replay-voice
-                                            class="inline-flex items-center gap-1 bg-ivory hover:bg-maroon hover:text-ivory border border-maroon/30 text-maroon text-[11px] font-serifGu font-bold px-2.5 py-1 rounded-full transition-colors shrink-0">
-                                        <span>▶ સાંભળો</span>
-                                    </button>
-                                </div>
-                            </div>
                         </div>
+                    </div>
+
+                    <!-- Voice-Note Ribbon placed right below સ્વાગતોત્સુક box (Observed for center-screen trigger) -->
+                    <div id="voiceRibbon" class="voice-ribbon rounded-2xl px-3.5 py-2.5 flex flex-wrap items-center justify-center gap-2.5 shadow-sm">
+                        <span id="voiceWave" class="vn-wave shrink-0" aria-hidden="true">
+                            <span class="vn-bar"></span>
+                            <span class="vn-bar"></span>
+                            <span class="vn-bar"></span>
+                            <span class="vn-bar"></span>
+                            <span class="vn-bar"></span>
+                            <span class="vn-bar"></span>
+                            <span class="vn-bar"></span>
+                            <span class="vn-bar"></span>
+                            <span class="vn-bar"></span>
+                        </span>
+                        <span class="text-xs sm:text-[13px] font-serifGu font-bold text-maroon italic">
+                            “મારા ચાચુના લગનમાં જરૂર જરૂર આવજો!” <span class="not-italic text-gold-dark font-semibold">— દિર્ઘ</span>
+                        </span>
+                        <button type="button" id="voiceToggleBtn"
+                                class="inline-flex items-center gap-1 bg-ivory hover:bg-maroon hover:text-ivory border border-maroon/30 text-maroon text-[11px] font-serifGu font-bold px-3 py-1 rounded-full transition-colors shrink-0 active:scale-[0.97]">
+                            ▶ સાંભળો
+                        </button>
                     </div>
                 </section>
 
                 <div class="gold-divider my-6"></div>
 
-                <!-- 7. શુભ સ્થળ (VENUES & GOOGLE MAPS — Visible for Everyone) -->
+                <!-- 7. શુભ સ્થળ (VENUES & GOOGLE MAPS) -->
                 <section class="reveal">
                     <div class="text-center mb-4">
                         <h2 class="font-serifGu text-xl font-bold text-maroon">❀ શુભ સ્થળ ❀</h2>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                        <!-- Home Address Card -->
+                        <!-- Home Address Card (અવસર નું આંગણું) -->
                         <div class="bg-cream/85 border border-gold/45 rounded-2xl p-4 shadow-sm flex flex-col justify-between">
                             <div class="flex items-start gap-2.5">
                                 <div class="w-8 h-8 rounded-full bg-maroon text-ivory flex items-center justify-center shrink-0 mt-0.5">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11v10a1 1 0 01-1 1h-3m-6 0v-6h6v6"/>
                                     </svg>
                                 </div>
                                 <div class="flex-1">
-                                    <h3 class="font-serifGu text-sm sm:text-base font-bold text-maroon">નિવાસ સ્થાન</h3>
+                                    <h3 class="font-serifGu text-sm sm:text-base font-bold text-maroon">અવસર નું આંગણું</h3>
                                     <p class="text-xs text-gray-700 mt-1 leading-relaxed">
-                                        A 603 & 604, અક્ષરનેસ્ટ, શ્રીરામ નગર, ઔદુંબર લોન્સ ની સામે, રાસબિહારી-મેરી રોડ લિંક રોડ, પંચવટી, નાશિક, મહારાષ્ટ્ર - ૪૨૨૦૦૩
+                                        A 603 &amp; 604, અક્ષરનેસ્ટ, શ્રીરામ નગર, ઔદુંબર લોન્સ ની સામે, રાસબિહારી-મેરી રોડ લિંક રોડ, પંચવટી, નાશિક, મહારાષ્ટ્ર - ૪૨૨૦૦૩
                                     </p>
                                 </div>
                             </div>
                             <a href="https://maps.app.goo.gl/vwV9zXALi874hTXe7" target="_blank" rel="noopener noreferrer"
                                class="mt-3 inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-maroon bg-white hover:bg-maroon hover:text-ivory border border-maroon/30 px-3 py-2 rounded-lg transition-colors w-full">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/>
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
                                 </svg>
@@ -427,24 +445,24 @@
                             </a>
                         </div>
 
-                        <!-- Wedding Venue Card -->
+                        <!-- Wedding Venue Card (પ્રસંગ સ્થળ) -->
                         <div class="bg-cream/85 border border-gold/45 rounded-2xl p-4 shadow-sm flex flex-col justify-between">
                             <div class="flex items-start gap-2.5">
                                 <div class="w-8 h-8 rounded-full bg-maroon text-ivory flex items-center justify-center shrink-0 mt-0.5">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5"/>
                                     </svg>
                                 </div>
                                 <div class="flex-1">
-                                    <h3 class="font-serifGu text-sm sm:text-base font-bold text-maroon">અવસર નું આંગણું</h3>
+                                    <h3 class="font-serifGu text-sm sm:text-base font-bold text-maroon">પ્રસંગ સ્થળ</h3>
                                     <p class="text-xs text-gray-700 mt-1 leading-relaxed">
-                                        અભિષેક ઈડન ગાર્ડન, ગ્લોબલ ઈન્ટરનેશન સ્કૂલ ની સામે, ધકામ્બે, નાશિક, મહારાષ્ટ્ર - ૪૨૨૦૦૪.
+                                        અભિષેક ઈડન ગાર્ડન, ગ્લોબલ ઈન્ટરનેશન સ્કૂલ ની સામે, દિંડોરી રોડ, ધકામ્બે, નાશિક, મહારાષ્ટ્ર - ૪૨૨૦૦૪.
                                     </p>
                                 </div>
                             </div>
                             <a href="https://maps.app.goo.gl/5vEWm1eFRcCEecuB9?g_st=ac" target="_blank" rel="noopener noreferrer"
                                class="mt-3 inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-maroon bg-white hover:bg-maroon hover:text-ivory border border-maroon/30 px-3 py-2 rounded-lg transition-colors w-full">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/>
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
                                 </svg>
@@ -456,21 +474,21 @@
 
                 <div class="gold-divider my-6"></div>
 
-                <!-- 8. સંપર્ક (CONTACT DETAILS — OPTION 2: MINIMAL INLINE TEXT LIST) -->
+                <!-- 8. સંપર્ક (CONTACT DETAILS — MINIMAL INLINE LIST) -->
                 <section class="reveal text-center">
-                    <h2 class="font-serifGu text-xl font-bold text-maroon mb-3">❀ સંપર્ક ❀</h2>
+                    <h2 class="font-serifGu text-base sm:text-lg font-bold text-maroon mb-3">❀ સંપર્ક ❀</h2>
                     <div class="space-y-1.5 text-xs sm:text-sm font-serifGu text-gray-800">
                         <p>
-                            <span class="font-bold text-maroon">પંકજ પોકાર:</span>
-                            <a href="tel:+918407969489" class="inline-block py-0.5 pl-1 text-maroon hover:underline">+91 84079 69489</a>
+                            <span class="font-bold text-maroon">પંકજ પોકાર :</span>
+                            <a href="tel:+918407969489" class="inline-block py-0.5 pl-1 text-gray-800 underline decoration-gold/70 underline-offset-4 hover:text-maroon transition-colors">+91 84079 69489</a>
                         </p>
                         <p>
-                            <span class="font-bold text-maroon">મયંક પોકાર:</span>
-                            <a href="tel:+919673337175" class="inline-block py-0.5 pl-1 text-maroon hover:underline">+91 96733 37175</a>
+                            <span class="font-bold text-maroon">મયંક પોકાર :</span>
+                            <a href="tel:+919673337175" class="inline-block py-0.5 pl-1 text-gray-800 underline decoration-gold/70 underline-offset-4 hover:text-maroon transition-colors">+91 96733 37175</a>
                         </p>
                         <p>
-                            <span class="font-bold text-maroon">મીત પોકાર:</span>
-                            <a href="tel:+918407905092" class="inline-block py-0.5 pl-1 text-maroon hover:underline">+91 84079 05092</a>
+                            <span class="font-bold text-maroon">મીત પોકાર :</span>
+                            <a href="tel:+918407905092" class="inline-block py-0.5 pl-1 text-gray-800 underline decoration-gold/70 underline-offset-4 hover:text-maroon transition-colors">+91 84079 05092</a>
                         </p>
                     </div>
                 </section>
@@ -509,7 +527,7 @@
                 <section class="reveal">
                     <button id="addToCalendarBtn" type="button"
                             class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-gold-dark via-gold to-gold-dark hover:brightness-105 text-white font-semibold text-sm py-3 px-4 rounded-xl shadow-md transition-all active:scale-[0.98]">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                         </svg>
                         <span id="addToCalendarLabel">કેલેન્ડરમાં ઉમેરો (૧૧ ફેબ્રુઆરી ૨૦૨૭)</span>
@@ -534,7 +552,7 @@
         </div>
 
         <!-- Traditional Decorative Floral / Lotus Bottom Border -->
-        <div class="w-full h-10 bg-maroon-dark/95 border-t-2 border-gold flex items-center justify-around px-2 overflow-hidden mt-3">
+        <div class="w-full h-10 bg-maroon-dark/95 border-t-2 border-gold flex items-center justify-around px-2 overflow-hidden mt-3" aria-hidden="true">
             <svg class="w-6 h-6 text-gold-light" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-1.5 3-4 5-4 8a4 4 0 008 0c0-3-2.5-5-4-8zm-6.5 5c-.5 2.5.5 5.5 2.5 7 1-2 .5-5-2.5-7zm13 0c-3 2-3.5 5-2.5 7 2-1.5 3-4.5 2.5-7zM4 17c2.5 1.5 5.5 2 8 2s5.5-.5 8-2c-2.5-.5-5.5 0-8 0s-5.5-.5-8 0z"/></svg>
             <span class="text-gold text-xs">✦</span>
             <svg class="w-6 h-6 text-gold-light" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-1.5 3-4 5-4 8a4 4 0 008 0c0-3-2.5-5-4-8zm-6.5 5c-.5 2.5.5 5.5 2.5 7 1-2 .5-5-2.5-7zm13 0c-3 2-3.5 5-2.5 7 2-1.5 3-4.5 2.5-7zM4 17c2.5 1.5 5.5 2 8 2s5.5-.5 8-2c-2.5-.5-5.5 0-8 0s-5.5-.5-8 0z"/></svg>
@@ -552,25 +570,19 @@
 
     <script>
         // =========================================================================
-        // VOICE MESSAGE AUDIO CONFIG (Production Ready)
-        // Upload dirgh.wav in the same GitHub folder as index.html.
-        // Automatically falls back to Dirgh.wav if capitalized on disk.
-        // =========================================================================
-        const AUDIO_SOURCES = ["dirgh.wav", "Dirgh.wav"];
-
-        // =========================================================================
-        // OPTION 1: GOOGLE SHEETS LIVE CSV INTEGRATION
+        // GOOGLE SHEETS LIVE CSV INTEGRATION
         // Columns expected: Col A = ID, Col B = Guest Name, Col C = Members, Col I = Event Group (All / Morning)
         // =========================================================================
         const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYIrbnydop0BAHWRCjRAXtiu_s95_78QaZKU8xiUQN4HWo9oy9QIo_nHXIMmo8gnsoE2G3OvDSyXHm/pub?gid=0&single=true&output=csv";
 
-        // Fallback Guest List (empty like index git.html so real guests never see a sample name flash)
-        // Format: "ID": { name: "Guest Name in Gujarati", members: "સહપરિવાર" or "બંને", group: "All" or "Morning" }
-        const GUEST_LIST = {
-        };
+        // Empty fallback Guest List so real guests never see a sample name flash
+        const GUEST_LIST = {};
 
-        // Lightweight RFC-4180 CSV parser (handles quoted cells and commas safely)
-        function parseCSV(csvText) {
+        /**
+         * RFC-4180 CSV parser that handles quoted cells, escaped quotes, and multiline values.
+         * Maps: row[0] = ID, row[1] = Name, row[2] = Members, row[8] = Group (All / Morning).
+         */
+        function parseCSVToGuestMap(csvText) {
             const rows = [];
             let currentRow = [];
             let currentVal = '';
@@ -615,7 +627,21 @@
                 currentRow.push(currentVal.trim());
                 rows.push(currentRow);
             }
-            return rows;
+
+            const guestMap = {};
+            // Skip header row (index 0)
+            for (let i = 1; i < rows.length; i++) {
+                const row = rows[i];
+                const id = row[0] ? row[0].trim() : '';
+                const name = row[1] ? row[1].trim() : '';
+                const members = row[2] ? row[2].trim() : 'સહપરિવાર';
+                const group = row[8] ? row[8].trim() : 'All';
+
+                if (id && name) {
+                    guestMap[id] = { name, members, group };
+                }
+            }
+            return guestMap;
         }
 
         document.addEventListener('DOMContentLoaded', () => {
@@ -625,7 +651,7 @@
                 return String(num).padStart(2, '0').replace(/\d/g, d => guDigits[d]);
             }
 
-            // 2. Render Guest Details by ID (Live Google Sheet CSV with Local Fallback)
+            // 2. DOM Element References
             const inviteeNameEl = document.getElementById('inviteeName');
             const dynamicMemberEl = document.getElementById('dynamicMemberText');
             const demoBarEl = document.getElementById('demoBar');
@@ -634,19 +660,22 @@
             const addToCalendarLabelEl = document.getElementById('addToCalendarLabel');
 
             let activeGuestMap = { ...GUEST_LIST };
-            let currentGroup = 'All'; // 'All' or 'Morning'
+            let currentGroup = 'All';
             let targetDate = new Date('2027-02-11T00:00:00+05:30').getTime();
 
+            /**
+             * Applies guest name, member label, event visibility (All vs Morning),
+             * countdown target, and calendar button label.
+             */
             function applyGuestObject(guest) {
                 if (!guest) return;
                 inviteeNameEl.textContent = guest.name || '';
-                dynamicMemberEl.textContent = guest.members || "સહપરિવાર";
+                dynamicMemberEl.textContent = guest.members || 'સહપરિવાર';
 
-                const normalizedGroup = (guest.group || 'All').trim().toLowerCase();
-                currentGroup = (normalizedGroup === 'morning') ? 'Morning' : 'All';
-                const isMorning = currentGroup === 'Morning';
+                const isMorning = /morning/i.test(guest.group || '');
+                currentGroup = isMorning ? 'Morning' : 'All';
 
-                // Show/hide Evening (9th) & Days 10-11 based on Event Group
+                // Toggle evening & Day 2–3 events based on Event Group
                 allOnlyEvents.forEach(el => {
                     if (isMorning) {
                         el.classList.add('hidden');
@@ -655,11 +684,11 @@
                     }
                 });
 
-                // Update Countdown target & Add to Calendar button label
+                // Update Countdown target & Add to Calendar button text
                 if (isMorning) {
                     targetDate = new Date('2027-02-09T05:30:00+05:30').getTime();
-                    countdownTitleEl.textContent = 'શુભ પ્રસંગ ને બાકી સમય';
-                    addToCalendarLabelEl.textContent = 'કેલેન્ડરમાં ઉમેરો (૯ ફેબ્રુઆરી ૨૦૨૭)';
+                    countdownTitleEl.textContent = 'શુભ પ્રસંગો ને બાકી સમય';
+                    addToCalendarLabelEl.textContent = 'કેલેન્ડરમાં ઉમેરો (૦૯ ફેબ્રુઆરી ૨૦૨૭)';
                 } else {
                     targetDate = new Date('2027-02-11T00:00:00+05:30').getTime();
                     countdownTitleEl.textContent = 'શુભ લગ્ન ને બાકી સમય';
@@ -669,11 +698,10 @@
                 updateCountdown();
             }
 
-            function applyGuestById(guestId, guestMap) {
-                const map = guestMap || activeGuestMap;
-                const guest = (guestId && map[guestId])
-                    ? map[guestId]
-                    : (map["101"] || GUEST_LIST["101"]);
+            function applyGuestById(guestId) {
+                const guest = (guestId && activeGuestMap[guestId])
+                    ? activeGuestMap[guestId]
+                    : (activeGuestMap['101'] || GUEST_LIST['101']);
 
                 if (guest) {
                     applyGuestObject(guest);
@@ -693,42 +721,28 @@
                     console.error('Error reading URL params:', err);
                 }
 
-                // Show Demo Preview Bar only when ?demo=1 is present (keeps live root URL clean)
+                // Show Demo Preview Bar only when ?demo=1 is present in URL
                 if (showDemo) {
                     demoBarEl.classList.remove('hidden');
                 }
 
-                // Start countdown immediately while live CSV loads (keeps invitee name blank until matched)
+                // Start countdown immediately while live CSV loads
                 updateCountdown();
 
-                // If Google Sheets CSV URL is configured, fetch live data
                 if (SHEET_CSV_URL && SHEET_CSV_URL.trim().length > 0) {
                     try {
                         const response = await fetch(SHEET_CSV_URL.trim(), { cache: 'no-store' });
                         if (!response.ok) throw new Error('Network response was not ok');
                         const csvText = await response.text();
-                        const rows = parseCSV(csvText);
-                        const liveGuests = {};
-
-                        // Skip header row (index 0)
-                        for (let i = 1; i < rows.length; i++) {
-                            const row = rows[i];
-                            const id = row[0] ? row[0].trim() : '';
-                            const name = row[1] ? row[1].trim() : '';
-                            const members = row[2] ? row[2].trim() : 'સહપરિવાર';
-                            const group = row[8] ? row[8].trim() : 'All'; // Column I (index 8)
-
-                            if (id && name) {
-                                liveGuests[id] = { name, members, group };
-                            }
-                        }
+                        const liveGuests = parseCSVToGuestMap(csvText);
 
                         activeGuestMap = { ...GUEST_LIST, ...liveGuests };
 
                         if (urlId && activeGuestMap[urlId]) {
                             applyGuestObject(activeGuestMap[urlId]);
-                        } else if (!urlId && activeGuestMap["101"]) {
-                            applyGuestObject(activeGuestMap["101"]);
+                        } else if (showDemo && activeGuestMap['101']) {
+                            // Keep plain root URL blank for privacy; auto-load 101 only in ?demo=1 mode
+                            applyGuestObject(activeGuestMap['101']);
                         }
                     } catch (err) {
                         console.warn('Could not load live Google Sheet CSV; keeping default view.', err);
@@ -740,7 +754,7 @@
             document.querySelectorAll('.demo-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const demoId = btn.getAttribute('data-demo-id');
-                    applyGuestById(demoId, activeGuestMap);
+                    applyGuestById(demoId);
                 });
             });
 
@@ -780,7 +794,6 @@
                 secsEl.textContent = toGujaratiNum(seconds);
             }
 
-            // Initialize guest data and start countdown interval
             loadGuestData();
             setInterval(updateCountdown, 1000);
 
@@ -794,14 +807,14 @@
                             observer.unobserve(entry.target);
                         }
                     });
-                }, { threshold: 0.12 });
+                }, { threshold: 0.1 });
 
                 revealElements.forEach(el => observer.observe(el));
             } else {
                 revealElements.forEach(el => el.classList.add('visible'));
             }
 
-            // 5. Add to Calendar (.ics file download tailored to All vs Morning)
+            // 5. Add to Calendar (.ics download tailored to All vs Morning)
             document.getElementById('addToCalendarBtn').addEventListener('click', () => {
                 const isMorning = currentGroup === 'Morning';
                 const icsLines = isMorning ? [
@@ -811,10 +824,10 @@
                     'CALSCALE:GREGORIAN',
                     'BEGIN:VEVENT',
                     'DTSTART:20270209T000000Z', // 05:30 AM IST (Feb 9, 2027)
-                    'DTEND:20270209T093000Z',   // 03:00 PM IST (Feb 9, 2027)
+                    'DTEND:20270209T090000Z',   // 02:30 PM IST (Feb 9, 2027)
                     'SUMMARY:શુભ પ્રસંગો - ચિ. રાજ અને ચિ. જીનલ',
-                    'DESCRIPTION:ગણેશ સ્થાપના, માંડવા, મામેરુ અને બપોરનું ભોજન (મંગળવાર, ૯ ફેબ્રુઆરી ૨૦૨૭). સમસ્ત પોકાર પરિવાર (નાશિક)',
-                    'LOCATION:અભિષેક ઈડન ગાર્ડન, ધકામ્બે, નાશિક, મહારાષ્ટ્ર',
+                    'DESCRIPTION:ગણેશ સ્થાપના, માંડવા, મામેરુ અને બપોરનું ભોજન (મંગળવાર, ૦૯ ફેબ્રુઆરી ૨૦૨૭). સમસ્ત પોકાર પરિવાર (નાશિક)',
+                    'LOCATION:અભિષેક ઈડન ગાર્ડન, દિંડોરી રોડ, ધકામ્બે, નાશિક, મહારાષ્ટ્ર - 422004',
                     'END:VEVENT',
                     'END:VCALENDAR'
                 ] : [
@@ -827,7 +840,7 @@
                     'DTEND:20270211T163000Z',   // 10:00 PM IST (Feb 11, 2027)
                     'SUMMARY:શુભ વિવાહ - ચિ. રાજ અને ચિ. જીનલ',
                     'DESCRIPTION:શુભ લગ્ન — જાન સામૈયું અને હસ્તમેળાપ (ગુરુવાર, ૧૧ ફેબ્રુઆરી ૨૦૨૭). સમસ્ત પોકાર પરિવાર (નાશિક)',
-                    'LOCATION:નાશિક, મહારાષ્ટ્ર',
+                    'LOCATION:અભિષેક ઈડન ગાર્ડન, દિંડોરી રોડ, ધકામ્બે, નાશિક, મહારાષ્ટ્ર - 422004',
                     'END:VEVENT',
                     'END:VCALENDAR'
                 ];
@@ -836,7 +849,7 @@
                 const url = URL.createObjectURL(blob);
                 const link = document.createElement('a');
                 link.href = url;
-                link.download = isMorning ? 'Raj_Jinal_Morning_Invite.ics' : 'Raj_Jinal_Wedding_Invite.ics';
+                link.download = isMorning ? 'Raj_Jinal_Shubh_Prasango.ics' : 'Raj_Jinal_Wedding_Invite.ics';
                 document.body.appendChild(link);
                 link.click();
                 document.body.removeChild(link);
@@ -844,159 +857,152 @@
             });
 
             // =========================================================================
-            // 6. SCROLL-TRIGGERED VOICE MESSAGE (AUDIO OPTION 2 + WAVE 2 — PLAY ONCE)
-            // Plays dirgh.wav once when સ્વાગતોત્સુક scrolls into view (falls back to Dirgh.wav).
+            // 6. DIRGH VOICE MESSAGE PLAYER (CENTER-SCREEN SCROLL TRIGGER)
+            // Plays dirgh.wav once when #voiceRibbon scrolls into the middle of the viewport.
+            // Automatically falls back to Dirgh.wav with retry if capitalized on GitHub.
             // =========================================================================
             const audioEl = document.getElementById('dirghVoiceAudio');
-            const audioUIEl = document.getElementById('audioUI');
-            let currentSourceIndex = 0;
-            let audioAllSourcesFailed = false;
+            const voiceRibbon = document.getElementById('voiceRibbon');
+            const voiceWave = document.getElementById('voiceWave');
+            const voiceToggleBtn = document.getElementById('voiceToggleBtn');
 
-            let hasVoicePlayed = false;
-            let isVoicePlaying = false;
+            let triedUppercaseFallback = false;
+            let shouldRetryPlayOnFallback = false;
+            let hasAutoTriggeredOnScroll = false;
+            let hasPreloadedOnGesture = false;
+            let currentVoiceState = 'idle'; // 'idle' | 'playing' | 'ended'
 
-            function setVoiceUIState(state) {
-                if (!audioUIEl) return;
-                audioUIEl.querySelectorAll('[data-state]').forEach(el => {
-                    const isMatch = el.getAttribute('data-state') === state;
-                    if (isMatch) {
-                        el.classList.remove('hidden');
-                        el.classList.add('inline-flex');
+            function setVoiceUI(state) {
+                currentVoiceState = state;
+                if (!voiceRibbon || !voiceWave || !voiceToggleBtn) return;
+
+                if (state === 'playing') {
+                    voiceRibbon.classList.add('is-playing');
+                    voiceWave.classList.add('is-playing');
+                    voiceToggleBtn.textContent = '❚❚ રોકો';
+                } else if (state === 'ended') {
+                    voiceRibbon.classList.remove('is-playing');
+                    voiceWave.classList.remove('is-playing');
+                    voiceToggleBtn.textContent = '↻ ફરી સાંભળો';
+                } else {
+                    voiceRibbon.classList.remove('is-playing');
+                    voiceWave.classList.remove('is-playing');
+                    voiceToggleBtn.textContent = '▶ સાંભળો';
+                }
+            }
+
+            if (audioEl) {
+                // Automatic filename-case fallback for GitHub Pages (dirgh.wav -> Dirgh.wav)
+                audioEl.addEventListener('error', () => {
+                    if (!triedUppercaseFallback) {
+                        const retryPlay = shouldRetryPlayOnFallback;
+                        triedUppercaseFallback = true;
+                        shouldRetryPlayOnFallback = false;
+                        audioEl.src = 'Dirgh.wav';
+                        audioEl.load();
+                        if (retryPlay) {
+                            safePlayVoice(false);
+                        }
                     } else {
-                        el.classList.add('hidden');
-                        el.classList.remove('inline-flex');
+                        shouldRetryPlayOnFallback = false;
+                        setVoiceUI('idle');
+                    }
+                });
+
+                audioEl.addEventListener('play', () => {
+                    shouldRetryPlayOnFallback = false;
+                    setVoiceUI('playing');
+                });
+
+                audioEl.addEventListener('pause', () => {
+                    if (!audioEl.ended) {
+                        setVoiceUI('idle');
+                    }
+                });
+
+                audioEl.addEventListener('ended', () => {
+                    try {
+                        audioEl.currentTime = 0;
+                    } catch (e) {
+                        // Ignore seek reset errors on unready media streams
+                    }
+                    setVoiceUI('ended');
+                });
+            }
+
+            function safePlayVoice(restart = false) {
+                if (!audioEl) return;
+                try {
+                    shouldRetryPlayOnFallback = true;
+                    if (restart) {
+                        audioEl.currentTime = 0;
+                    }
+                    const playPromise = audioEl.play();
+                    if (playPromise !== undefined) {
+                        playPromise.catch((err) => {
+                            // Keep retry flag active only when source format/load fails before fallback fires
+                            if (!err || (err.name !== 'NotSupportedError' && err.name !== 'AbortError')) {
+                                shouldRetryPlayOnFallback = false;
+                            }
+                            // Autoplay blocked or file missing in Preview mode — keep button clickable
+                            setVoiceUI('idle');
+                        });
+                    }
+                } catch (err) {
+                    shouldRetryPlayOnFallback = false;
+                    setVoiceUI('idle');
+                }
+            }
+
+            // Toggle Play / Pause / Replay on manual button click
+            if (voiceToggleBtn && audioEl) {
+                voiceToggleBtn.addEventListener('click', () => {
+                    if (!audioEl.paused && !audioEl.ended) {
+                        shouldRetryPlayOnFallback = false;
+                        audioEl.pause();
+                    } else if (currentVoiceState === 'ended' || audioEl.ended) {
+                        safePlayVoice(true);
+                    } else {
+                        safePlayVoice(false);
                     }
                 });
             }
 
-            function stopActiveAudio(resetUI = true) {
-                if (audioEl) {
-                    if (!audioEl.paused) {
-                        audioEl.pause();
-                    }
-                    if (audioEl.readyState > 0) {
-                        try {
-                            audioEl.currentTime = 0;
-                        } catch (e) {
-                            // Ignore seek errors on unready media streams
-                        }
-                    }
-                }
-
-                if (isVoicePlaying) {
-                    isVoicePlaying = false;
-                    if (resetUI) setVoiceUIState('ended');
-                }
-            }
-
-            function handleAudioLoadError(isUserClick, sourceIdxAtCall) {
-                if (sourceIdxAtCall !== currentSourceIndex) return;
-
-                if (currentSourceIndex < AUDIO_SOURCES.length - 1) {
-                    currentSourceIndex++;
-                    audioEl.src = AUDIO_SOURCES[currentSourceIndex];
-                    audioEl.load();
-                    attemptRealAudioPlay(isUserClick);
-                    return;
-                }
-
-                if (audioAllSourcesFailed) return;
-                audioAllSourcesFailed = true;
-                isVoicePlaying = false;
-                setVoiceUIState('blocked');
-                console.warn(
-                    'Audio file not found (tried dirgh.wav and Dirgh.wav). Please upload dirgh.wav in the same folder as index.html on GitHub.'
-                );
-            }
-
-            function attemptRealAudioPlay(isUserClick) {
-                const attemptIdx = currentSourceIndex;
-                const playPromise = audioEl.play();
-                if (playPromise !== undefined) {
-                    playPromise.catch((err) => {
-                        if (!isVoicePlaying) return;
-                        if (err && err.name === 'NotAllowedError' && !isUserClick) {
-                            isVoicePlaying = false;
-                            setVoiceUIState('blocked');
-                        } else if (err && err.name === 'AbortError') {
-                            // Ignore aborts caused by pause/source switch
-                        } else {
-                            handleAudioLoadError(isUserClick, attemptIdx);
-                        }
-                    });
-                }
-            }
-
-            function triggerVoiceMessage(isUserClick = false) {
-                stopActiveAudio(false);
-                isVoicePlaying = true;
-                hasVoicePlayed = true;
-                setVoiceUIState('playing');
-
-                if (!audioEl) return;
-
-                if (isUserClick && audioAllSourcesFailed) {
-                    audioAllSourcesFailed = false;
-                    currentSourceIndex = 0;
-                    audioEl.src = AUDIO_SOURCES[0];
-                    audioEl.load();
-                }
-
-                audioEl.onended = () => {
-                    if (isVoicePlaying) {
-                        isVoicePlaying = false;
-                        setVoiceUIState('ended');
-                    }
-                };
-
-                audioEl.onerror = () => {
-                    if (isVoicePlaying) {
-                        handleAudioLoadError(isUserClick, currentSourceIndex);
-                    }
-                };
-
-                attemptRealAudioPlay(isUserClick);
-            }
-
-            // Safely preload real audio on the guest's first tap (without interrupting active playback)
-            function unlockAudioOnce() {
+            // Gently preload audio on the guest's first tap (never interrupts active playback)
+            function preloadAudioOnFirstGesture() {
+                if (hasPreloadedOnGesture || !audioEl) return;
+                hasPreloadedOnGesture = true;
                 try {
-                    if (!isVoicePlaying && audioEl && audioEl.readyState === 0 && audioEl.networkState === 0 && !audioAllSourcesFailed) {
+                    if (audioEl.paused && audioEl.readyState === 0 && audioEl.networkState === 0) {
                         audioEl.load();
                     }
-                    document.removeEventListener('pointerdown', unlockAudioOnce);
-                    document.removeEventListener('touchstart', unlockAudioOnce);
-                    document.removeEventListener('click', unlockAudioOnce);
                 } catch (e) {
-                    // Ignore browser load restrictions
+                    // Ignore browser preload restrictions
                 }
+                document.removeEventListener('pointerdown', preloadAudioOnFirstGesture);
+                document.removeEventListener('touchstart', preloadAudioOnFirstGesture);
             }
-            document.addEventListener('pointerdown', unlockAudioOnce, { passive: true });
-            document.addEventListener('touchstart', unlockAudioOnce, { passive: true });
-            document.addEventListener('click', unlockAudioOnce, { passive: true });
+            document.addEventListener('pointerdown', preloadAudioOnFirstGesture, { passive: true });
+            document.addEventListener('touchstart', preloadAudioOnFirstGesture, { passive: true });
 
-            // Replay / Tap-to-Play button listeners
-            document.querySelectorAll('[data-replay-voice]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    triggerVoiceMessage(true);
-                });
-            });
-
-            // Scroll observer: triggers playback automatically ONCE when સ્વાગતોત્સુક enters view
-            const swagatSection = document.getElementById('swagatSection');
-            if ('IntersectionObserver' in window && swagatSection) {
-                const audioObserver = new IntersectionObserver((entries) => {
+            // Trigger playback ONCE only after Dirgh's voice ribbon scrolls into the center zone of the screen
+            if ('IntersectionObserver' in window && voiceRibbon) {
+                const voiceObserver = new IntersectionObserver((entries) => {
                     entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            if (!hasVoicePlayed) {
-                                triggerVoiceMessage(false);
-                            }
-                            audioObserver.unobserve(entry.target);
+                        if (entry.isIntersecting && !hasAutoTriggeredOnScroll) {
+                            hasAutoTriggeredOnScroll = true;
+                            safePlayVoice(false);
+                            voiceObserver.unobserve(entry.target);
                         }
                     });
-                }, { threshold: 0.35 });
+                }, {
+                    // Active zone sits between 20% from the top and 35% from the bottom (center of viewport),
+                    // preventing audio from firing early as the ribbon barely enters the bottom edge.
+                    rootMargin: '-20% 0px -35% 0px',
+                    threshold: 0.75
+                });
 
-                audioObserver.observe(swagatSection);
+                voiceObserver.observe(voiceRibbon);
             }
         });
     </script>
