@@ -1095,8 +1095,8 @@
         </div>
     </main>
 
-    <!-- Voice Message Audio Element (Upload dirgh.wav in the same folder as index.html) -->
-    <audio id="dirghVoiceAudio" src="dirgh.wav" preload="auto" playsinline></audio>
+    <!-- Voice Message Audio Element (Upload dirgh.m4a or dirgh.wav in the same folder as index.html) -->
+    <audio id="dirghVoiceAudio" src="dirgh.m4a" preload="auto" playsinline></audio>
 
     <script>
         // =========================================================================
@@ -1404,15 +1404,17 @@
 
             // =========================================================================
             // 6. DIRGH VOICE MESSAGE PLAYER (CENTER-SCREEN SCROLL TRIGGER)
-            // Plays dirgh.wav once when #voiceRibbon scrolls into the middle of the viewport.
-            // Automatically falls back to Dirgh.wav with retry if capitalized on GitHub.
+            // Plays dirgh.m4a (or dirgh.wav) once when #voiceRibbon scrolls into view.
+            // Automatically falls back across .m4a and .wav casing variants on GitHub.
             // =========================================================================
             const audioEl = document.getElementById('dirghVoiceAudio');
             const voiceRibbon = document.getElementById('voiceRibbon');
             const voiceWave = document.getElementById('voiceWave');
             const voiceToggleBtn = document.getElementById('voiceToggleBtn');
 
-            let triedUppercaseFallback = false;
+            // Ordered fallback list: prefers smaller, faster .m4a first, then .wav
+            const AUDIO_SOURCES = ['dirgh.m4a', 'Dirgh.m4a', 'dirgh.wav', 'Dirgh.wav'];
+            let currentAudioSourceIndex = 0;
             let shouldRetryPlayOnFallback = false;
             let hasAutoTriggeredOnScroll = false;
             let hasUnlockedAudio = false;
@@ -1441,18 +1443,18 @@
             }
 
             if (audioEl) {
-                // Automatic filename-case fallback for GitHub Pages (dirgh.wav -> Dirgh.wav)
+                // Automatic format and filename-case fallback for GitHub Pages
                 audioEl.addEventListener('error', () => {
                     const wasPriming = isPrimingAudio;
-                    if (!triedUppercaseFallback) {
+                    if (currentAudioSourceIndex < AUDIO_SOURCES.length - 1) {
                         const retryPlay = shouldRetryPlayOnFallback && !wasPriming;
-                        triedUppercaseFallback = true;
+                        currentAudioSourceIndex++;
                         shouldRetryPlayOnFallback = false;
                         if (wasPriming) {
                             isPrimingAudio = false;
                             audioEl.muted = false;
                         }
-                        audioEl.src = 'Dirgh.wav';
+                        audioEl.src = AUDIO_SOURCES[currentAudioSourceIndex];
                         audioEl.load();
                         if (retryPlay) {
                             safePlayVoice(false);
