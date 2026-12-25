@@ -7,8 +7,16 @@
 
     <!-- Open Graph Meta Tags for rich WhatsApp Link Previews -->
     <meta property="og:title" content="શુભ વિવાહ નિમંત્રણ | ચિ. રાજ અને ચિ. જીનલ">
-    <meta property="og:description" content="આપશ્રીને પધારવા સસ્નેહ નિમંત્રણ. લિ. પોકાર પરિવાર (નાશિક)">
+    <meta property="og:description" content="ચિ. રાજ અને ચિ. જીનલના શુભ વિવાહ પ્રસંગે આપશ્રીને પધારવા સસ્નેહ નિમંત્રણ. લિ. સમસ્ત પોકાર પરિવાર (નાશિક)">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://rajpokar.github.io/raj-jinal-wedding/">
+    <meta property="og:image" content="https://rajpokar.github.io/raj-jinal-wedding/preview.jpg">
+    <meta property="og:image:secure_url" content="https://rajpokar.github.io/raj-jinal-wedding/preview.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="શુભ વિવાહ નિમંત્રણ - ચિ. રાજ અને ચિ. જીનલ">
+    <meta name="twitter:card" content="summary_large_image">
 
     <!-- Google Fonts: Noto Serif Gujarati & Noto Sans Gujarati -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -213,7 +221,7 @@
                 <section class="text-center relative z-10 reveal visible space-y-4">
                     <!-- Opening Text (Groom Side) -->
                     <p class="text-[13px] sm:text-sm font-serifGu text-gray-800 leading-7 px-1">
-                        સહર્ષ જણાવવાનું કે કુળદેવી શ્રી ઉમિયામાતાજીની અસીમ કૃપાથી તેમજ વડિલશ્રીઓના આશિર્વાદથી ગામ
+                        સહર્ષ જણાવવાનું કે કુળદેવી શ્રી ઉમિયામાતાજીની અસીમ કૃપાથી તેમજ વડીલશ્રીઓના આશીર્વાદથી ગામ
                         <span class="font-semibold text-maroon">મંગવાણા</span> હાલ <span class="font-semibold text-maroon">નાશિક</span> નિવાસી
                         <span class="font-semibold text-maroon">અ.સૌ. ગૌરીબેન તથા શ્રી પ્રવીણભાઈ ખીમજી પોકાર</span> ના સુપુત્ર
                     </p>
@@ -256,7 +264,7 @@
                         <span class="font-semibold text-maroon">અ.સૌ. જયશ્રીબેન તથા શ્રી ચંદુલાલ પ્રેમજી ઠાકરાણી</span> ની સુપુત્રી સાથે
                         સંવત ૨૦૮૩ ના મહા સુદ ૫ (વસંત પંચમી) ને ગુરુવાર <span class="font-bold text-maroon">તા. ૧૧/૦૨/૨૦૨૭</span> ના શુભ દિને આપશ્રી
                         <span id="dynamicMemberText" class="font-bold text-maroon">સહપરિવાર</span>
-                        આશિર્વાદ આપવા પધારી શોભામાં અભિવૃદ્ધિ કરશોજી.
+                        આશીર્વાદ આપવા પધારી શોભામાં અભિવૃદ્ધિ કરશોજી.
                     </p>
                 </section>
 
@@ -284,7 +292,7 @@
                                 <span class="text-xs sm:text-sm font-medium text-gray-700">સવારે ૮:૦૦ કલાકે</span>
                             </div>
                             <div class="flex items-center justify-between bg-white/90 border border-gold/30 rounded-xl px-3.5 py-2 shadow-sm">
-                                <span class="font-serifGu text-sm sm:text-base font-bold text-maroon">મામેરુ</span>
+                                <span class="font-serifGu text-sm sm:text-base font-bold text-maroon">મામેરું</span>
                                 <span class="text-xs sm:text-sm font-medium text-gray-700">સવારે ૯:૩૦ કલાકે</span>
                             </div>
                             <div class="flex items-center justify-between bg-white/90 border border-gold/30 rounded-xl px-3.5 py-2 shadow-sm">
@@ -456,7 +464,7 @@
                                 <div class="flex-1">
                                     <h3 class="font-serifGu text-sm sm:text-base font-bold text-maroon">પ્રસંગ સ્થળ</h3>
                                     <p class="text-xs text-gray-700 mt-1 leading-relaxed">
-                                        અભિષેક ઈડન ગાર્ડન, ગ્લોબલ ઈન્ટરનેશન સ્કૂલ ની સામે, દિંડોરી રોડ, ધકામ્બે, નાશિક, મહારાષ્ટ્ર - ૪૨૨૦૦૪.
+                                        અભિષેક ઈડન ગાર્ડન, ગ્લોબલ ઈન્ટરનેશનલ સ્કૂલ ની સામે, દિંડોરી રોડ, ધકામ્બે, નાશિક, મહારાષ્ટ્ર - ૪૨૨૦૦૪.
                                     </p>
                                 </div>
                             </div>
@@ -579,18 +587,19 @@
         const GUEST_LIST = {};
 
         /**
-         * RFC-4180 CSV parser that handles quoted cells, escaped quotes, and multiline values.
+         * RFC-4180 CSV parser that handles quoted cells, escaped quotes, UTF-8 BOM, and multiline values.
          * Maps: row[0] = ID, row[1] = Name, row[2] = Members, row[8] = Group (All / Morning).
          */
         function parseCSVToGuestMap(csvText) {
+            const cleanCsv = (csvText || '').replace(/^\uFEFF/, '');
             const rows = [];
             let currentRow = [];
             let currentVal = '';
             let inQuotes = false;
 
-            for (let i = 0; i < csvText.length; i++) {
-                const char = csvText[i];
-                const nextChar = csvText[i + 1];
+            for (let i = 0; i < cleanCsv.length; i++) {
+                const char = cleanCsv[i];
+                const nextChar = cleanCsv[i + 1];
 
                 if (inQuotes) {
                     if (char === '"' && nextChar === '"') {
@@ -634,7 +643,8 @@
                 const row = rows[i];
                 const id = row[0] ? row[0].trim() : '';
                 const name = row[1] ? row[1].trim() : '';
-                const members = row[2] ? row[2].trim() : 'સહપરિવાર';
+                const rawMembers = row[2] ? row[2].trim() : 'સહપરિવાર';
+                const members = rawMembers.replace(/^આપ\s+બંને$/, 'બંને');
                 const group = row[8] ? row[8].trim() : 'All';
 
                 if (id && name) {
@@ -826,7 +836,7 @@
                     'DTSTART:20270209T000000Z', // 05:30 AM IST (Feb 9, 2027)
                     'DTEND:20270209T090000Z',   // 02:30 PM IST (Feb 9, 2027)
                     'SUMMARY:શુભ પ્રસંગો - ચિ. રાજ અને ચિ. જીનલ',
-                    'DESCRIPTION:ગણેશ સ્થાપના, માંડવા, મામેરુ અને બપોરનું ભોજન (મંગળવાર, ૦૯ ફેબ્રુઆરી ૨૦૨૭). સમસ્ત પોકાર પરિવાર (નાશિક)',
+                    'DESCRIPTION:ગણેશ સ્થાપના, માંડવા, મામેરું અને બપોરનું ભોજન (મંગળવાર, ૦૯ ફેબ્રુઆરી ૨૦૨૭). સમસ્ત પોકાર પરિવાર (નાશિક)',
                     'LOCATION:અભિષેક ઈડન ગાર્ડન, દિંડોરી રોડ, ધકામ્બે, નાશિક, મહારાષ્ટ્ર - 422004',
                     'END:VEVENT',
                     'END:VCALENDAR'
