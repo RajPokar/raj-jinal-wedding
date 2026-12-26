@@ -222,21 +222,32 @@
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
             will-change: transform;
-            /* Slow, graceful cardstock swing */
+            /* Slow, graceful cardstock swing (no inner shadow at center seam) */
             transition: transform 2.1s cubic-bezier(0.38, 0.08, 0.22, 1) 0.2s;
-            box-shadow: inset 0 0 56px rgba(34, 4, 4, 0.52);
+            box-shadow: none;
         }
 
         .kankotri-door::before {
             content: '';
             position: absolute;
-            inset: 0;
+            top: 0;
+            bottom: 0;
+            /* Spans full stage width (100 / 50.25%) so left & right gold dots align with zero seam */
+            width: 199.005%;
             background-image:
                 radial-gradient(rgba(247, 215, 107, 0.24) 0.75px, transparent 0.75px),
                 radial-gradient(rgba(224, 168, 30, 0.16) 0.75px, transparent 0.75px);
             background-size: 26px 26px;
             background-position: 0 0, 13px 13px;
             pointer-events: none;
+        }
+
+        .kankotri-door-left::before {
+            left: 0;
+        }
+
+        .kankotri-door-right::before {
+            right: 0;
         }
 
         /* Soft 3D fold shading that deepens gradually as the doors swing outward */
@@ -252,7 +263,11 @@
         .kankotri-door-left {
             left: 0;
             transform-origin: left center;
-            background: linear-gradient(135deg, #4B0D0D 0%, #741919 58%, #571010 100%);
+            /* Outer-edge vignette only so the closed center has zero dark crease */
+            background:
+                linear-gradient(90deg, rgba(34, 4, 4, 0.5) 0%, transparent 28%),
+                linear-gradient(180deg, rgba(34, 4, 4, 0.42) 0%, transparent 14%, transparent 86%, rgba(34, 4, 4, 0.42) 100%),
+                linear-gradient(135deg, #4B0D0D 0%, #741919 58%, #571010 100%);
         }
 
         .kankotri-door-left::after {
@@ -262,7 +277,11 @@
         .kankotri-door-right {
             right: 0;
             transform-origin: right center;
-            background: linear-gradient(225deg, #4B0D0D 0%, #741919 58%, #571010 100%);
+            /* Mirrored outer-edge vignette only so the closed center has zero dark crease */
+            background:
+                linear-gradient(270deg, rgba(34, 4, 4, 0.5) 0%, transparent 28%),
+                linear-gradient(180deg, rgba(34, 4, 4, 0.42) 0%, transparent 14%, transparent 86%, rgba(34, 4, 4, 0.42) 100%),
+                linear-gradient(225deg, #4B0D0D 0%, #741919 58%, #571010 100%);
         }
 
         .kankotri-door-right::after {
@@ -320,26 +339,6 @@
             pointer-events: none;
         }
 
-        /* Crisp vertical center gold seam mathematically locked at 50% */
-        .cover-seam-line {
-            position: absolute;
-            top: 14px;
-            bottom: 14px;
-            left: 50%;
-            width: 1px;
-            transform: translateX(-50%);
-            z-index: 2;
-            background: linear-gradient(
-                180deg,
-                rgba(247, 215, 107, 0.72) 0%,
-                rgba(247, 215, 107, 0.42) 22%,
-                rgba(247, 215, 107, 0.42) 78%,
-                rgba(247, 215, 107, 0.72) 100%
-            );
-            pointer-events: none;
-            transition: opacity 0.5s ease;
-        }
-
         /* Center seal & minimal classic text layered cleanly across the exact seam */
         .cover-center-content {
             position: absolute;
@@ -371,6 +370,7 @@
             width: 148px;
             height: 148px;
             border-radius: 9999px;
+            isolation: isolate;
             background: radial-gradient(circle, #7D1C1C 0%, #4C0C0C 78%, #3B0808 100%);
             border: 2px solid #F7D76B;
             box-shadow:
@@ -384,6 +384,11 @@
             overflow: hidden;
             margin-bottom: 24px;
             animation: sealHaloPulse 3.4s ease-in-out infinite;
+        }
+
+        /* Pure CSS fallback: seamlessly erases pure black backgrounds into the maroon seal */
+        .ganesh-blend-black {
+            mix-blend-mode: screen;
         }
 
         @keyframes sealHaloPulse {
@@ -403,17 +408,16 @@
             }
         }
 
-        /* Symmetric 3-column grid locks the heart strictly at 50% under the Ganeshji seal */
+        /* Equal-flex row mathematically locks the heart strictly at 50% on every browser */
         .cover-couple-row {
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
+            display: flex;
             align-items: center;
-            column-gap: 12px;
+            justify-content: center;
             width: 100%;
             max-width: 360px;
             margin-bottom: 20px;
             font-family: 'Noto Serif Gujarati', serif;
-            font-size: 25px;
+            font-size: clamp(21px, 6.2vw, 25px);
             font-weight: 700;
             line-height: 1.25;
             letter-spacing: 0;
@@ -422,16 +426,22 @@
         }
 
         .cover-couple-left {
+            flex: 1 1 0%;
+            min-width: 0;
             text-align: right;
             white-space: nowrap;
         }
 
         .cover-couple-right {
+            flex: 1 1 0%;
+            min-width: 0;
             text-align: left;
             white-space: nowrap;
         }
 
         .cover-couple-heart {
+            flex: 0 0 auto;
+            margin: 0 12px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -458,7 +468,7 @@
             gap: 8px;
             padding: 10px 22px;
             border-radius: 9999px;
-            background: rgba(224, 168, 30, 0.16);
+            background: linear-gradient(135deg, rgba(224, 168, 30, 0.22), rgba(224, 168, 30, 0.1)), #5B1212;
             border: 1px solid rgba(247, 215, 107, 0.78);
             color: #F7D76B;
             font-family: 'Noto Serif Gujarati', serif;
@@ -467,7 +477,6 @@
             line-height: 1.25;
             letter-spacing: 0;
             box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
-            backdrop-filter: blur(2px);
             animation: tapPromptPulse 2.8s ease-in-out infinite;
         }
 
@@ -483,10 +492,6 @@
         .kankotri-cover.is-opening .cover-center-content {
             opacity: 0;
             transform: scale(1.05);
-        }
-
-        .kankotri-cover.is-opening .cover-seam-line {
-            opacity: 0;
         }
 
         .kankotri-cover.is-opening .kankotri-scrim {
@@ -509,7 +514,6 @@
             opacity: 1;
         }
 
-        /* Respect user reduced-motion preference */
         @media (prefers-reduced-motion: reduce) {
             .kankotri-door {
                 transition: opacity 0.6s ease;
@@ -573,18 +577,15 @@
                 </div>
             </div>
 
-            <!-- Dead-center gold seam line -->
-            <div class="cover-seam-line" aria-hidden="true"></div>
-
             <!-- Center Medallion & Minimal Classic Cover Text (Aligned Strictly at 50%) -->
             <div class="cover-center-content">
                 <p class="cover-sacred-line">|| શ્રી ગણેશાય નમઃ ||</p>
 
                 <!-- Royal Circular Seal: Shows built-in Gold SVG by default; swaps to ganesh.png once uploaded -->
                 <div class="kankotri-seal">
-                    <!-- Optional custom image slot: upload ganesh.png next to index.html to replace the SVG automatically -->
+                    <!-- Optional custom image slot: auto-clips, centers & blends black-bg PNGs seamlessly into maroon -->
                     <img id="ganeshCustomImg" src="ganesh.png" alt="શ્રી ગણેશાય નમઃ" decoding="async"
-                         class="hidden w-full h-full object-contain object-center p-2.5 select-none" draggable="false">
+                         class="hidden w-full h-full object-contain object-center rounded-full ganesh-blend-black select-none" draggable="false">
 
                     <!-- Built-in Royal Gold Shree Ganeshji SVG (default & automatic fallback) -->
                     <svg id="ganeshFallbackSvg" class="w-[116px] h-[116px] block" viewBox="0 0 120 120" fill="none" aria-hidden="true">
@@ -1579,7 +1580,7 @@
             }
 
             /**
-             * Starts the center-screen scroll observer ONLY after the Kankotri doors finish opening,
+             * Starts the scroll observer ONLY after the Kankotri doors finish opening,
              * preventing audio from firing behind the cover on tall desktop viewports.
              */
             function startVoiceScrollObserver() {
@@ -1595,9 +1596,9 @@
                         }
                     });
                 }, {
-                    // Active zone sits between 20% from the top and 35% from the bottom (center of viewport)
-                    rootMargin: '-20% 0px -35% 0px',
-                    threshold: 0.75
+                    // Active zone ends 30% up from the bottom (70% from top), keeping સ્વાગતોત્સુક fully visible on screen
+                    rootMargin: '0px 0px -30% 0px',
+                    threshold: 0.5
                 });
 
                 voiceObserver.observe(voiceRibbon);
@@ -1611,9 +1612,159 @@
             const ganeshCustomImg = document.getElementById('ganeshCustomImg');
             const ganeshFallbackSvg = document.getElementById('ganeshFallbackSvg');
             let hasCoverOpened = false;
+            let hasProcessedGaneshImg = false;
 
             // Lock scroll on both html and body while cover is closed
             document.documentElement.classList.add('cover-locked');
+
+            /**
+             * Automatically checks loaded ganesh.png corners on same-origin hosts (e.g., GitHub Pages).
+             * - If transparent or maroon-backed: removes CSS screen blend and renders cleanly.
+             * - If solid black-backed (or white-backed): strips background to true alpha, removes
+             *   low-saturation bottom-right corner watermark, centers the motif inside the seal,
+             *   and sizes it cleanly inside the golden ring.
+             * Falls back gracefully to CSS mix-blend-mode: screen on file:// or restricted origins.
+             */
+            function processCustomGaneshImage() {
+                if (!ganeshCustomImg || hasProcessedGaneshImg || ganeshCustomImg.naturalWidth === 0) return;
+                hasProcessedGaneshImg = true;
+
+                try {
+                    const maxDim = 1024;
+                    const natW = ganeshCustomImg.naturalWidth;
+                    const natH = ganeshCustomImg.naturalHeight;
+                    const scaleFactor = Math.min(1, maxDim / Math.max(natW, natH));
+                    const w = Math.max(1, Math.round(natW * scaleFactor));
+                    const h = Math.max(1, Math.round(natH * scaleFactor));
+
+                    const srcCanvas = document.createElement('canvas');
+                    srcCanvas.width = w;
+                    srcCanvas.height = h;
+                    const srcCtx = srcCanvas.getContext('2d', { willReadFrequently: true });
+                    srcCtx.drawImage(ganeshCustomImg, 0, 0, w, h);
+
+                    const imgData = srcCtx.getImageData(0, 0, w, h);
+                    const data = imgData.data;
+
+                    // Sample 4 corner patches (up to 8x8 px each) to detect background type
+                    const patch = Math.max(2, Math.min(8, Math.floor(Math.min(w, h) * 0.04)));
+                    const corners = [
+                        [0, 0],
+                        [w - patch, 0],
+                        [0, h - patch],
+                        [w - patch, h - patch]
+                    ];
+                    let sumR = 0, sumG = 0, sumB = 0, sumA = 0, count = 0;
+                    corners.forEach(([cx, cy]) => {
+                        for (let y = cy; y < cy + patch; y++) {
+                            for (let x = cx; x < cx + patch; x++) {
+                                const idx = (y * w + x) * 4;
+                                sumR += data[idx];
+                                sumG += data[idx + 1];
+                                sumB += data[idx + 2];
+                                sumA += data[idx + 3];
+                                count++;
+                            }
+                        }
+                    });
+                    const avgR = sumR / count;
+                    const avgG = sumG / count;
+                    const avgB = sumB / count;
+                    const avgA = sumA / count;
+
+                    const isBlackBg = avgA > 215 && avgR < 35 && avgG < 35 && avgB < 35;
+                    const isWhiteBg = avgA > 215 && avgR > 215 && avgG > 215 && avgB > 215;
+
+                    // Transparent or already-maroon image: keep original pixels with normal blending
+                    if (!isBlackBg && !isWhiteBg) {
+                        ganeshCustomImg.classList.remove('ganesh-blend-black');
+                        return;
+                    }
+
+                    // Extract foreground pixels cleanly and track exact artwork bounding box
+                    let minX = w, minY = h, maxX = -1, maxY = -1;
+                    const wmStartX = Math.floor(w * 0.78);
+                    const wmStartY = Math.floor(h * 0.78);
+
+                    for (let y = 0; y < h; y++) {
+                        for (let x = 0; x < w; x++) {
+                            const idx = (y * w + x) * 4;
+                            const r = data[idx];
+                            const g = data[idx + 1];
+                            const b = data[idx + 2];
+
+                            if (isBlackBg) {
+                                const maxC = Math.max(r, g, b);
+                                // Drop neutral low-saturation gray watermark inside bottom-right corner
+                                const isCornerWm = x >= wmStartX && y >= wmStartY && (r - b) < 28;
+                                if (maxC <= 12 || isCornerWm) {
+                                    data[idx + 3] = 0;
+                                    continue;
+                                }
+                                const aNorm = Math.min(1, (maxC - 12) / 46);
+                                const invA = 1 / Math.max(aNorm, 0.28);
+                                data[idx] = Math.min(255, Math.round(r * invA));
+                                data[idx + 1] = Math.min(255, Math.round(g * invA));
+                                data[idx + 2] = Math.min(255, Math.round(b * invA));
+                                data[idx + 3] = Math.round(aNorm * 255);
+                            } else {
+                                // White background with dark art: convert ink darkness to transparent gold foil
+                                const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+                                if (lum >= 235) {
+                                    data[idx + 3] = 0;
+                                    continue;
+                                }
+                                const ink = Math.min(1, (235 - lum) / 145);
+                                const t = y / h;
+                                data[idx] = Math.round(252 - t * 62);     // #FCE79C -> #BE9210
+                                data[idx + 1] = Math.round(231 - t * 92); // rich metallic gold gradient
+                                data[idx + 2] = Math.round(156 - t * 140);
+                                data[idx + 3] = Math.round(ink * 255);
+                            }
+
+                            if (data[idx + 3] > 38) {
+                                if (x < minX) minX = x;
+                                if (x > maxX) maxX = x;
+                                if (y < minY) minY = y;
+                                if (y > maxY) maxY = y;
+                            }
+                        }
+                    }
+
+                    // Abort swap if image appears completely empty after cleanup
+                    if (maxX <= minX || maxY <= minY) return;
+
+                    srcCtx.putImageData(imgData, 0, 0);
+
+                    // Auto-crop and re-center inside a clean 1024x1024 square for balanced fit inside golden ring
+                    const bw = maxX - minX + 1;
+                    const bh = maxY - minY + 1;
+                    const aspect = bw / bh;
+                    const targetFill = aspect >= 0.88 ? 0.88 : 0.78; // Wider round mandalas fill more of the circle
+
+                    const outSize = 1024;
+                    const outCanvas = document.createElement('canvas');
+                    outCanvas.width = outSize;
+                    outCanvas.height = outSize;
+                    const outCtx = outCanvas.getContext('2d');
+
+                    const drawScale = (outSize * targetFill) / Math.max(bw, bh);
+                    const drawW = bw * drawScale;
+                    const drawH = bh * drawScale;
+                    const dx = (outSize - drawW) / 2;
+                    const dy = (outSize - drawH) / 2;
+
+                    outCtx.imageSmoothingEnabled = true;
+                    outCtx.imageSmoothingQuality = 'high';
+                    outCtx.drawImage(srcCanvas, minX, minY, bw, bh, dx, dy, drawW, drawH);
+
+                    const cleanDataUrl = outCanvas.toDataURL('image/png');
+                    ganeshCustomImg.classList.remove('ganesh-blend-black');
+                    ganeshCustomImg.src = cleanDataUrl;
+                } catch (err) {
+                    // On file:// or cross-origin restrictions, keep CSS screen-blend + circular clip fallback
+                }
+            }
 
             // Swap SVG -> ganesh.png automatically only when the image loads cleanly
             function showCustomGaneshImage() {
@@ -1621,6 +1772,7 @@
                 ganeshCustomImg.classList.remove('hidden');
                 ganeshCustomImg.classList.add('block');
                 ganeshFallbackSvg.classList.add('hidden');
+                processCustomGaneshImage();
             }
 
             function showFallbackGaneshSvg() {
