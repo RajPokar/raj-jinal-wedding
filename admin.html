@@ -62,7 +62,7 @@
             transition: width 0.25s ease;
         }
 
-        /* Subtle scrollbars inside modals */
+        /* Subtle scrollbars inside modals and horizontal table view */
         .thin-scroll::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -158,6 +158,14 @@
                         <li>Click <strong>Deploy → New deployment → Web app</strong> (<em>Execute as: Me</em>, <em>Who has access: Anyone</em>) and paste the <code>/exec</code> URL above.</li>
                     </ol>
                 </details>
+
+                <p class="text-center text-[11px] text-gray-600">
+                    Need help using the dashboard?
+                    <a id="loginGuidePdfLink" href="admin_user_guide.pdf" target="_blank" rel="noopener noreferrer"
+                       class="font-bold text-maroon underline decoration-gold/80 underline-offset-2 hover:text-maroon-dark">
+                        Open User Guide PDF ↗
+                    </a>
+                </p>
             </form>
         </div>
     </section>
@@ -190,6 +198,22 @@
                             class="px-2.5 sm:px-3 py-2 rounded-xl bg-ivory/10 hover:bg-ivory/20 border border-gold/40 text-xs font-semibold transition-colors">
                         ↻ Sync
                     </button>
+                    <button type="button" id="btnOpenInvitePreview" title="Select a guest and preview their invitation"
+                            class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-2 rounded-xl bg-ivory/10 hover:bg-ivory/20 border border-gold/40 text-xs font-semibold transition-colors">
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                        </svg>
+                        <span>Invite ↗</span>
+                    </button>
+                    <a id="headerGuidePdfLink" href="admin_user_guide.pdf" target="_blank" rel="noopener noreferrer" title="Open Admin User Guide PDF"
+                       class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-2 rounded-xl bg-ivory/10 hover:bg-ivory/20 border border-gold/40 text-xs font-semibold transition-colors">
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 3v6h6"/>
+                        </svg>
+                        <span>Guide PDF</span>
+                    </a>
                     <button type="button" id="btnAddGuest"
                             class="px-3 py-2 rounded-xl bg-gold hover:bg-gold-light text-maroon-dark text-xs font-bold shadow transition-colors">
                         + Add Guest
@@ -222,18 +246,24 @@
             </div>
 
             <!-- Collapsible Tools & Settings (No WhatsApp Broadcast) -->
-            <section id="toolsPanel" class="hidden bg-ivory royal-card rounded-2xl p-4 border border-gold/55 space-y-3">
+            <section id="toolsPanel" class="hidden bg-ivory royal-card rounded-2xl p-3.5 sm:p-4 border border-gold/60 space-y-3">
                 <div class="flex items-center justify-between gap-2">
-                    <h2 class="font-serifGu text-sm sm:text-base font-bold text-maroon">Tools &amp; Settings</h2>
-                    <button type="button" id="btnCloseTools" class="text-xs font-bold text-maroon hover:underline">Close</button>
+                    <h2 class="font-serifGu text-sm font-bold text-maroon">Tools &amp; Settings</h2>
+                    <button type="button" id="btnCloseTools" class="text-xs font-semibold text-maroon hover:underline">Close</button>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <button type="button" id="btnExportCsv"
                             class="px-3.5 py-2.5 rounded-xl bg-cream hover:bg-gold/25 border border-gold/60 text-maroon text-xs font-bold text-left transition-colors">
                         ↓ Download CSV Backup
                         <span class="block text-[10px] font-normal text-gray-600 mt-0.5">UTF-8 Excel-friendly Gujarati export</span>
                     </button>
+
+                    <a id="toolsGuidePdfLink" href="admin_user_guide.pdf" target="_blank" rel="noopener noreferrer"
+                       class="block px-3.5 py-2.5 rounded-xl bg-cream hover:bg-gold/25 border border-gold/60 text-maroon text-xs font-bold text-left transition-colors">
+                        📄 Open User Guide (PDF) ↗
+                        <span class="block text-[10px] font-normal text-gray-600 mt-0.5">Opens <code>admin_user_guide.pdf</code> in a new tab</span>
+                    </a>
 
                     <button type="button" id="btnRunSetupPrompt"
                             class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-cream border border-gold/60 text-maroon text-xs font-bold text-left transition-colors">
@@ -301,7 +331,7 @@
                 </button>
             </section>
 
-            <!-- Search, Filters, Selection & Hide/Show Phones Toolbar -->
+            <!-- Search, Filters, Selection, View Toggle & Hide/Show Phones Toolbar -->
             <section class="bg-ivory royal-card rounded-2xl p-3.5 sm:p-4 border border-gold/55 space-y-3">
                 <!-- Search -->
                 <div class="relative">
@@ -328,7 +358,7 @@
                     <button type="button" data-filter="invalidPhone" class="filter-chip px-3 py-1.5 rounded-full font-semibold border transition-colors">No/Bad Phone</button>
                 </div>
 
-                <!-- Selection Controls, Hide/Show Phones & PC Toggle -->
+                <!-- Selection Controls, View Switcher, Hide/Show Phones & PC Toggle -->
                 <div class="pt-2 border-t border-gold/30 flex flex-wrap items-center justify-between gap-2 text-xs">
                     <div class="flex flex-wrap items-center gap-2">
                         <button type="button" id="btnSelectVisible"
@@ -343,6 +373,24 @@
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2.5">
+                        <!-- View Toggle: Blocks (Card Grid) vs List (Row-wise Table) -->
+                        <div class="inline-flex rounded-lg border border-gold/60 bg-white p-0.5 shadow-sm" role="group" aria-label="Guest view format">
+                            <button type="button" id="btnViewGrid" aria-pressed="true" title="Block / card grid view"
+                                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold transition-colors bg-maroon text-ivory">
+                                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h5a1 1 0 011 1v5a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM13 5a1 1 0 011-1h5a1 1 0 011 1v5a1 1 0 01-1 1h-5a1 1 0 01-1-1V5zM4 14a1 1 0 011-1h5a1 1 0 011 1v5a1 1 0 01-1 1H5a1 1 0 01-1-1v-5zM13 14a1 1 0 011-1h5a1 1 0 011 1v5a1 1 0 01-1 1h-5a1 1 0 01-1-1v-5z"/>
+                                </svg>
+                                <span>Blocks</span>
+                            </button>
+                            <button type="button" id="btnViewList" aria-pressed="false" title="Row-wise list view"
+                                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold transition-colors text-maroon hover:bg-cream">
+                                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                                </svg>
+                                <span>List</span>
+                            </button>
+                        </div>
+
                         <button type="button" id="btnTogglePhones" aria-pressed="false" title="Hide phone numbers"
                                 class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-gold/60 bg-white hover:bg-cream text-maroon text-xs font-semibold transition-colors">
                             <svg id="iconPhoneEyeOff" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -354,6 +402,7 @@
                             </svg>
                             <span id="togglePhonesLabel">Hide Phones</span>
                         </button>
+
                         <label class="inline-flex items-center gap-1.5 font-semibold text-maroon cursor-pointer select-none">
                             <input id="chkUseWeb" type="checkbox" class="w-3.5 h-3.5 accent-maroon">
                             <span>Use <code>web.whatsapp.com</code> (PC)</span>
@@ -362,14 +411,14 @@
                 </div>
             </section>
 
-            <!-- Guest Cards List -->
+            <!-- Guest Cards / Table Container -->
             <section id="guestListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3 pb-8" aria-live="polite"></section>
 
         </main>
     </div>
 
     <!-- =====================================================================
-         MODAL 1: ADD / EDIT GUEST
+         MODAL 1: ADD / EDIT GUEST (With Automated English -> Gujarati Conversion)
          ===================================================================== -->
     <div id="guestModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-[1px] flex items-center justify-center p-3 sm:p-4"
          role="dialog" aria-modal="true" aria-labelledby="guestModalTitle">
@@ -406,15 +455,32 @@
                 </div>
 
                 <div>
-                    <label for="fName" class="block text-xs font-bold text-maroon mb-1">Gujarati Guest Name *</label>
-                    <input id="fName" type="text" required placeholder="મયંક પોકાર"
-                           class="w-full rounded-xl border border-gold/70 bg-white px-3 py-2 font-serifGu focus:outline-none focus:ring-2 focus:ring-maroon/35">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                        <label for="fEnglishName" class="block text-xs font-bold text-maroon">English Name (Type to auto-convert)</label>
+                        <div class="flex items-center gap-2">
+                            <label class="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-700 cursor-pointer select-none">
+                                <input id="chkAutoTranslit" type="checkbox" checked class="w-3.5 h-3.5 accent-maroon">
+                                <span>Auto</span>
+                            </label>
+                            <button type="button" id="btnConvertToGu"
+                                    class="px-2.5 py-0.5 rounded-lg bg-cream hover:bg-gold/30 border border-gold/70 text-maroon text-[11px] font-bold transition-colors">
+                                Convert → ગુજરાતી
+                            </button>
+                        </div>
+                    </div>
+                    <input id="fEnglishName" type="text" placeholder="e.g. Mayank Pokar or Shree Rameshbhai Patel"
+                           class="w-full rounded-xl border border-gold/70 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-maroon/35">
                 </div>
 
                 <div>
-                    <label for="fEnglishName" class="block text-xs font-bold text-maroon mb-1">English Name (Optional — for search)</label>
-                    <input id="fEnglishName" type="text" placeholder="Mayank Pokar"
-                           class="w-full rounded-xl border border-gold/70 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-maroon/35">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <label for="fName" class="block text-xs font-bold text-maroon">Gujarati Guest Name *</label>
+                        <span id="guTranslitStatus" class="text-[10px] font-semibold text-gold-dark"></span>
+                    </div>
+                    <input id="fName" type="text" required placeholder="મયંક પોકાર"
+                           class="w-full rounded-xl border border-gold/70 bg-white px-3 py-2 font-serifGu focus:outline-none focus:ring-2 focus:ring-maroon/35">
+                    <!-- Clickable Gujarati spelling suggestion chips for the last typed word -->
+                    <div id="guSuggestionChips" class="hidden flex flex-wrap items-center gap-1.5 mt-1.5"></div>
                 </div>
 
                 <div class="grid grid-cols-3 gap-2.5">
@@ -638,46 +704,508 @@
         </div>
     </div>
 
+    <!-- =====================================================================
+         MODAL 3: PREVIEW INVITATION (Select Any Guest to See Live Card View)
+         ===================================================================== -->
+    <div id="invitePreviewModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-[1px] flex items-center justify-center p-3 sm:p-4"
+         role="dialog" aria-modal="true" aria-labelledby="invitePreviewModalTitle">
+        <div class="w-full max-w-lg max-h-[90vh] bg-ivory royal-card rounded-3xl border-2 border-gold/80 flex flex-col overflow-hidden">
+            <div class="flex items-center justify-between px-5 py-3.5 bg-gradient-to-r from-maroon-dark via-maroon to-maroon-dark text-ivory border-b-2 border-gold">
+                <div class="min-w-0">
+                    <h2 id="invitePreviewModalTitle" class="font-serifGu text-base sm:text-lg font-bold">Preview Guest Invitation</h2>
+                    <p class="text-[11px] text-gold-light/90">Select a guest to see how the card looks to them</p>
+                </div>
+                <button type="button" id="btnCloseInvitePreview" aria-label="Close preview picker"
+                        class="w-8 h-8 rounded-full bg-ivory/15 hover:bg-ivory/25 border border-gold/50 text-ivory font-bold flex items-center justify-center shrink-0">
+                    ×
+                </button>
+            </div>
+
+            <div class="p-4 sm:p-5 space-y-3 flex-1 flex flex-col min-h-0 text-xs sm:text-sm">
+                <!-- Shown only in Demo Preview mode -->
+                <div id="previewDemoNote" class="hidden rounded-xl bg-amber-50 border border-amber-300 text-amber-900 px-3 py-2 text-[11px]">
+                    <strong>Demo Mode:</strong> Opening the live link loads the real Google Sheet entry for that <code>?id=</code> (if it exists).
+                </div>
+
+                <!-- Search guest -->
+                <div class="relative shrink-0">
+                    <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+                    </svg>
+                    <input id="previewSearchInput" type="search" autocomplete="off"
+                           placeholder="Search Gujarati name, English name, or #ID..."
+                           class="w-full rounded-xl border border-gold/65 bg-white pl-10 pr-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-maroon/30">
+                </div>
+
+                <!-- Compact group/status filter chips -->
+                <div id="previewFilterChips" class="flex flex-wrap items-center gap-1.5 text-[11px] shrink-0">
+                    <button type="button" data-pfilter="all" class="pfilter-chip px-2.5 py-1 rounded-full font-semibold border transition-colors">All</button>
+                    <button type="button" data-pfilter="groupAll" class="pfilter-chip px-2.5 py-1 rounded-full font-semibold border transition-colors">Event: All</button>
+                    <button type="button" data-pfilter="groupMorning" class="pfilter-chip px-2.5 py-1 rounded-full font-semibold border transition-colors">Morning Only</button>
+                    <button type="button" data-pfilter="pending" class="pfilter-chip px-2.5 py-1 rounded-full font-semibold border transition-colors">Pending</button>
+                    <button type="button" data-pfilter="sent" class="pfilter-chip px-2.5 py-1 rounded-full font-semibold border transition-colors">Sent</button>
+                </div>
+
+                <!-- Generic root card option (no ?id=) -->
+                <button type="button" id="btnSelectGenericInvite"
+                        class="w-full shrink-0 flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-left transition-colors bg-white hover:bg-cream border-gold/55">
+                    <span class="flex items-center gap-2 min-w-0">
+                        <span id="genericRadioDot" class="w-3.5 h-3.5 rounded-full border-2 border-gray-400 flex items-center justify-center shrink-0"></span>
+                        <span class="min-w-0">
+                            <span class="block font-bold text-maroon text-xs">Generic Invitation (No Guest Name)</span>
+                            <span class="block text-[10px] text-gray-500 truncate">Opens root URL without <code>?id=</code></span>
+                        </span>
+                    </span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cream border border-gold/50 text-maroon shrink-0">Root</span>
+                </button>
+
+                <!-- Scrollable guest list -->
+                <div id="previewGuestList" class="flex-1 min-h-[160px] max-h-[300px] overflow-y-auto thin-scroll space-y-1.5 pr-1"></div>
+
+                <!-- Selected preview bar & launch buttons -->
+                <div class="shrink-0 pt-3 border-t border-gold/40 space-y-2.5">
+                    <div class="rounded-xl bg-cream/85 border border-gold/50 px-3 py-2">
+                        <p id="previewSelectedLabel" class="font-serifGu text-xs sm:text-sm font-bold text-maroon truncate">
+                            Select a guest above
+                        </p>
+                        <p id="previewSelectedUrl" class="text-[10px] text-gray-600 truncate mt-0.5 font-mono"></p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <a id="btnLaunchInvite" href="https://rajpokar.github.io/raj-jinal-wedding/" target="_blank" rel="noopener noreferrer"
+                           class="flex-1 text-center py-2.5 px-4 rounded-xl bg-maroon hover:bg-maroon-dark text-ivory text-xs sm:text-sm font-bold shadow transition-colors whitespace-nowrap">
+                            Open Invitation ↗
+                        </a>
+                        <button type="button" id="btnCopyPreviewLink"
+                                class="py-2.5 px-3.5 rounded-xl bg-white hover:bg-cream border border-gold/65 text-maroon text-xs font-bold transition-colors whitespace-nowrap">
+                            Copy Link
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             // =========================================================================
-            // CONSTANTS & RUNTIME STATE
+            // CONSTANTS, DOM HELPER & RUNTIME STATE
             // =========================================================================
             const STORAGE_API_KEY = 'raj_jinal_admin_api_url';
             const STORAGE_WEB_MODE = 'raj_jinal_admin_use_web';
             const STORAGE_HIDE_PHONES = 'raj_jinal_admin_hide_phones';
+            const STORAGE_VIEW_MODE = 'raj_jinal_admin_view_mode';
             const STORAGE_PIN_SESSION = 'raj_jinal_admin_pin';
             const BASE_INVITE_URL = 'https://rajpokar.github.io/raj-jinal-wedding/';
+            // Update this filename if you upload the compiled PDF under a different name
+            const GUIDE_PDF_URL = 'admin_user_guide.pdf';
 
+            // DOM & safe browser storage helpers
             const $ = (id) => document.getElementById(id);
 
+            function safeGetStorage(store, key, fallback = '') {
+                try {
+                    const val = store.getItem(key);
+                    return val !== null ? val : fallback;
+                } catch (err) {
+                    return fallback;
+                }
+            }
+
+            function safeSetStorage(store, key, val) {
+                try {
+                    store.setItem(key, val);
+                } catch (err) {
+                    // Ignore storage failures in restricted browser modes
+                }
+            }
+
+            function safeRemoveStorage(store, key) {
+                try {
+                    store.removeItem(key);
+                } catch (err) {
+                    // Ignore storage failures in restricted browser modes
+                }
+            }
+
+            // Runtime timers & transliteration state
+            let toastTimer = null;
+            let translitDebounceTimer = null;
+            let translitReqSeq = 0;
+            let lastWordTokens = [];
+            const translitCache = new Map();
+
+            // Centralized dashboard state
             const state = {
-                demoMode: false,
                 apiUrl: '',
                 pin: '',
+                demoMode: false,
                 guests: [],
-                counts: { total: 0, pending: 0, sent: 0, checked: 0, groupAll: 0, groupMorning: 0, invalidPhone: 0 },
+                counts: {
+                    total: 0,
+                    pending: 0,
+                    sent: 0,
+                    checked: 0,
+                    checkedPending: 0,
+                    pendingAll: 0,
+                    pendingMorning: 0,
+                    groupAll: 0,
+                    groupMorning: 0,
+                    invalidPhone: 0
+                },
                 nextSuggestedId: '101',
-                testPhone: '',
                 useMorningWording: false,
+                testPhone: '',
                 serverTime: '',
                 filter: 'all',
                 search: '',
                 hidePhones: false,
                 editPhoneRevealed: false,
-                busy: false,
+                viewMode: 'grid',
+                autoTranslit: true,
+                guManualEdit: false,
                 editingGuest: null,
-                // Queue modal state
-                qMode: 'checked',
+                busy: false,
+                // Safe Send Queue modal state
+                qMode: 'pending',
                 qList: [],
-                qInvalid: [],
+                qSkippedInvalid: [],
                 qIdx: 0,
                 qSentCount: 0,
                 qSkipCount: 0,
-                qMarkedIds: {}
+                qSaving: false,
+                qMarkedIds: {},
+                // Preview Invitation picker modal state
+                previewFilter: 'all',
+                previewSearch: '',
+                previewSelectedId: null // null = generic root URL, string = guest.id
             };
 
-            let toastTimer = null;
+            // Preferred family & common Gujarati name spellings (prioritized over generic guesses)
+            const GU_NAME_DICT = {
+                shree: 'શ્રી', shri: 'શ્રી', sri: 'શ્રી',
+                mr: 'શ્રી', mrs: 'અ.સૌ.', ms: 'કુ.', smt: 'શ્રીમતી',
+                asau: 'અ.સૌ.', chi: 'ચિ.', dr: 'ડૉ.', prof: 'પ્રો.',
+                pokar: 'પોકાર', nakrani: 'નાકરાણી', thakrani: 'ઠાકરાણી',
+                patel: 'પટેલ', shah: 'શાહ', desai: 'દેસાઈ', mehta: 'મેહતા',
+                joshi: 'જોશી', pandya: 'પંડ્યા', vyas: 'વ્યાસ', bhatt: 'ભટ્ટ',
+                trivedi: 'ત્રિવેદી', dave: 'દવે', parikh: 'પરીખ', modi: 'મોદી',
+                soni: 'સોની', sharma: 'શર્મા', verma: 'વર્મા', gupta: 'ગુપ્તા',
+                singh: 'સિંહ', yadav: 'યાદવ', kulkarni: 'કુલકર્ણી',
+                raj: 'રાજ', jinal: 'જીનલ', mayank: 'મયંક', pankaj: 'પંકજ',
+                pravin: 'પ્રવીણ', pravinbhai: 'પ્રવીણભાઈ', gauri: 'ગૌરી', gauriben: 'ગૌરીબેન',
+                mayuri: 'મયુરી', mayuriben: 'મયુરીબેન', meet: 'મીત', dirgh: 'દિર્ઘ',
+                dhanji: 'ધનજી', devka: 'દેવકા', devkaben: 'દેવકાબેન',
+                devendra: 'દેવેન્દ્ર', mansukh: 'મનસુખ', vimla: 'વિમળા', vimlaben: 'વિમળાબેન',
+                chandu: 'ચંદુ', chandulal: 'ચંદુલાલ', jayshree: 'જયશ્રી', jayshreeben: 'જયશ્રીબેન',
+                ramesh: 'રમેશ', rameshbhai: 'રમેશભાઈ', suresh: 'સુરેશ', sureshbhai: 'સુરેશભાઈ',
+                mahesh: 'મહેશ', maheshbhai: 'મહેશભાઈ', haresh: 'હરેશ', hareshbhai: 'હરેશભાઈ',
+                nilesh: 'નિલેશ', dinesh: 'દિનેશ', mukesh: 'મુકેશ', rakesh: 'રાકેશ',
+                rajesh: 'રાજેશ', kiran: 'કિરણ', vipul: 'વિપુલ', amit: 'અમિત',
+                rohit: 'રોહિત', mohit: 'મોહિત', chirag: 'ચિરાગ', sagar: 'સાગર'
+            };
+
+            const GU_CONSONANTS = [
+                ['ksh', 'ક્ષ'], ['dny', 'જ્ઞ'], ['gny', 'જ્ઞ'], ['chh', 'છ'],
+                ['kh', 'ખ'], ['gh', 'ઘ'], ['ch', 'ચ'], ['jh', 'ઝ'],
+                ['th', 'થ'], ['dh', 'ધ'], ['ph', 'ફ'], ['bh', 'ભ'],
+                ['sh', 'શ'], ['gn', 'જ્ઞ'], ['gy', 'જ્ઞ'],
+                ['k', 'ક'], ['g', 'ગ'], ['c', 'ક'], ['j', 'જ'],
+                ['t', 'ત'], ['d', 'દ'], ['n', 'ન'], ['p', 'પ'],
+                ['f', 'ફ'], ['b', 'બ'], ['m', 'મ'], ['y', 'ય'],
+                ['r', 'ર'], ['l', 'લ'], ['v', 'વ'], ['w', 'વ'],
+                ['s', 'સ'], ['h', 'હ'], ['z', 'ઝ'], ['q', 'ક'], ['x', 'ક્ષ']
+            ];
+
+            const GU_VOWELS = [
+                ['aa', 'આ', 'ા'], ['ee', 'ઈ', 'ી'], ['ii', 'ઈ', 'ી'],
+                ['oo', 'ઊ', 'ૂ'], ['uu', 'ઊ', 'ૂ'], ['ai', 'ઐ', 'ૈ'],
+                ['ei', 'ઐ', 'ૈ'], ['au', 'ઔ', 'ૌ'], ['ou', 'ઔ', 'ૌ'],
+                ['a', 'અ', ''], ['i', 'ઇ', 'િ'], ['u', 'ઉ', 'ુ'],
+                ['e', 'એ', 'ે'], ['o', 'ઓ', 'ો']
+            ];
+
+            function matchPrefix(str, pos, table) {
+                for (let i = 0; i < table.length; i++) {
+                    const key = table[i][0];
+                    if (str.startsWith(key, pos)) return table[i];
+                }
+                return null;
+            }
+
+            /**
+             * Pure JavaScript phonetic English-to-Gujarati converter used instantly
+             * if Google Input Tools is unreachable or blocked offline.
+             */
+            function offlinePhoneticWordToGu(rawWord) {
+                const lower = String(rawWord || '').toLowerCase();
+                if (!lower) return '';
+                if (/[\u0A80-\u0AFF]/.test(lower)) return rawWord;
+                if (GU_NAME_DICT[lower]) return GU_NAME_DICT[lower];
+
+                // Handle common Gujarati name suffixes cleanly (e.g., Rameshbhai -> રમેશ + ભાઈ)
+                const suffixRules = [
+                    ['bhai', 'ભાઈ'], ['bahen', 'બહેન'], ['ben', 'બેન'],
+                    ['kumar', 'કુમાર'], ['lal', 'લાલ'], ['kant', 'કાંત'],
+                    ['kaka', 'કાકા'], ['kaki', 'કાકી'], ['mama', 'મામા'],
+                    ['mami', 'મામી'], ['parivar', 'પરિવાર']
+                ];
+                for (let i = 0; i < suffixRules.length; i++) {
+                    const [suf, guSuf] = suffixRules[i];
+                    if (lower.length > suf.length + 1 && lower.endsWith(suf)) {
+                        return offlinePhoneticWordToGu(lower.slice(0, -suf.length)) + guSuf;
+                    }
+                }
+
+                let out = '';
+                let i = 0;
+                const len = lower.length;
+
+                while (i < len) {
+                    const cons = matchPrefix(lower, i, GU_CONSONANTS);
+                    if (cons) {
+                        const [cKey, cGlyph] = cons;
+                        i += cKey.length;
+
+                        // Convert nasal "n" before a consonant (e.g., Pankaj -> પંકજ) to anusvara
+                        if (cKey === 'n' && i < len) {
+                            const nextCons = matchPrefix(lower, i, GU_CONSONANTS);
+                            if (nextCons && nextCons[0] !== 'n' && nextCons[0] !== 'h' && nextCons[0] !== 'y') {
+                                out += 'ં';
+                                continue;
+                            }
+                        }
+
+                        out += cGlyph;
+
+                        const vow = matchPrefix(lower, i, GU_VOWELS);
+                        if (vow) {
+                            const [vKey, , vMatra] = vow;
+                            i += vKey.length;
+                            // Final single "a" after a consonant in Indian surnames (Mehta, Sharma) is long "ા"
+                            if (vKey === 'a' && i === len) {
+                                out += 'ા';
+                            } else {
+                                out += vMatra;
+                            }
+                        } else if (i < len && matchPrefix(lower, i, GU_CONSONANTS)) {
+                            // Consonant cluster without intervening vowel gets halant
+                            out += '્';
+                        }
+                        continue;
+                    }
+
+                    const vow = matchPrefix(lower, i, GU_VOWELS);
+                    if (vow) {
+                        out += vow[1];
+                        i += vow[0].length;
+                        continue;
+                    }
+
+                    out += rawWord[i];
+                    i++;
+                }
+                return out;
+            }
+
+            /**
+             * Fetches Gujarati transliteration candidates for a single English word via
+             * Google Input Tools (cached in memory with a timeout fallback to offline phonetics).
+             */
+            async function fetchGuWordCandidates(word) {
+                const clean = String(word || '').trim();
+                const lower = clean.toLowerCase();
+                if (!clean) return { candidates: [''], source: 'empty' };
+                if (/[\u0A80-\u0AFF]/.test(clean) || /^\d+$/.test(clean)) {
+                    return { candidates: [clean], source: 'direct' };
+                }
+
+                // Instant match for dotted honorific shortcuts like "a.sau."
+                const dotless = lower.replace(/\./g, '');
+                if (dotless === 'asau') return { candidates: ['અ.સૌ.'], source: 'dict' };
+
+                const cached = translitCache.get(lower);
+                if (cached) return cached;
+
+                const preferred = GU_NAME_DICT[lower] || null;
+                let controller = null;
+                let timeoutId = null;
+
+                try {
+                    if (typeof AbortController !== 'undefined') {
+                        controller = new AbortController();
+                        timeoutId = setTimeout(() => controller.abort(), 3500);
+                    }
+                    const url = 'https://inputtools.google.com/request?text=' +
+                        encodeURIComponent(clean) +
+                        '&itc=gu-t-i0-und&num=5&cp=0&cs=1&ie=utf-8&oe=utf-8&app=demopage';
+                    const resp = await fetch(url, controller ? { signal: controller.signal } : undefined);
+                    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+                    const data = await resp.json();
+
+                    let list = [];
+                    if (Array.isArray(data) && data[0] === 'SUCCESS' && Array.isArray(data[1]) && data[1][0] && Array.isArray(data[1][0][1])) {
+                        list = data[1][0][1].map(s => String(s || '').trim()).filter(Boolean);
+                    }
+                    if (list.length === 0) throw new Error('Empty candidates');
+
+                    if (preferred) {
+                        list = [preferred].concat(list.filter(item => item !== preferred));
+                    }
+                    const res = { candidates: Array.from(new Set(list)).slice(0, 5), source: 'google' };
+                    translitCache.set(lower, res);
+                    return res;
+                } catch (err) {
+                    const fallback = preferred || offlinePhoneticWordToGu(clean);
+                    return { candidates: [fallback].filter(Boolean), source: 'offline' };
+                } finally {
+                    if (timeoutId) clearTimeout(timeoutId);
+                }
+            }
+
+            /**
+             * Splits an English name into transliterable word tokens and preserved separators.
+             */
+            function tokenizeNameForTranslit(text) {
+                const tokens = [];
+                const re = /(a\.sau\.|mr\.|mrs\.|ms\.|smt\.|dr\.|chi\.|prof\.|[A-Za-z\u0A80-\u0AFF]+|[^A-Za-z\u0A80-\u0AFF]+)/gi;
+                let match;
+                while ((match = re.exec(text)) !== null) {
+                    const raw = match[0];
+                    const isWord = /[A-Za-z\u0A80-\u0AFF]/.test(raw);
+                    tokens.push({ isWord, raw, gu: raw, candidates: [raw], source: 'direct' });
+                }
+                return tokens;
+            }
+
+            /**
+             * Renders clickable Gujarati spelling suggestion chips for the last word typed.
+             */
+            function renderGuSuggestionChips(tokens) {
+                const wrap = $('guSuggestionChips');
+                if (!wrap) return;
+                wrap.innerHTML = '';
+
+                let lastWordIdx = -1;
+                for (let i = tokens.length - 1; i >= 0; i--) {
+                    if (tokens[i].isWord && /[A-Za-z]/.test(tokens[i].raw)) {
+                        lastWordIdx = i;
+                        break;
+                    }
+                }
+                if (lastWordIdx === -1) {
+                    wrap.classList.add('hidden');
+                    return;
+                }
+
+                const targetToken = tokens[lastWordIdx];
+                if (!targetToken.candidates || targetToken.candidates.length <= 1) {
+                    wrap.classList.add('hidden');
+                    return;
+                }
+
+                const label = document.createElement('span');
+                label.className = 'text-[10px] font-semibold text-gray-500 mr-0.5';
+                label.textContent = 'Pick:';
+                wrap.appendChild(label);
+
+                targetToken.candidates.forEach(cand => {
+                    const active = cand === targetToken.gu;
+                    const chip = document.createElement('button');
+                    chip.type = 'button';
+                    chip.className = 'px-2.5 py-0.5 rounded-full text-xs font-serifGu border transition-colors ' +
+                        (active
+                            ? 'bg-maroon border-maroon text-ivory font-bold'
+                            : 'bg-white hover:bg-cream border-gold/60 text-maroon');
+                    chip.textContent = cand;
+                    chip.addEventListener('click', () => {
+                        targetToken.gu = cand;
+                        $('fName').value = tokens.map(t => t.gu).join('').replace(/\s{2,}/g, ' ').trimStart();
+                        state.guManualEdit = false;
+                        renderGuSuggestionChips(tokens);
+                        updateModalMsgPreview();
+                        $('guTranslitStatus').textContent = 'Selected: ' + cand;
+                    });
+                    wrap.appendChild(chip);
+                });
+
+                wrap.classList.remove('hidden');
+            }
+
+            /**
+             * Converts the full English Name input into Gujarati automatically and updates
+             * the Gujarati Name field, suggestion chips, status indicator, and WA preview.
+             */
+            async function runAutoTransliteration(force = false) {
+                const engText = ($('fEnglishName').value || '').trim();
+                const statusEl = $('guTranslitStatus');
+                const chipsEl = $('guSuggestionChips');
+
+                if (!force && (!state.autoTranslit || state.guManualEdit)) return;
+
+                if (!engText) {
+                    if (!state.guManualEdit) {
+                        $('fName').value = '';
+                        updateModalMsgPreview();
+                    }
+                    lastWordTokens = [];
+                    if (chipsEl) {
+                        chipsEl.innerHTML = '';
+                        chipsEl.classList.add('hidden');
+                    }
+                    if (statusEl) statusEl.textContent = state.autoTranslit ? 'Auto-converts from English' : '';
+                    return;
+                }
+
+                const seq = ++translitReqSeq;
+                if (statusEl) statusEl.textContent = 'Converting…';
+
+                const tokens = tokenizeNameForTranslit(engText);
+                const wordIndices = [];
+                tokens.forEach((t, idx) => {
+                    if (t.isWord) wordIndices.push(idx);
+                });
+
+                const results = await Promise.all(
+                    wordIndices.map(idx => {
+                        const raw = tokens[idx].raw;
+                        const cleanedHonorific = raw.toLowerCase().replace(/\.$/, '');
+                        if (['mr', 'mrs', 'ms', 'smt', 'dr', 'chi', 'prof'].includes(cleanedHonorific) && raw.endsWith('.')) {
+                            const glyph = GU_NAME_DICT[cleanedHonorific] || raw;
+                            return Promise.resolve({ candidates: [glyph], source: 'dict' });
+                        }
+                        return fetchGuWordCandidates(raw);
+                    })
+                );
+
+                // Ignore stale out-of-order responses
+                if (seq !== translitReqSeq) return;
+                if (!force && (!state.autoTranslit || state.guManualEdit)) return;
+
+                let usedOffline = false;
+                let usedGoogle = false;
+
+                wordIndices.forEach((tokIdx, rIdx) => {
+                    const res = results[rIdx];
+                    tokens[tokIdx].candidates = res.candidates;
+                    tokens[tokIdx].gu = res.candidates[0] || tokens[tokIdx].raw;
+                    if (res.source === 'offline') usedOffline = true;
+                    if (res.source === 'google') usedGoogle = true;
+                });
+
+                lastWordTokens = tokens;
+                const combined = tokens.map(t => t.gu).join('').replace(/\s{2,}/g, ' ').trim();
+                $('fName').value = combined;
+                state.guManualEdit = false;
+
+                renderGuSuggestionChips(tokens);
+                updateModalMsgPreview();
+
+                if (statusEl) {
+                    statusEl.textContent = usedOffline && !usedGoogle
+                        ? 'Converted (offline fallback)'
+                        : (usedOffline ? 'Converted (mixed offline)' : 'Auto-converted ✓');
+                }
+            }
 
             // =========================================================================
             // HELPERS (Phone, Message Builder, Clipboard, CSV, Toast)
@@ -765,6 +1293,47 @@
                     return ok;
                 } catch (err) {
                     return false;
+                }
+            }
+
+            function csvCell(val) {
+                const s = String(val === null || val === undefined ? '' : val);
+                return '"' + s.replace(/"/g, '""') + '"';
+            }
+
+            function exportGuestsCsv() {
+                try {
+                    const header = ['ID', 'Guest Name', 'Members', 'WhatsApp No', 'Invite Link', 'Status', 'English Name', 'Event Group', 'Sent At', 'Selected'];
+                    const lines = [header.map(csvCell).join(',')];
+                    state.guests.forEach(g => {
+                        lines.push([
+                            g.id,
+                            g.name,
+                            g.members,
+                            g.phone || g.rawPhone,
+                            g.inviteLink,
+                            g.status,
+                            g.englishName,
+                            g.group,
+                            g.sentAt,
+                            g.selected ? 'TRUE' : 'FALSE'
+                        ].map(csvCell).join(','));
+                    });
+                    // Prepend UTF-8 BOM so Microsoft Excel displays Gujarati script correctly
+                    const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'raj_jinal_guests_backup.csv';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    setTimeout(() => {
+                        try { URL.revokeObjectURL(url); } catch (err) { /* ignore */ }
+                    }, 10000);
+                    showToast('Exported ' + state.guests.length + ' guests to CSV backup.');
+                } catch (err) {
+                    showToast('Could not generate CSV backup.');
                 }
             }
 
@@ -1027,8 +1596,22 @@
                 return Promise.reject(new Error('Unsupported demo action.'));
             }
 
+            // If Google Sheets PIN changed in another tab, gracefully return to Unlock screen
+            function handleAuthErrorIfNeeded(err) {
+                if (err && (err.code === 'BAD_PIN' || err.code === 'PIN_NOT_SET')) {
+                    safeRemoveStorage(sessionStorage, STORAGE_PIN_SESSION);
+                    state.pin = '';
+                    closeGuestModal();
+                    closeQueueModal();
+                    closeInvitePreviewModal();
+                    showLogin(err.message || 'Session expired. Please re-enter your Family PIN.');
+                    return true;
+                }
+                return false;
+            }
+
             // =========================================================================
-            // PHONE VISIBILITY SYNC (Hide / Show Phones Toggle)
+            // PHONE VISIBILITY SYNC & VIEW MODE SYNC
             // =========================================================================
             function syncEditPhoneField() {
                 const inp = $('fPhone');
@@ -1042,21 +1625,24 @@
 
             function syncPhoneVisibilityUI() {
                 const btn = $('btnTogglePhones');
-                if (btn) {
-                    const hidden = state.hidePhones;
-                    btn.setAttribute('aria-pressed', hidden ? 'true' : 'false');
-                    btn.title = hidden ? 'Show phone numbers' : 'Hide phone numbers';
+                const label = $('togglePhonesLabel');
+                const eyeOff = $('iconPhoneEyeOff');
+                const eyeOn = $('iconPhoneEyeOn');
+                if (btn && label && eyeOff && eyeOn) {
+                    btn.setAttribute('aria-pressed', state.hidePhones ? 'true' : 'false');
+                    btn.title = state.hidePhones ? 'Show phone numbers' : 'Hide phone numbers';
+                    label.textContent = state.hidePhones ? 'Show Phones' : 'Hide Phones';
+                    eyeOff.classList.toggle('hidden', state.hidePhones);
+                    eyeOn.classList.toggle('hidden', !state.hidePhones);
                     btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition-colors ' +
-                        (hidden
-                            ? 'bg-maroon hover:bg-maroon-dark border-maroon text-ivory'
-                            : 'bg-white hover:bg-cream border-gold/60 text-maroon');
-                    $('togglePhonesLabel').textContent = hidden ? 'Show Phones' : 'Hide Phones';
-                    $('iconPhoneEyeOff').classList.toggle('hidden', hidden);
-                    $('iconPhoneEyeOn').classList.toggle('hidden', !hidden);
+                        (state.hidePhones
+                            ? 'bg-maroon border-maroon text-ivory shadow-sm'
+                            : 'border-gold/60 bg-white hover:bg-cream text-maroon');
                 }
 
-                if ($('qTestPhone')) {
-                    $('qTestPhone').type = state.hidePhones ? 'password' : 'tel';
+                const qTestPhone = $('qTestPhone');
+                if (qTestPhone) {
+                    qTestPhone.type = state.hidePhones ? 'password' : 'tel';
                 }
                 if (!$('qStepConfirm').classList.contains('hidden')) {
                     updateQueueTestLink();
@@ -1070,8 +1656,80 @@
                 }
             }
 
+            /**
+             * Syncs active styling on the Blocks / List view toggle buttons.
+             */
+            function syncViewModeUI() {
+                const isList = state.viewMode === 'list';
+                const btnGrid = $('btnViewGrid');
+                const btnList = $('btnViewList');
+                if (!btnGrid || !btnList) return;
+
+                btnGrid.setAttribute('aria-pressed', isList ? 'false' : 'true');
+                btnList.setAttribute('aria-pressed', isList ? 'true' : 'false');
+
+                btnGrid.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ' +
+                    (!isList ? 'bg-maroon text-ivory shadow-sm' : 'text-maroon hover:bg-cream');
+                btnList.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ' +
+                    (isList ? 'bg-maroon text-ivory shadow-sm' : 'text-maroon hover:bg-cream');
+            }
+
             // =========================================================================
-            // FILTERING & RENDERING
+            // GUEST ACTIONS (Checkbox Selection & Sent / Pending Toggle)
+            // =========================================================================
+            async function handleToggleSelect(guest, chkEl) {
+                const desired = Boolean(chkEl.checked);
+                const previous = guest.selected;
+                guest.selected = desired;
+                recomputeCounts();
+                renderDashboard();
+
+                try {
+                    await apiCall('toggleSelect', {
+                        row: guest.row,
+                        expectedId: guest.id,
+                        selected: desired
+                    });
+                } catch (err) {
+                    guest.selected = previous;
+                    recomputeCounts();
+                    renderDashboard();
+                    if (!handleAuthErrorIfNeeded(err)) {
+                        showToast('Could not update checkbox: ' + (err.message || err));
+                    }
+                }
+            }
+
+            async function handleToggleStatus(guest, btnEl) {
+                if (state.busy) return;
+                state.busy = true;
+                btnEl.disabled = true;
+                const action = guest.status === 'Sent' ? 'markPending' : 'markSent';
+
+                try {
+                    const snap = await apiCall(action, {
+                        row: guest.row,
+                        expectedId: guest.id,
+                        uncheckAfter: true
+                    });
+                    applySnapshot(snap);
+                    showToast(
+                        action === 'markSent'
+                            ? ('Marked #' + guest.id + ' as Sent ✓')
+                            : ('Reset #' + guest.id + ' back to Pending')
+                    );
+                } catch (err) {
+                    btnEl.disabled = false;
+                    if (!handleAuthErrorIfNeeded(err)) {
+                        showToast('Failed to update status: ' + (err.message || err));
+                    }
+                } finally {
+                    state.busy = false;
+                }
+            }
+
+            // =========================================================================
+            // FILTERING & RENDERING (Blocks & Row-Wise List Views)
             // =========================================================================
             function getVisibleGuests() {
                 const q = state.search.trim().toLowerCase();
@@ -1126,6 +1784,7 @@
                 container.innerHTML = '';
 
                 if (visible.length === 0) {
+                    container.className = 'grid grid-cols-1 md:grid-cols-2 gap-3 pb-8';
                     const empty = document.createElement('div');
                     empty.className = 'col-span-full bg-ivory royal-card rounded-2xl p-8 text-center border border-gold/45';
                     const title = document.createElement('p');
@@ -1144,6 +1803,191 @@
 
                 const useWeb = $('chkUseWeb').checked;
 
+                // Shared factory for guest action controls across Blocks & List views
+                function createGuestActions(g, compact) {
+                    const waLink = document.createElement('a');
+                    const pad = compact ? 'px-2 py-1 text-[11px]' : 'px-3 py-1.5 text-xs';
+                    if (g.phoneValid) {
+                        waLink.href = useWeb ? g.webUrl : g.apiUrl;
+                        waLink.target = '_blank';
+                        waLink.rel = 'noopener noreferrer';
+                        waLink.className = pad + ' rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold shadow-sm transition-colors whitespace-nowrap';
+                    } else {
+                        waLink.href = '#';
+                        waLink.setAttribute('aria-disabled', 'true');
+                        waLink.className = pad + ' rounded-lg bg-gray-200 text-gray-500 font-bold cursor-not-allowed whitespace-nowrap';
+                        waLink.addEventListener('click', (ev) => {
+                            ev.preventDefault();
+                            showToast('Add a valid WhatsApp number first.');
+                        });
+                    }
+                    waLink.textContent = compact ? 'WA ↗' : 'Send WA ↗';
+
+                    const toggleStatusBtn = document.createElement('button');
+                    toggleStatusBtn.type = 'button';
+                    toggleStatusBtn.className = (compact ? 'px-2 py-1 text-[11px]' : 'px-2.5 py-1.5 text-xs') +
+                        ' rounded-lg border font-semibold transition-colors whitespace-nowrap ' +
+                        (g.status === 'Sent'
+                            ? 'bg-white hover:bg-amber-50 border-amber-300 text-amber-800'
+                            : 'bg-cream hover:bg-maroon hover:text-ivory border-maroon/30 text-maroon');
+                    toggleStatusBtn.textContent = g.status === 'Sent' ? (compact ? 'Undo' : 'Undo Sent') : (compact ? 'Sent ✓' : 'Mark Sent');
+                    toggleStatusBtn.addEventListener('click', () => handleToggleStatus(g, toggleStatusBtn));
+
+                    const copyBtn = document.createElement('button');
+                    copyBtn.type = 'button';
+                    copyBtn.className = (compact ? 'px-2 py-1 text-[11px]' : 'px-2.5 py-1.5 text-xs') +
+                        ' rounded-lg bg-white hover:bg-cream border border-gold/55 text-maroon font-semibold transition-colors whitespace-nowrap';
+                    copyBtn.textContent = compact ? 'Copy' : 'Copy Link';
+                    copyBtn.addEventListener('click', () => {
+                        const ok = copyTextToClipboard(g.inviteLink);
+                        showToast(ok ? ('Copied link for #' + g.id) : 'Could not copy link automatically.');
+                    });
+
+                    const editBtn = document.createElement('button');
+                    editBtn.type = 'button';
+                    editBtn.className = (compact ? 'px-2 py-1 text-[11px]' : 'ml-auto px-2.5 py-1.5 text-xs') +
+                        ' rounded-lg bg-white hover:bg-cream border border-gold/55 text-gray-700 font-semibold transition-colors whitespace-nowrap';
+                    editBtn.textContent = 'Edit';
+                    editBtn.addEventListener('click', () => openGuestModal(g));
+
+                    return { waLink, toggleStatusBtn, copyBtn, editBtn };
+                }
+
+                // ROW-WISE LIST VIEW
+                if (state.viewMode === 'list') {
+                    container.className = 'pb-8';
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'bg-ivory royal-card rounded-2xl border border-gold/55 overflow-hidden';
+
+                    const scroller = document.createElement('div');
+                    scroller.className = 'overflow-x-auto thin-scroll';
+
+                    const table = document.createElement('table');
+                    table.className = 'w-full text-left border-collapse min-w-[740px]';
+
+                    const thead = document.createElement('thead');
+                    thead.className = 'bg-cream border-b border-gold/50 text-[11px] font-bold uppercase text-maroon tracking-wide';
+                    thead.innerHTML =
+                        '<tr>' +
+                            '<th class="py-2.5 pl-3 pr-2 w-9 text-center">Sel</th>' +
+                            '<th class="py-2.5 px-2 w-16">ID</th>' +
+                            '<th class="py-2.5 px-2">Guest Name</th>' +
+                            '<th class="py-2.5 px-2 w-24">Members</th>' +
+                            '<th class="py-2.5 px-2 w-32">WhatsApp</th>' +
+                            '<th class="py-2.5 px-2 w-24">Group</th>' +
+                            '<th class="py-2.5 px-2 w-28">Status</th>' +
+                            '<th class="py-2.5 pl-2 pr-3 text-right w-56">Actions</th>' +
+                        '</tr>';
+
+                    const tbody = document.createElement('tbody');
+                    tbody.className = 'divide-y divide-gold/25 text-xs';
+
+                    visible.forEach(g => {
+                        const tr = document.createElement('tr');
+                        tr.className = 'transition-colors ' + (g.selected ? 'bg-cream/80' : 'hover:bg-cream/45');
+
+                        // Checkbox cell
+                        const tdChk = document.createElement('td');
+                        tdChk.className = 'py-2.5 pl-3 pr-2 text-center align-middle';
+                        const chk = document.createElement('input');
+                        chk.type = 'checkbox';
+                        chk.checked = g.selected;
+                        chk.setAttribute('aria-label', 'Select guest #' + g.id);
+                        chk.className = 'w-4 h-4 accent-maroon cursor-pointer align-middle';
+                        chk.addEventListener('change', () => handleToggleSelect(g, chk));
+                        tdChk.appendChild(chk);
+
+                        // ID cell
+                        const tdId = document.createElement('td');
+                        tdId.className = 'py-2.5 px-2 align-middle';
+                        const idSpan = document.createElement('span');
+                        idSpan.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-maroon/10 text-maroon whitespace-nowrap';
+                        idSpan.textContent = '#' + g.id;
+                        tdId.appendChild(idSpan);
+
+                        // Name cell
+                        const tdName = document.createElement('td');
+                        tdName.className = 'py-2.5 px-2 align-middle';
+                        const nameMain = document.createElement('div');
+                        nameMain.className = 'font-serifGu text-sm font-bold text-maroon leading-snug';
+                        nameMain.textContent = g.name || g.englishName || '(No name)';
+                        tdName.appendChild(nameMain);
+                        if (g.englishName && g.name) {
+                            const nameSub = document.createElement('div');
+                            nameSub.className = 'text-[11px] text-gray-500 leading-tight';
+                            nameSub.textContent = g.englishName;
+                            tdName.appendChild(nameSub);
+                        }
+
+                        // Members cell
+                        const tdMem = document.createElement('td');
+                        tdMem.className = 'py-2.5 px-2 align-middle text-gray-700 font-medium whitespace-nowrap';
+                        tdMem.textContent = g.members;
+
+                        // Phone cell (respects Hide Phones toggle)
+                        const tdPhone = document.createElement('td');
+                        tdPhone.className = 'py-2.5 px-2 align-middle whitespace-nowrap ' +
+                            (g.phoneValid ? 'text-gray-700' : 'text-red-700 font-semibold');
+                        tdPhone.textContent = g.phoneValid ? formatPhoneDisplay(g.phone) : 'Missing/invalid';
+
+                        // Group cell
+                        const tdGrp = document.createElement('td');
+                        tdGrp.className = 'py-2.5 px-2 align-middle';
+                        const grp = document.createElement('span');
+                        grp.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap ' +
+                            (g.group === 'Morning' ? 'bg-amber-100 text-amber-900 border border-amber-300' : 'bg-gold/25 text-maroon');
+                        grp.textContent = g.group;
+                        tdGrp.appendChild(grp);
+
+                        // Status cell (+ Sent At subtitle)
+                        const tdSt = document.createElement('td');
+                        tdSt.className = 'py-2.5 px-2 align-middle';
+                        const st = document.createElement('span');
+                        st.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap ' +
+                            (g.status === 'Sent' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-50 text-amber-800 border border-amber-200');
+                        st.textContent = g.status;
+                        tdSt.appendChild(st);
+                        if (g.status === 'Sent' && g.sentAt) {
+                            const sentLine = document.createElement('div');
+                            sentLine.className = 'text-[10px] text-gray-500 mt-0.5 whitespace-nowrap';
+                            sentLine.textContent = g.sentAt;
+                            tdSt.appendChild(sentLine);
+                        }
+
+                        // Actions cell
+                        const tdAct = document.createElement('td');
+                        tdAct.className = 'py-2.5 pl-2 pr-3 align-middle';
+                        const actWrap = document.createElement('div');
+                        actWrap.className = 'flex items-center justify-end gap-1';
+                        const { waLink, toggleStatusBtn, copyBtn, editBtn } = createGuestActions(g, true);
+                        actWrap.appendChild(waLink);
+                        actWrap.appendChild(toggleStatusBtn);
+                        actWrap.appendChild(copyBtn);
+                        actWrap.appendChild(editBtn);
+                        tdAct.appendChild(actWrap);
+
+                        tr.appendChild(tdChk);
+                        tr.appendChild(tdId);
+                        tr.appendChild(tdName);
+                        tr.appendChild(tdMem);
+                        tr.appendChild(tdPhone);
+                        tr.appendChild(tdGrp);
+                        tr.appendChild(tdSt);
+                        tr.appendChild(tdAct);
+                        tbody.appendChild(tr);
+                    });
+
+                    table.appendChild(thead);
+                    table.appendChild(tbody);
+                    scroller.appendChild(table);
+                    wrapper.appendChild(scroller);
+                    container.appendChild(wrapper);
+                    return;
+                }
+
+                // BLOCKS (CARD GRID) VIEW — preserved intact
+                container.className = 'grid grid-cols-1 md:grid-cols-2 gap-3 pb-8';
+
                 visible.forEach(g => {
                     const card = document.createElement('article');
                     card.className = 'bg-ivory royal-card rounded-2xl p-3.5 border transition-colors flex flex-col gap-2.5 ' +
@@ -1158,6 +2002,7 @@
                     const chk = document.createElement('input');
                     chk.type = 'checkbox';
                     chk.checked = g.selected;
+                    chk.setAttribute('aria-label', 'Select guest #' + g.id);
                     chk.className = 'w-4 h-4 accent-maroon shrink-0 cursor-pointer';
                     chk.addEventListener('change', () => handleToggleSelect(g, chk));
                     const idSpan = document.createElement('span');
@@ -1207,48 +2052,7 @@
                     // Action buttons row
                     const actions = document.createElement('div');
                     actions.className = 'pt-2 border-t border-gold/25 flex flex-wrap items-center gap-1.5 mt-auto';
-
-                    const waLink = document.createElement('a');
-                    if (g.phoneValid) {
-                        waLink.href = useWeb ? g.webUrl : g.apiUrl;
-                        waLink.target = '_blank';
-                        waLink.rel = 'noopener noreferrer';
-                        waLink.className = 'px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm transition-colors';
-                    } else {
-                        waLink.href = '#';
-                        waLink.setAttribute('aria-disabled', 'true');
-                        waLink.className = 'px-3 py-1.5 rounded-lg bg-gray-200 text-gray-500 text-xs font-bold cursor-not-allowed';
-                        waLink.addEventListener('click', (ev) => {
-                            ev.preventDefault();
-                            showToast('Add a valid WhatsApp number first.');
-                        });
-                    }
-                    waLink.textContent = 'Send WA ↗';
-
-                    const toggleStatusBtn = document.createElement('button');
-                    toggleStatusBtn.type = 'button';
-                    toggleStatusBtn.className = 'px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition-colors ' +
-                        (g.status === 'Sent'
-                            ? 'bg-white hover:bg-amber-50 border-amber-300 text-amber-800'
-                            : 'bg-cream hover:bg-maroon hover:text-ivory border-maroon/30 text-maroon');
-                    toggleStatusBtn.textContent = g.status === 'Sent' ? 'Undo Sent' : 'Mark Sent';
-                    toggleStatusBtn.addEventListener('click', () => handleToggleStatus(g, toggleStatusBtn));
-
-                    const copyBtn = document.createElement('button');
-                    copyBtn.type = 'button';
-                    copyBtn.className = 'px-2.5 py-1.5 rounded-lg bg-white hover:bg-cream border border-gold/55 text-maroon text-xs font-semibold transition-colors';
-                    copyBtn.textContent = 'Copy Link';
-                    copyBtn.addEventListener('click', () => {
-                        const ok = copyTextToClipboard(g.inviteLink);
-                        showToast(ok ? ('Copied link for #' + g.id) : 'Could not copy link automatically.');
-                    });
-
-                    const editBtn = document.createElement('button');
-                    editBtn.type = 'button';
-                    editBtn.className = 'ml-auto px-2.5 py-1.5 rounded-lg bg-white hover:bg-cream border border-gold/55 text-gray-700 text-xs font-semibold transition-colors';
-                    editBtn.textContent = 'Edit';
-                    editBtn.addEventListener('click', () => openGuestModal(g));
-
+                    const { waLink, toggleStatusBtn, copyBtn, editBtn } = createGuestActions(g, false);
                     actions.appendChild(waLink);
                     actions.appendChild(toggleStatusBtn);
                     actions.appendChild(copyBtn);
@@ -1280,143 +2084,36 @@
                 $('loginScreen').classList.add('hidden');
                 $('dashboardScreen').classList.remove('hidden');
                 syncPhoneVisibilityUI();
+                syncViewModeUI();
                 renderDashboard();
             }
 
-            async function refreshGuests(quiet = false) {
-                if (!quiet) showToast('Syncing guest list…');
+            async function refreshFromSheet(silentToast = false) {
+                if (state.busy) return;
+                state.busy = true;
+                $('btnRefresh').textContent = 'Syncing…';
+                $('btnRefresh').disabled = true;
                 try {
                     const snap = await apiCall('getGuests');
                     applySnapshot(snap);
-                    if (!quiet) showToast('Synced ' + state.counts.total + ' guests.');
+                    if (!silentToast) showToast('Synced ' + state.guests.length + ' guests.');
                 } catch (err) {
-                    showToast('Sync failed: ' + err.message);
-                }
-            }
-
-            $('loginForm').addEventListener('submit', async (e) => {
-                e.preventDefault();
-                const apiUrl = $('apiUrlInput').value.trim();
-                const pin = $('pinInput').value.trim();
-                const errEl = $('loginError');
-                errEl.classList.add('hidden');
-
-                if (!isValidApiUrl(apiUrl)) {
-                    errEl.textContent = 'Please paste a valid Google Apps Script /exec URL (starts with https://script.google.com/).';
-                    errEl.classList.remove('hidden');
-                    return;
-                }
-                if (!pin) {
-                    errEl.textContent = 'Please enter your Family PIN.';
-                    errEl.classList.remove('hidden');
-                    return;
-                }
-
-                $('btnUnlock').disabled = true;
-                $('btnUnlock').textContent = 'Connecting…';
-                try {
-                    state.demoMode = false;
-                    state.apiUrl = apiUrl;
-                    state.pin = pin;
-                    const snap = await apiCall('getGuests');
-
-                    if ($('chkRememberUrl').checked) {
-                        localStorage.setItem(STORAGE_API_KEY, apiUrl);
-                    } else {
-                        localStorage.removeItem(STORAGE_API_KEY);
+                    if (!handleAuthErrorIfNeeded(err)) {
+                        showToast('Sync failed: ' + (err.message || err));
                     }
-                    try { sessionStorage.setItem(STORAGE_PIN_SESSION, pin); } catch (err) { /* ignore */ }
-
-                    applySnapshot(snap);
-                    showDashboard();
-                    showToast('Connected! ' + state.counts.total + ' guests loaded.');
-                } catch (err) {
-                    errEl.textContent = err.message || 'Could not connect.';
-                    errEl.classList.remove('hidden');
                 } finally {
-                    $('btnUnlock').disabled = false;
-                    $('btnUnlock').textContent = 'Unlock Dashboard';
-                }
-            });
-
-            $('btnToggleLoginPin').addEventListener('click', () => {
-                const inp = $('pinInput');
-                const show = inp.type === 'password';
-                inp.type = show ? 'text' : 'password';
-                $('btnToggleLoginPin').textContent = show ? 'Hide' : 'Show';
-            });
-
-            $('btnDemoMode').addEventListener('click', () => {
-                loadDemoGuests();
-                showToast('Demo preview opened with 5 sample guests.');
-            });
-
-            $('btnExitDemo').addEventListener('click', () => {
-                state.demoMode = false;
-                state.guests = [];
-                showLogin();
-            });
-
-            $('btnLock').addEventListener('click', () => {
-                state.pin = '';
-                state.demoMode = false;
-                try { sessionStorage.removeItem(STORAGE_PIN_SESSION); } catch (err) { /* ignore */ }
-                $('pinInput').value = '';
-                showLogin();
-            });
-
-            $('btnResetApi').addEventListener('click', () => {
-                state.pin = '';
-                state.demoMode = false;
-                localStorage.removeItem(STORAGE_API_KEY);
-                try { sessionStorage.removeItem(STORAGE_PIN_SESSION); } catch (err) { /* ignore */ }
-                $('apiUrlInput').value = '';
-                $('pinInput').value = '';
-                $('toolsPanel').classList.add('hidden');
-                showLogin();
-            });
-
-            // =========================================================================
-            // ROW MUTATIONS (Checkbox, Mark Sent / Pending)
-            // =========================================================================
-            async function handleToggleSelect(guest, chkEl) {
-                const target = chkEl.checked;
-                guest.selected = target;
-                renderDashboard();
-                try {
-                    await apiCall('toggleSelect', { row: guest.row, expectedId: guest.id, selected: target });
-                } catch (err) {
-                    guest.selected = !target;
-                    renderDashboard();
-                    showToast('Could not update checkbox: ' + err.message);
-                }
-            }
-
-            async function handleToggleStatus(guest, btnEl) {
-                const markingSent = guest.status !== 'Sent';
-                btnEl.disabled = true;
-                btnEl.textContent = 'Saving…';
-                try {
-                    const snap = await apiCall(markingSent ? 'markSent' : 'markPending', {
-                        row: guest.row,
-                        expectedId: guest.id,
-                        uncheckAfter: true
-                    });
-                    applySnapshot(snap);
-                    showToast(markingSent ? ('Marked #' + guest.id + ' as Sent ✓') : ('Reset #' + guest.id + ' to Pending'));
-                } catch (err) {
-                    btnEl.disabled = false;
-                    btnEl.textContent = markingSent ? 'Mark Sent' : 'Undo Sent';
-                    showToast('Failed to update status: ' + err.message);
+                    state.busy = false;
+                    $('btnRefresh').textContent = '↻ Sync';
+                    $('btnRefresh').disabled = false;
                 }
             }
 
             // =========================================================================
-            // ADD / EDIT / DELETE GUEST MODAL
+            // MODAL 1: ADD / EDIT GUEST
             // =========================================================================
             function updateModalMsgPreview() {
-                const id = $('fId').value.trim() || state.nextSuggestedId;
                 const name = $('fName').value.trim() || $('fEnglishName').value.trim() || 'મહેમાન';
+                const id = $('fId').value.trim();
                 const group = $('fGroup').value;
                 $('fMsgPreview').textContent = buildMessageText(name, buildInviteLink(id), group);
             }
@@ -1424,10 +2121,20 @@
             function openGuestModal(guest) {
                 state.editingGuest = guest || null;
                 state.editPhoneRevealed = false;
+                state.guManualEdit = false;
+                clearTimeout(translitDebounceTimer);
+                translitReqSeq++;
+                lastWordTokens = [];
+                $('guSuggestionChips').innerHTML = '';
+                $('guSuggestionChips').classList.add('hidden');
                 $('guestFormErr').classList.add('hidden');
                 $('deleteConfirmBox').classList.add('hidden');
 
                 if (guest) {
+                    // Keep Auto OFF when opening Edit so verified Gujarati names are never overwritten accidentally
+                    state.autoTranslit = false;
+                    $('chkAutoTranslit').checked = false;
+                    $('guTranslitStatus').textContent = 'Toggle Auto or click Convert to replace';
                     $('guestModalTitle').textContent = 'Edit Guest #' + guest.id;
                     $('fId').value = guest.id;
                     $('fPhone').value = guest.phone || guest.rawPhone || '';
@@ -1438,6 +2145,10 @@
                     $('fStatus').value = guest.status === 'Sent' ? 'Sent' : 'Pending';
                     $('btnDeleteGuestPrompt').classList.remove('hidden');
                 } else {
+                    // Auto-convert ON by default when adding a new guest
+                    state.autoTranslit = true;
+                    $('chkAutoTranslit').checked = true;
+                    $('guTranslitStatus').textContent = 'Auto-converts from English';
                     $('guestModalTitle').textContent = 'Add New Guest';
                     $('fId').value = state.nextSuggestedId;
                     $('fPhone').value = '';
@@ -1455,91 +2166,166 @@
             }
 
             function closeGuestModal() {
+                clearTimeout(translitDebounceTimer);
+                translitReqSeq++;
                 $('guestModal').classList.add('hidden');
                 state.editingGuest = null;
                 state.editPhoneRevealed = false;
+                state.guManualEdit = false;
             }
 
-            ['fId', 'fName', 'fEnglishName', 'fGroup'].forEach(id => {
+            ['fId', 'fGroup'].forEach(id => {
                 $(id).addEventListener('input', updateModalMsgPreview);
                 $(id).addEventListener('change', updateModalMsgPreview);
             });
 
+            // Typing in English triggers debounced Gujarati transliteration when Auto is enabled
+            $('fEnglishName').addEventListener('input', () => {
+                updateModalMsgPreview();
+                clearTimeout(translitDebounceTimer);
+                if (state.autoTranslit && !state.guManualEdit) {
+                    translitDebounceTimer = setTimeout(() => runAutoTransliteration(false), 280);
+                }
+            });
+
+            // Manual edits in the Gujarati field pause auto-overwrite until cleared or Convert is clicked
+            $('fName').addEventListener('input', () => {
+                const hasText = $('fName').value.trim().length > 0;
+                state.guManualEdit = hasText;
+                $('guSuggestionChips').classList.add('hidden');
+                $('guTranslitStatus').textContent = hasText
+                    ? 'Edited manually'
+                    : (state.autoTranslit ? 'Auto-converts from English' : '');
+                updateModalMsgPreview();
+            });
+
+            $('chkAutoTranslit').addEventListener('change', () => {
+                state.autoTranslit = $('chkAutoTranslit').checked;
+                if (state.autoTranslit) {
+                    state.guManualEdit = false;
+                    if ($('fEnglishName').value.trim()) {
+                        runAutoTransliteration(true);
+                    } else {
+                        $('guTranslitStatus').textContent = 'Auto-converts from English';
+                    }
+                } else {
+                    clearTimeout(translitDebounceTimer);
+                    $('guTranslitStatus').textContent = 'Auto paused';
+                }
+            });
+
+            $('btnConvertToGu').addEventListener('click', () => {
+                clearTimeout(translitDebounceTimer);
+                if (!$('fEnglishName').value.trim()) {
+                    showToast('Type an English name first to convert.');
+                    $('fEnglishName').focus();
+                    return;
+                }
+                state.guManualEdit = false;
+                runAutoTransliteration(true);
+            });
+
             $('guestForm').addEventListener('submit', async (e) => {
                 e.preventDefault();
+                clearTimeout(translitDebounceTimer);
                 const errEl = $('guestFormErr');
                 errEl.classList.add('hidden');
 
-                const payloadGuest = {
-                    id: $('fId').value.trim(),
-                    name: $('fName').value.trim(),
-                    englishName: $('fEnglishName').value.trim(),
-                    phone: $('fPhone').value.trim(),
-                    members: $('fMembers').value,
-                    group: $('fGroup').value,
-                    status: $('fStatus').value
-                };
+                const idVal = $('fId').value.trim();
+                const nameVal = $('fName').value.trim();
+                const englishVal = $('fEnglishName').value.trim();
+                const phoneVal = normalizePhone($('fPhone').value);
 
-                if (!payloadGuest.name) {
+                if (!idVal) {
+                    errEl.textContent = 'Guest ID is required.';
+                    errEl.classList.remove('hidden');
+                    return;
+                }
+                if (!nameVal) {
                     errEl.textContent = 'Gujarati Guest Name is required.';
                     errEl.classList.remove('hidden');
                     return;
                 }
 
-                $('btnSaveGuest').disabled = true;
-                $('btnSaveGuest').textContent = 'Saving…';
+                const guestPayload = {
+                    id: idVal,
+                    name: nameVal,
+                    englishName: englishVal,
+                    phone: phoneVal,
+                    members: $('fMembers').value,
+                    group: $('fGroup').value,
+                    status: $('fStatus').value
+                };
+
+                const btn = $('btnSaveGuest');
+                btn.disabled = true;
+                btn.textContent = 'Saving…';
+
                 try {
                     const snap = state.editingGuest
                         ? await apiCall('updateGuest', {
                             row: state.editingGuest.row,
                             expectedId: state.editingGuest.id,
-                            guest: payloadGuest
+                            guest: guestPayload
                         })
-                        : await apiCall('addGuest', { guest: payloadGuest });
+                        : await apiCall('addGuest', { guest: guestPayload });
 
                     applySnapshot(snap);
+                    const wasEdit = Boolean(state.editingGuest);
                     closeGuestModal();
-                    showToast(state.editingGuest ? 'Guest updated!' : ('Added guest #' + payloadGuest.id));
+                    showToast(wasEdit ? ('Updated guest #' + idVal) : ('Added guest #' + idVal + ' ✓'));
                 } catch (err) {
-                    errEl.textContent = err.message || 'Could not save guest.';
-                    errEl.classList.remove('hidden');
+                    if (!handleAuthErrorIfNeeded(err)) {
+                        errEl.textContent = err.message || 'Could not save guest.';
+                        errEl.classList.remove('hidden');
+                    }
                 } finally {
-                    $('btnSaveGuest').disabled = false;
-                    $('btnSaveGuest').textContent = 'Save Guest';
+                    btn.disabled = false;
+                    btn.textContent = 'Save Guest';
                 }
             });
 
             $('btnDeleteGuestPrompt').addEventListener('click', () => {
                 $('deleteConfirmBox').classList.remove('hidden');
             });
+
             $('btnCancelDelete').addEventListener('click', () => {
                 $('deleteConfirmBox').classList.add('hidden');
             });
+
             $('btnConfirmDelete').addEventListener('click', async () => {
                 if (!state.editingGuest) return;
-                $('btnConfirmDelete').disabled = true;
+                const target = state.editingGuest;
+                const btn = $('btnConfirmDelete');
+                btn.disabled = true;
+                btn.textContent = 'Deleting…';
                 try {
                     const snap = await apiCall('deleteGuest', {
-                        row: state.editingGuest.row,
-                        expectedId: state.editingGuest.id
+                        row: target.row,
+                        expectedId: target.id
                     });
                     applySnapshot(snap);
                     closeGuestModal();
-                    showToast('Guest deleted.');
+                    showToast('Deleted guest #' + target.id + '.');
                 } catch (err) {
-                    $('guestFormErr').textContent = err.message || 'Delete failed.';
-                    $('guestFormErr').classList.remove('hidden');
+                    if (!handleAuthErrorIfNeeded(err)) {
+                        $('guestFormErr').textContent = err.message || 'Could not delete guest.';
+                        $('guestFormErr').classList.remove('hidden');
+                    }
                 } finally {
-                    $('btnConfirmDelete').disabled = false;
+                    btn.disabled = false;
+                    btn.textContent = 'Yes, Delete';
                 }
             });
 
-            $('btnAddGuest').addEventListener('click', () => openGuestModal(null));
             $('btnCloseGuestModal').addEventListener('click', closeGuestModal);
             $('btnCancelGuest').addEventListener('click', closeGuestModal);
+            $('guestModal').addEventListener('click', (e) => {
+                if (e.target === $('guestModal')) closeGuestModal();
+            });
 
             // =========================================================================
-            // SAFE 4-STEP SEND QUEUE MODAL
+            // MODAL 2: SAFE 4-STEP WHATSAPP SEND QUEUE
             // =========================================================================
             function showQueueStep(stepId) {
                 ['qStepSelect', 'qStepConfirm', 'qStepRun', 'qStepDone'].forEach(id => {
@@ -1548,7 +2334,7 @@
             }
 
             function getQueueBatch(mode, skipSent) {
-                let matched = state.guests.filter(g => {
+                let list = state.guests.filter(g => {
                     if (mode === 'checked') return g.selected;
                     if (mode === 'pending') return g.status === 'Pending';
                     if (mode === 'pendingAll') return g.status === 'Pending' && g.group === 'All';
@@ -1556,45 +2342,69 @@
                     return false;
                 });
                 if (skipSent) {
-                    matched = matched.filter(g => g.status !== 'Sent');
+                    list = list.filter(g => g.status !== 'Sent');
                 }
                 const valid = [];
                 const invalid = [];
-                matched.forEach(g => (g.phoneValid ? valid : invalid).push(g));
+                list.forEach(g => {
+                    if (g.phoneValid) valid.push(g);
+                    else invalid.push(g);
+                });
                 return { valid, invalid };
             }
 
-            function renderQueueStepSelect() {
+            function renderQueueSelectStep() {
                 const skipSent = $('qChkSkipSent').checked;
+                if (state.qMode === 'checked' && getQueueBatch('checked', skipSent).valid.length === 0) {
+                    if (getQueueBatch('pending', skipSent).valid.length > 0) {
+                        state.qMode = 'pending';
+                    }
+                }
+
                 const defs = [
-                    { key: 'checked', label: 'Checked rows' },
+                    { key: 'checked', label: 'Checked guests (Col K)' },
                     { key: 'pending', label: 'All Pending guests' },
-                    { key: 'pendingAll', label: 'Pending — All Event Group' },
+                    { key: 'pendingAll', label: 'Pending — Event: All' },
                     { key: 'pendingMorning', label: 'Pending — Morning Only' }
                 ];
 
                 const wrap = $('qModeList');
                 wrap.innerHTML = '';
+
                 defs.forEach(d => {
                     const res = getQueueBatch(d.key, skipSent);
                     const row = document.createElement('button');
                     row.type = 'button';
+                    const active = state.qMode === d.key;
                     row.className = 'w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border text-left transition-colors ' +
-                        (state.qMode === d.key
-                            ? 'bg-cream border-maroon text-maroon font-bold'
-                            : 'bg-white hover:bg-cream border-gold/50 text-gray-800 font-medium');
+                        (active
+                            ? 'bg-cream border-maroon ring-1 ring-maroon/25'
+                            : 'bg-white hover:bg-cream/60 border-gold/50');
 
                     const left = document.createElement('span');
-                    left.textContent = d.label;
+                    left.className = 'flex items-center gap-2 font-semibold text-maroon text-xs sm:text-sm';
+                    const dot = document.createElement('span');
+                    dot.className = 'w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 ' +
+                        (active ? 'border-maroon' : 'border-gray-400');
+                    if (active) {
+                        const inner = document.createElement('span');
+                        inner.className = 'w-2 h-2 rounded-full bg-maroon';
+                        dot.appendChild(inner);
+                    }
+                    const txt = document.createElement('span');
+                    txt.textContent = d.label;
+                    left.appendChild(dot);
+                    left.appendChild(txt);
+
                     const badge = document.createElement('span');
-                    badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-maroon/10 text-maroon shrink-0';
+                    badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-maroon/10 text-maroon whitespace-nowrap';
                     badge.textContent = res.valid.length + (res.invalid.length ? ' (+' + res.invalid.length + ' no#)' : '');
 
                     row.appendChild(left);
                     row.appendChild(badge);
                     row.addEventListener('click', () => {
                         state.qMode = d.key;
-                        renderQueueStepSelect();
+                        renderQueueSelectStep();
                     });
                     wrap.appendChild(row);
                 });
@@ -1603,55 +2413,62 @@
                 const warn = $('qSelectWarn');
                 if (cur.valid.length === 0) {
                     warn.textContent = state.qMode === 'checked'
-                        ? 'No eligible checked guests. Check boxes on cards or select All Pending.'
-                        : 'No eligible guests with valid WhatsApp numbers in this batch.';
+                        ? 'No eligible checked guests with valid phone numbers. Check guests first or switch to All Pending.'
+                        : 'No eligible pending guests with valid WhatsApp numbers in this filter.';
                     warn.classList.remove('hidden');
                     $('btnQReview').disabled = true;
+                    $('btnQReview').textContent = 'Review & Confirm →';
                 } else {
                     warn.classList.add('hidden');
                     $('btnQReview').disabled = false;
                     $('btnQReview').textContent = 'Review ' + cur.valid.length + (cur.valid.length === 1 ? ' Guest →' : ' Guests →');
                 }
+
                 showQueueStep('qStepSelect');
             }
 
             function updateQueueTestLink() {
-                const norm = normalizePhone($('qTestPhone').value);
-                const sample = state.qList[0] ? state.qList[0].messageText : 'જય લક્ષ્મીનારાયણ *ટેસ્ટ* 🙏';
+                const raw = $('qTestPhone').value;
+                const norm = normalizePhone(raw);
+                const useWeb = $('chkUseWeb').checked;
+                const sampleMsg = state.qList[0] ? state.qList[0].messageText : buildMessageText('ટેસ્ટ', BASE_INVITE_URL, 'All');
                 const link = $('qTestLink');
+                const hint = $('qTestHint');
+
                 if (isPhoneValid(norm)) {
-                    link.href = buildWaUrl(norm, sample, $('chkUseWeb').checked);
-                    link.style.opacity = '1';
-                    link.style.pointerEvents = 'auto';
-                    $('qTestHint').textContent = state.hidePhones
-                        ? 'Ready to send preview to your saved number (does not mark any guest Sent).'
+                    link.href = buildWaUrl(norm, sampleMsg, useWeb);
+                    link.classList.remove('opacity-50', 'pointer-events-none');
+                    hint.textContent = state.hidePhones
+                        ? 'Ready to send preview to saved test number (does not mark any guest Sent).'
                         : 'Ready to send preview to +' + norm + ' (does not mark any guest Sent).';
                 } else {
                     link.href = '#';
-                    link.style.opacity = '0.5';
-                    link.style.pointerEvents = 'none';
-                    $('qTestHint').textContent = 'Enter your number with country code (e.g. 919673337175).';
+                    link.classList.add('opacity-50', 'pointer-events-none');
+                    hint.textContent = 'Enter your number with country code (e.g. 919673337175).';
                 }
             }
 
-            function updateQueueGate() {
+            function updateQueueConfirmGate() {
                 const isMulti = state.qList.length >= 2;
                 const ready = isMulti
-                    ? $('qConfirmType').value.trim().toUpperCase() === 'SEND'
+                    ? ($('qConfirmType').value.trim().toUpperCase() === 'SEND')
                     : $('qChkSingleConfirm').checked;
                 $('btnQStart').disabled = !ready;
             }
 
-            function openQueueConfirm() {
+            function openQueueConfirmStep() {
                 const res = getQueueBatch(state.qMode, $('qChkSkipSent').checked);
                 state.qList = res.valid;
-                state.qInvalid = res.invalid;
+                state.qSkippedInvalid = res.invalid;
                 if (state.qList.length === 0) return;
 
-                let allCnt = 0, mornCnt = 0, alreadySent = 0;
+                let allCnt = 0;
+                let mornCnt = 0;
+                let alreadySentCnt = 0;
                 state.qList.forEach(g => {
-                    if (g.group === 'Morning') mornCnt++; else allCnt++;
-                    if (g.status === 'Sent') alreadySent++;
+                    if (g.group === 'Morning') mornCnt++;
+                    else allCnt++;
+                    if (g.status === 'Sent') alreadySentCnt++;
                 });
 
                 $('qConfirmSummary').textContent = 'Ready to queue ' + state.qList.length + (state.qList.length === 1 ? ' guest' : ' guests');
@@ -1663,7 +2480,8 @@
                     const li = document.createElement('li');
                     li.className = 'py-1 flex items-center justify-between gap-2';
                     const s1 = document.createElement('span');
-                    s1.textContent = '#' + g.id + ' ' + g.name;
+                    s1.className = 'font-medium text-maroon truncate';
+                    s1.textContent = '#' + g.id + ' ' + (g.name || g.englishName);
                     const s2 = document.createElement('span');
                     s2.className = 'text-gray-500 shrink-0';
                     s2.textContent = g.group + (g.status === 'Sent' ? ' • Sent' : '');
@@ -1673,15 +2491,19 @@
                 });
                 if (state.qList.length > 6) {
                     const more = document.createElement('li');
-                    more.className = 'py-1 text-gray-500';
-                    more.textContent = '+ ' + (state.qList.length - 6) + ' more guests';
+                    more.className = 'py-1 text-gray-500 italic';
+                    more.textContent = '+ ' + (state.qList.length - 6) + ' more guests in queue';
                     listEl.appendChild(more);
                 }
 
                 const warns = [];
-                if (state.qInvalid.length > 0) warns.push(state.qInvalid.length + ' guest(s) skipped due to missing/invalid phone number.');
-                if (alreadySent > 0) warns.push('Warning: ' + alreadySent + ' guest(s) are ALREADY marked Sent.');
-                if (warns.length > 0) {
+                if (state.qSkippedInvalid.length > 0) {
+                    warns.push(state.qSkippedInvalid.length + ' guest(s) skipped due to missing/invalid phone number.');
+                }
+                if (alreadySentCnt > 0) {
+                    warns.push('Warning: ' + alreadySentCnt + ' guest(s) in this batch are ALREADY marked Sent.');
+                }
+                if (warns.length) {
                     $('qConfirmWarns').textContent = warns.join(' ');
                     $('qConfirmWarns').classList.remove('hidden');
                 } else {
@@ -1697,51 +2519,12 @@
                 $('qChkSingleConfirm').checked = false;
                 $('qGateMulti').classList.toggle('hidden', state.qList.length < 2);
                 $('qGateSingle').classList.toggle('hidden', state.qList.length >= 2);
-                updateQueueGate();
+                updateQueueConfirmGate();
 
                 showQueueStep('qStepConfirm');
             }
 
-            function renderQueueCurrentItem() {
-                if (state.qIdx >= state.qList.length) {
-                    renderQueueDone(true);
-                    return;
-                }
-                const g = state.qList[state.qIdx];
-                const total = state.qList.length;
-                $('qrProgress').textContent = 'Guest ' + (state.qIdx + 1) + ' of ' + total;
-                $('qrCounts').textContent = 'Sent: ' + state.qSentCount + ' • Skipped: ' + state.qSkipCount;
-                $('qrProgBar').style.width = Math.round(((state.qIdx + 1) / total) * 100) + '%';
-
-                $('qrId').textContent = '#' + g.id;
-                $('qrGroup').textContent = g.group;
-                const isSent = Boolean(state.qMarkedIds[g.id]) || g.status === 'Sent';
-                $('qrStatus').textContent = isSent ? 'Sent' : 'Pending';
-                $('qrStatus').className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full ' +
-                    (isSent ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800');
-
-                $('qrName').textContent = g.name || g.englishName || 'Guest';
-                $('qrSub').textContent = (g.englishName ? g.englishName + ' • ' : '') + formatPhoneDisplay(g.phone) + ' • ' + g.members;
-
-                if (isSent) {
-                    $('qrAlreadyWarn').textContent = 'Already marked Sent' + (g.sentAt ? ' on ' + g.sentAt : '') + ' — avoid duplicate sending unless intended.';
-                    $('qrAlreadyWarn').classList.remove('hidden');
-                } else {
-                    $('qrAlreadyWarn').classList.add('hidden');
-                }
-
-                $('qrMsg').textContent = g.messageText;
-                $('btnQOpenWa').href = $('chkUseWeb').checked ? g.webUrl : g.apiUrl;
-                $('btnQOpenWa').textContent = '1. Open WhatsApp ↗';
-                $('btnQMarkSent').disabled = state.busy;
-                $('btnQMarkSent').textContent = state.qMarkedIds[g.id] ? 'Next Guest →' : '2. Mark Sent & Next ✓';
-                $('btnQPrev').disabled = state.qIdx === 0 || state.busy;
-                $('qRunErr').classList.add('hidden');
-
-                showQueueStep('qStepRun');
-            }
-
-            function renderQueueDone(completed) {
+            function renderQueueDoneStep(completed) {
                 const rem = Math.max(0, state.qList.length - state.qSentCount - state.qSkipCount);
                 $('qdTitle').textContent = completed ? 'Queue Complete!' : 'Queue Paused';
                 $('qdSent').textContent = state.qSentCount;
@@ -1750,132 +2533,375 @@
                 showQueueStep('qStepDone');
             }
 
-            $('btnOpenQueue').addEventListener('click', () => {
-                state.qMode = state.counts.checked > 0 ? 'checked' : 'pending';
-                $('queueModal').classList.remove('hidden');
-                renderQueueStepSelect();
-            });
-            $('btnCloseQueueModal').addEventListener('click', () => $('queueModal').classList.add('hidden'));
-            $('qChkSkipSent').addEventListener('change', renderQueueStepSelect);
-            $('btnQReview').addEventListener('click', openQueueConfirm);
-            $('btnQBackSelect').addEventListener('click', renderQueueStepSelect);
-            $('qTestPhone').addEventListener('input', updateQueueTestLink);
-            $('qTestLink').addEventListener('click', () => {
-                const norm = normalizePhone($('qTestPhone').value);
-                if (isPhoneValid(norm)) {
-                    state.testPhone = norm;
-                    apiCall('saveTestPhone', { phone: norm }).catch(() => { /* ignore non-fatal save */ });
-                }
-            });
-            $('qConfirmType').addEventListener('input', updateQueueGate);
-            $('qChkSingleConfirm').addEventListener('change', updateQueueGate);
-            $('btnQStart').addEventListener('click', () => {
-                state.qIdx = 0;
-                state.qSentCount = 0;
-                state.qSkipCount = 0;
-                state.qMarkedIds = {};
-                renderQueueCurrentItem();
-            });
-            $('btnQOpenWa').addEventListener('click', () => {
-                $('btnQOpenWa').textContent = 'Opened — Send in WhatsApp ✓';
-            });
-            $('btnQMarkSent').addEventListener('click', async () => {
-                if (state.busy) return;
-                const g = state.qList[state.qIdx];
-                if (!g) return;
-                if (state.qMarkedIds[g.id]) {
-                    state.qIdx++;
-                    renderQueueCurrentItem();
+            function renderQueueRunStep() {
+                if (state.qIdx >= state.qList.length) {
+                    renderQueueDoneStep(true);
                     return;
                 }
-                state.busy = true;
-                $('btnQMarkSent').disabled = true;
-                $('btnQMarkSent').textContent = 'Saving…';
+                const g = state.qList[state.qIdx];
+                const total = state.qList.length;
+                const pct = Math.round(((state.qIdx + 1) / total) * 100);
+                const useWeb = $('chkUseWeb').checked;
+
+                $('qrProgress').textContent = 'Guest ' + (state.qIdx + 1) + ' of ' + total;
+                $('qrCounts').textContent = 'Sent: ' + state.qSentCount + ' • Skipped: ' + state.qSkipCount;
+                $('qrProgBar').style.width = pct + '%';
+
+                $('qrId').textContent = '#' + g.id;
+                $('qrGroup').textContent = g.group;
+                const isSentNow = Boolean(state.qMarkedIds[g.id]) || g.status === 'Sent';
+                $('qrStatus').textContent = isSentNow ? 'Sent' : 'Pending';
+                $('qrStatus').className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full ' +
+                    (isSentNow ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800');
+
+                $('qrName').textContent = g.name || g.englishName || 'Guest';
+                $('qrSub').textContent = (g.englishName ? g.englishName + ' • ' : '') + formatPhoneDisplay(g.phone) + ' • ' + g.members;
+
+                if (isSentNow) {
+                    $('qrAlreadyWarn').textContent = 'Already marked Sent' + (g.sentAt ? ' on ' + g.sentAt : '') + ' — skip unless re-sending intentionally.';
+                    $('qrAlreadyWarn').classList.remove('hidden');
+                } else {
+                    $('qrAlreadyWarn').classList.add('hidden');
+                }
+
+                $('qrMsg').textContent = g.messageText;
+                $('btnQOpenWa').href = useWeb ? g.webUrl : g.apiUrl;
+                $('btnQOpenWa').textContent = '1. Open WhatsApp ↗';
+                $('btnQMarkSent').disabled = state.qSaving;
+                $('btnQMarkSent').textContent = state.qMarkedIds[g.id] ? 'Next Guest →' : '2. Mark Sent & Next ✓';
+                $('btnQPrev').disabled = state.qIdx === 0 || state.qSaving;
                 $('qRunErr').classList.add('hidden');
+
+                showQueueStep('qStepRun');
+            }
+
+            function openQueueModal() {
+                state.qMode = state.counts.checked > 0 ? 'checked' : 'pending';
+                renderQueueSelectStep();
+                $('queueModal').classList.remove('hidden');
+            }
+
+            function closeQueueModal() {
+                $('queueModal').classList.add('hidden');
+            }
+
+            // =========================================================================
+            // MODAL 3: PREVIEW INVITATION (Guest Picker Popup)
+            // =========================================================================
+            /**
+             * Resolves the currently selected guest (or generic root invite) for previewing.
+             */
+            function getPreviewTargetInfo() {
+                if (state.previewSelectedId !== null) {
+                    const match = state.guests.find(g => String(g.id) === String(state.previewSelectedId));
+                    if (match) {
+                        const url = match.inviteLink || buildInviteLink(match.id);
+                        const desc = '#' + match.id + ' ' + (match.name || match.englishName || 'Guest') +
+                            ' — ' + match.members + ' • ' + match.group;
+                        return { label: desc, url, isGeneric: false };
+                    }
+                }
+                return {
+                    label: 'Generic Invitation (No Guest Name)',
+                    url: BASE_INVITE_URL,
+                    isGeneric: true
+                };
+            }
+
+            function updatePreviewSelectionBar() {
+                const target = getPreviewTargetInfo();
+                $('previewSelectedLabel').textContent = target.label;
+                $('previewSelectedUrl').textContent = target.url;
+                $('btnLaunchInvite').href = target.url;
+
+                const genericBtn = $('btnSelectGenericInvite');
+                const genericDot = $('genericRadioDot');
+                if (target.isGeneric) {
+                    genericBtn.className = 'w-full shrink-0 flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-left transition-colors bg-cream border-maroon ring-1 ring-maroon/25';
+                    genericDot.className = 'w-3.5 h-3.5 rounded-full border-2 border-maroon flex items-center justify-center shrink-0';
+                    genericDot.innerHTML = '<span class="w-2 h-2 rounded-full bg-maroon"></span>';
+                } else {
+                    genericBtn.className = 'w-full shrink-0 flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-left transition-colors bg-white hover:bg-cream border-gold/55';
+                    genericDot.className = 'w-3.5 h-3.5 rounded-full border-2 border-gray-400 flex items-center justify-center shrink-0';
+                    genericDot.innerHTML = '';
+                }
+            }
+
+            /**
+             * Renders the filterable guest selection rows inside the Preview Invitation modal.
+             */
+            function renderInvitePreviewList() {
+                document.querySelectorAll('.pfilter-chip').forEach(btn => {
+                    const active = btn.getAttribute('data-pfilter') === state.previewFilter;
+                    btn.className = 'pfilter-chip px-2.5 py-1 rounded-full font-semibold border transition-colors ' +
+                        (active
+                            ? 'bg-maroon border-maroon text-ivory shadow-sm'
+                            : 'bg-white hover:bg-cream border-gold/55 text-maroon');
+                });
+
+                const q = state.previewSearch.trim().toLowerCase();
+                const filtered = state.guests.filter(g => {
+                    if (state.previewFilter === 'groupAll' && g.group !== 'All') return false;
+                    if (state.previewFilter === 'groupMorning' && g.group !== 'Morning') return false;
+                    if (state.previewFilter === 'pending' && g.status !== 'Pending') return false;
+                    if (state.previewFilter === 'sent' && g.status !== 'Sent') return false;
+
+                    if (q) {
+                        const hay = [g.id, g.name, g.englishName, g.members, g.group].join(' ').toLowerCase();
+                        return hay.includes(q);
+                    }
+                    return true;
+                });
+
+                const wrap = $('previewGuestList');
+                wrap.innerHTML = '';
+
+                if (filtered.length === 0) {
+                    const empty = document.createElement('div');
+                    empty.className = 'rounded-xl bg-white border border-gold/40 px-4 py-6 text-center text-xs text-gray-600';
+                    empty.textContent = state.guests.length === 0
+                        ? 'No guests loaded yet — you can still open the generic invitation above.'
+                        : 'No guests match this search/filter.';
+                    wrap.appendChild(empty);
+                    updatePreviewSelectionBar();
+                    return;
+                }
+
+                filtered.forEach(g => {
+                    const hasId = String(g.id || '').trim().length > 0;
+                    const isSelected = hasId && state.previewSelectedId !== null && String(g.id) === String(state.previewSelectedId);
+
+                    const row = document.createElement('button');
+                    row.type = 'button';
+                    row.disabled = !hasId;
+                    row.className = 'w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-left transition-colors ' +
+                        (!hasId
+                            ? 'bg-gray-50 border-gray-200 opacity-60 cursor-not-allowed'
+                            : (isSelected
+                                ? 'bg-cream border-maroon ring-1 ring-maroon/25'
+                                : 'bg-white hover:bg-cream/65 border-gold/45'));
+
+                    const left = document.createElement('span');
+                    left.className = 'flex items-center gap-2 min-w-0';
+
+                    const dot = document.createElement('span');
+                    dot.className = 'w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 ' +
+                        (isSelected ? 'border-maroon' : 'border-gray-400');
+                    if (isSelected) {
+                        const inner = document.createElement('span');
+                        inner.className = 'w-2 h-2 rounded-full bg-maroon';
+                        dot.appendChild(inner);
+                    }
+
+                    const textWrap = document.createElement('span');
+                    textWrap.className = 'min-w-0';
+                    const nameLine = document.createElement('span');
+                    nameLine.className = 'block font-serifGu text-xs sm:text-sm font-bold text-maroon truncate';
+                    nameLine.textContent = (hasId ? '#' + g.id + ' ' : '') + (g.name || g.englishName || '(No name)');
+
+                    const metaLine = document.createElement('span');
+                    metaLine.className = 'block text-[10px] text-gray-600 truncate';
+                    const parts = [];
+                    if (g.englishName && g.name) parts.push(g.englishName);
+                    parts.push(g.members);
+                    if (!hasId) parts.push('Missing ID');
+                    metaLine.textContent = parts.join(' • ');
+
+                    textWrap.appendChild(nameLine);
+                    textWrap.appendChild(metaLine);
+                    left.appendChild(dot);
+                    left.appendChild(textWrap);
+
+                    const badges = document.createElement('span');
+                    badges.className = 'flex items-center gap-1 shrink-0';
+                    const grp = document.createElement('span');
+                    grp.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full ' +
+                        (g.group === 'Morning' ? 'bg-amber-100 text-amber-900 border border-amber-300' : 'bg-gold/25 text-maroon');
+                    grp.textContent = g.group;
+                    const st = document.createElement('span');
+                    st.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full ' +
+                        (g.status === 'Sent' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-50 text-amber-800 border border-amber-200');
+                    st.textContent = g.status;
+                    badges.appendChild(grp);
+                    badges.appendChild(st);
+
+                    row.appendChild(left);
+                    row.appendChild(badges);
+
+                    if (hasId) {
+                        row.addEventListener('click', () => {
+                            state.previewSelectedId = String(g.id);
+                            renderInvitePreviewList();
+                        });
+                    }
+                    wrap.appendChild(row);
+                });
+
+                updatePreviewSelectionBar();
+            }
+
+            function openInvitePreviewModal(preselectGuestId = null) {
+                state.previewFilter = 'all';
+                state.previewSearch = '';
+                $('previewSearchInput').value = '';
+                $('previewDemoNote').classList.toggle('hidden', !state.demoMode);
+
+                if (preselectGuestId !== null && state.guests.some(g => String(g.id) === String(preselectGuestId))) {
+                    state.previewSelectedId = String(preselectGuestId);
+                } else {
+                    const firstWithId = state.guests.find(g => String(g.id || '').trim().length > 0);
+                    state.previewSelectedId = firstWithId ? String(firstWithId.id) : null;
+                }
+
+                renderInvitePreviewList();
+                $('invitePreviewModal').classList.remove('hidden');
+                setTimeout(() => {
+                    if ($('previewSearchInput')) $('previewSearchInput').focus();
+                }, 40);
+            }
+
+            function closeInvitePreviewModal() {
+                $('invitePreviewModal').classList.add('hidden');
+            }
+
+            // =========================================================================
+            // EVENT LISTENERS
+            // =========================================================================
+            $('btnToggleLoginPin').addEventListener('click', () => {
+                const inp = $('pinInput');
+                const showing = inp.type === 'text';
+                inp.type = showing ? 'password' : 'text';
+                $('btnToggleLoginPin').textContent = showing ? 'Show' : 'Hide';
+            });
+
+            $('loginForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const errEl = $('loginError');
+                errEl.classList.add('hidden');
+
+                const url = $('apiUrlInput').value.trim();
+                const pin = $('pinInput').value.trim();
+
+                if (!isValidApiUrl(url)) {
+                    errEl.textContent = 'Enter a valid Google Apps Script Web App URL starting with https://script.google.com/...';
+                    errEl.classList.remove('hidden');
+                    return;
+                }
+                if (!pin) {
+                    errEl.textContent = 'Please enter your Family PIN.';
+                    errEl.classList.remove('hidden');
+                    return;
+                }
+
+                const btn = $('btnUnlock');
+                btn.disabled = true;
+                btn.textContent = 'Verifying PIN…';
+
+                state.demoMode = false;
+                state.apiUrl = url;
+                state.pin = pin;
+
                 try {
-                    const snap = await apiCall('markSent', { row: g.row, expectedId: g.id, uncheckAfter: true });
+                    const snap = await apiCall('getGuests');
+                    if ($('chkRememberUrl').checked) {
+                        safeSetStorage(localStorage, STORAGE_API_KEY, url);
+                    } else {
+                        safeRemoveStorage(localStorage, STORAGE_API_KEY);
+                    }
+                    safeSetStorage(sessionStorage, STORAGE_PIN_SESSION, pin);
                     applySnapshot(snap);
-                    state.qMarkedIds[g.id] = true;
-                    g.status = 'Sent';
-                    g.sentAt = (snap.result && snap.result.sentAt) || formatNowShort();
-                    state.qSentCount++;
-                    state.qIdx++;
+                    showDashboard();
                 } catch (err) {
-                    $('qRunErr').textContent = 'Failed to save Status: ' + err.message;
-                    $('qRunErr').classList.remove('hidden');
+                    errEl.textContent = err.message || 'Could not connect to Google Sheets API.';
+                    errEl.classList.remove('hidden');
                 } finally {
-                    state.busy = false;
-                    renderQueueCurrentItem();
+                    btn.disabled = false;
+                    btn.textContent = 'Unlock Dashboard';
                 }
             });
-            $('btnQPrev').addEventListener('click', () => {
-                if (state.qIdx > 0) {
-                    state.qIdx--;
-                    renderQueueCurrentItem();
-                }
-            });
-            $('btnQSkip').addEventListener('click', () => {
-                state.qSkipCount++;
-                state.qIdx++;
-                renderQueueCurrentItem();
-            });
-            $('btnQStop').addEventListener('click', () => renderQueueDone(false));
-            $('btnQDoneRestart').addEventListener('click', renderQueueStepSelect);
-            $('btnQDoneClose').addEventListener('click', () => $('queueModal').classList.add('hidden'));
 
-            // =========================================================================
-            // TOOLBAR, FILTERS, TOOLS & CSV BACKUP
-            // =========================================================================
-            $('btnRefresh').addEventListener('click', () => refreshGuests(false));
+            $('btnDemoMode').addEventListener('click', loadDemoGuests);
+            $('btnExitDemo').addEventListener('click', () => {
+                state.demoMode = false;
+                showLogin();
+            });
 
+            $('btnLock').addEventListener('click', () => {
+                safeRemoveStorage(sessionStorage, STORAGE_PIN_SESSION);
+                state.pin = '';
+                state.demoMode = false;
+                $('pinInput').value = '';
+                showLogin();
+            });
+
+            $('btnRefresh').addEventListener('click', () => refreshFromSheet(false));
+            $('btnOpenInvitePreview').addEventListener('click', () => openInvitePreviewModal(null));
+            $('btnAddGuest').addEventListener('click', () => openGuestModal(null));
+            $('btnOpenQueue').addEventListener('click', openQueueModal);
+
+            // Tools Panel
             $('btnToggleTools').addEventListener('click', () => {
-                const hidden = $('toolsPanel').classList.toggle('hidden');
-                $('btnToggleTools').setAttribute('aria-expanded', hidden ? 'false' : 'true');
+                const panel = $('toolsPanel');
+                const openNow = panel.classList.contains('hidden');
+                panel.classList.toggle('hidden', !openNow);
+                $('btnToggleTools').setAttribute('aria-expanded', openNow ? 'true' : 'false');
             });
             $('btnCloseTools').addEventListener('click', () => {
                 $('toolsPanel').classList.add('hidden');
                 $('btnToggleTools').setAttribute('aria-expanded', 'false');
             });
-
-            $('btnRunSetupPrompt').addEventListener('click', () => $('setupConfirmBox').classList.remove('hidden'));
-            $('btnCancelRunSetup').addEventListener('click', () => $('setupConfirmBox').classList.add('hidden'));
+            $('btnExportCsv').addEventListener('click', exportGuestsCsv);
+            $('btnRunSetupPrompt').addEventListener('click', () => {
+                $('setupConfirmBox').classList.remove('hidden');
+            });
+            $('btnCancelRunSetup').addEventListener('click', () => {
+                $('setupConfirmBox').classList.add('hidden');
+            });
             $('btnConfirmRunSetup').addEventListener('click', async () => {
                 $('setupConfirmBox').classList.add('hidden');
+                const btn = $('btnRunSetupPrompt');
+                btn.disabled = true;
                 try {
                     const snap = await apiCall('runSetup');
                     applySnapshot(snap);
-                    showToast('Sheet dropdowns & tracking columns verified!');
+                    showToast('Sheet dropdowns, Sent At & checkboxes verified ✓');
                 } catch (err) {
-                    showToast('Setup failed: ' + err.message);
+                    if (!handleAuthErrorIfNeeded(err)) {
+                        showToast('Setup failed: ' + (err.message || err));
+                    }
+                } finally {
+                    btn.disabled = false;
                 }
             });
-
-            $('btnExportCsv').addEventListener('click', () => {
-                try {
-                    const safeCsv = (val) => {
-                        let s = String(val == null ? '' : val);
-                        if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
-                        return '"' + s.replace(/"/g, '""') + '"';
-                    };
-                    const lines = [['ID', 'Guest Name', 'Members', 'WhatsApp No', 'Invite Link', 'Status', 'English Name', 'Event Group', 'Sent At'].map(safeCsv).join(',')];
-                    state.guests.forEach(g => {
-                        lines.push([g.id, g.name, g.members, g.phone, g.inviteLink, g.status, g.englishName, g.group, g.sentAt].map(safeCsv).join(','));
-                    });
-                    const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
-                    const url = URL.createObjectURL(blob);
-                    const a = document.createElement('a');
-                    a.href = url;
-                    a.download = 'raj_jinal_guests_backup.csv';
-                    document.body.appendChild(a);
-                    a.click();
-                    document.body.removeChild(a);
-                    setTimeout(() => URL.revokeObjectURL(url), 5000);
-                    showToast('Downloaded CSV backup (' + state.guests.length + ' guests).');
-                } catch (err) {
-                    showToast('Could not export CSV.');
-                }
+            $('btnResetApi').addEventListener('click', () => {
+                safeRemoveStorage(localStorage, STORAGE_API_KEY);
+                safeRemoveStorage(sessionStorage, STORAGE_PIN_SESSION);
+                state.apiUrl = '';
+                state.pin = '';
+                state.demoMode = false;
+                $('apiUrlInput').value = '';
+                $('pinInput').value = '';
+                $('toolsPanel').classList.add('hidden');
+                showLogin();
             });
 
+            // Summary Stat Card quick filters
+            document.querySelectorAll('.stat-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.filter = btn.getAttribute('data-stat-filter') || 'all';
+                    renderDashboard();
+                });
+            });
+
+            // Filter chips
+            document.querySelectorAll('.filter-chip').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.filter = btn.getAttribute('data-filter') || 'all';
+                    renderDashboard();
+                });
+            });
+
+            // Search input
             $('searchInput').addEventListener('input', (e) => {
                 state.search = e.target.value;
                 renderDashboard();
@@ -1886,89 +2912,227 @@
                 renderDashboard();
             });
 
-            document.querySelectorAll('.filter-chip').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    state.filter = btn.getAttribute('data-filter');
-                    renderDashboard();
-                });
-            });
-
-            document.querySelectorAll('.stat-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    state.filter = btn.getAttribute('data-stat-filter');
-                    renderDashboard();
-                });
-            });
-
+            // Bulk Check / Clear Checks
             $('btnSelectVisible').addEventListener('click', async () => {
                 const visible = getVisibleGuests();
                 if (visible.length === 0) return;
-                const targets = visible.map(g => ({ id: g.id, row: g.row }));
+                const targets = visible.map(g => ({ row: g.row, id: g.id }));
                 visible.forEach(g => { g.selected = true; });
                 renderDashboard();
                 try {
                     const snap = await apiCall('bulkSelect', { targets, selected: true });
                     applySnapshot(snap);
-                    showToast('Checked ' + targets.length + ' visible guests.');
+                    showToast('Checked ' + visible.length + ' visible guests.');
                 } catch (err) {
-                    refreshGuests(true);
-                    showToast('Could not check rows: ' + err.message);
+                    if (!handleAuthErrorIfNeeded(err)) {
+                        showToast('Could not save checks: ' + (err.message || err));
+                        refreshFromSheet(true);
+                    }
                 }
             });
 
             $('btnClearChecks').addEventListener('click', async () => {
+                if (state.counts.checked === 0) return;
                 state.guests.forEach(g => { g.selected = false; });
                 renderDashboard();
                 try {
                     const snap = await apiCall('bulkSelect', { clearAll: true });
                     applySnapshot(snap);
-                    showToast('All checkboxes cleared.');
+                    showToast('Cleared all checkboxes.');
                 } catch (err) {
-                    refreshGuests(true);
-                    showToast('Could not clear checks: ' + err.message);
+                    if (!handleAuthErrorIfNeeded(err)) {
+                        showToast('Could not clear checks: ' + (err.message || err));
+                        refreshFromSheet(true);
+                    }
                 }
             });
 
-            $('chkUseWeb').addEventListener('change', () => {
-                localStorage.setItem(STORAGE_WEB_MODE, $('chkUseWeb').checked ? '1' : '0');
-                renderDashboard();
-            });
-
+            // Hide / Show Phones Toggle
             $('btnTogglePhones').addEventListener('click', () => {
                 state.hidePhones = !state.hidePhones;
                 state.editPhoneRevealed = false;
-                localStorage.setItem(STORAGE_HIDE_PHONES, state.hidePhones ? '1' : '0');
+                safeSetStorage(localStorage, STORAGE_HIDE_PHONES, state.hidePhones ? '1' : '0');
                 syncPhoneVisibilityUI();
                 renderDashboard();
                 showToast(state.hidePhones ? 'Phone numbers hidden.' : 'Phone numbers visible.');
             });
 
+            // Blocks / List View Toggle
+            $('btnViewGrid').addEventListener('click', () => {
+                if (state.viewMode === 'grid') return;
+                state.viewMode = 'grid';
+                safeSetStorage(localStorage, STORAGE_VIEW_MODE, 'grid');
+                syncViewModeUI();
+                renderDashboard();
+            });
+
+            $('btnViewList').addEventListener('click', () => {
+                if (state.viewMode === 'list') return;
+                state.viewMode = 'list';
+                safeSetStorage(localStorage, STORAGE_VIEW_MODE, 'list');
+                syncViewModeUI();
+                renderDashboard();
+            });
+
+            // Inline Show/Hide peek button inside Add/Edit phone input
             $('toggleEditPhoneBtn').addEventListener('click', () => {
                 state.editPhoneRevealed = !state.editPhoneRevealed;
                 syncEditPhoneField();
             });
 
-            // Close modals with Escape key or backdrop tap
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') {
-                    if (!$('guestModal').classList.contains('hidden')) closeGuestModal();
-                    if (!$('queueModal').classList.contains('hidden')) $('queueModal').classList.add('hidden');
+            // PC web.whatsapp.com Toggle
+            $('chkUseWeb').addEventListener('change', () => {
+                safeSetStorage(localStorage, STORAGE_WEB_MODE, $('chkUseWeb').checked ? '1' : '0');
+                renderDashboard();
+                if (!$('qStepConfirm').classList.contains('hidden')) {
+                    updateQueueTestLink();
+                } else if (!$('qStepRun').classList.contains('hidden')) {
+                    renderQueueRunStep();
                 }
             });
-            $('guestModal').addEventListener('click', (e) => { if (e.target === $('guestModal')) closeGuestModal(); });
-            $('queueModal').addEventListener('click', (e) => { if (e.target === $('queueModal')) $('queueModal').classList.add('hidden'); });
+
+            // Queue Modal Controls
+            $('btnCloseQueueModal').addEventListener('click', closeQueueModal);
+            $('queueModal').addEventListener('click', (e) => {
+                // Only allow backdrop click to dismiss on Select/Done so active sends aren't lost
+                const onRun = !$('qStepRun').classList.contains('hidden');
+                if (e.target === $('queueModal') && !onRun) closeQueueModal();
+            });
+            $('qChkSkipSent').addEventListener('change', renderQueueSelectStep);
+            $('btnQReview').addEventListener('click', openQueueConfirmStep);
+            $('btnQBackSelect').addEventListener('click', renderQueueSelectStep);
+            $('qTestPhone').addEventListener('input', updateQueueTestLink);
+            $('qTestLink').addEventListener('click', () => {
+                const norm = normalizePhone($('qTestPhone').value);
+                if (isPhoneValid(norm)) {
+                    state.testPhone = norm;
+                    apiCall('saveTestPhone', { phone: norm }).catch(() => { /* optional convenience */ });
+                }
+            });
+            $('qConfirmType').addEventListener('input', updateQueueConfirmGate);
+            $('qChkSingleConfirm').addEventListener('change', updateQueueConfirmGate);
+            $('btnQStart').addEventListener('click', () => {
+                state.qIdx = 0;
+                state.qSentCount = 0;
+                state.qSkipCount = 0;
+                state.qMarkedIds = {};
+                renderQueueRunStep();
+            });
+            $('btnQOpenWa').addEventListener('click', () => {
+                $('btnQOpenWa').textContent = 'Opened — Send in WhatsApp ✓';
+            });
+            $('btnQMarkSent').addEventListener('click', async () => {
+                if (state.qSaving) return;
+                const g = state.qList[state.qIdx];
+                if (!g) return;
+                if (state.qMarkedIds[g.id]) {
+                    state.qIdx++;
+                    renderQueueRunStep();
+                    return;
+                }
+                state.qSaving = true;
+                $('btnQMarkSent').disabled = true;
+                $('btnQMarkSent').textContent = 'Saving…';
+                $('qRunErr').classList.add('hidden');
+                try {
+                    const snap = await apiCall('markSent', {
+                        row: g.row,
+                        expectedId: g.id,
+                        uncheckAfter: true
+                    });
+                    state.qMarkedIds[g.id] = true;
+                    state.qSentCount++;
+                    g.status = 'Sent';
+                    if (snap.result && snap.result.sentAt) g.sentAt = snap.result.sentAt;
+                    g.selected = false;
+                    applySnapshot(snap);
+                    state.qIdx++;
+                    renderQueueRunStep();
+                } catch (err) {
+                    if (!handleAuthErrorIfNeeded(err)) {
+                        $('qRunErr').textContent = 'Failed to save Status: ' + (err.message || err);
+                        $('qRunErr').classList.remove('hidden');
+                    }
+                } finally {
+                    state.qSaving = false;
+                    if (!$('qStepRun').classList.contains('hidden')) {
+                        $('btnQMarkSent').disabled = false;
+                    }
+                }
+            });
+            $('btnQPrev').addEventListener('click', () => {
+                if (state.qIdx > 0 && !state.qSaving) {
+                    state.qIdx--;
+                    renderQueueRunStep();
+                }
+            });
+            $('btnQSkip').addEventListener('click', () => {
+                if (state.qSaving) return;
+                state.qSkipCount++;
+                state.qIdx++;
+                renderQueueRunStep();
+            });
+            $('btnQStop').addEventListener('click', () => renderQueueDoneStep(false));
+            $('btnQDoneRestart').addEventListener('click', renderQueueSelectStep);
+            $('btnQDoneClose').addEventListener('click', closeQueueModal);
+
+            // Preview Invitation Picker Modal Controls
+            $('btnCloseInvitePreview').addEventListener('click', closeInvitePreviewModal);
+            $('invitePreviewModal').addEventListener('click', (e) => {
+                if (e.target === $('invitePreviewModal')) closeInvitePreviewModal();
+            });
+            $('previewSearchInput').addEventListener('input', (e) => {
+                state.previewSearch = e.target.value;
+                renderInvitePreviewList();
+            });
+            document.querySelectorAll('.pfilter-chip').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.previewFilter = btn.getAttribute('data-pfilter') || 'all';
+                    renderInvitePreviewList();
+                });
+            });
+            $('btnSelectGenericInvite').addEventListener('click', () => {
+                state.previewSelectedId = null;
+                renderInvitePreviewList();
+            });
+            $('btnCopyPreviewLink').addEventListener('click', () => {
+                const target = getPreviewTargetInfo();
+                const ok = copyTextToClipboard(target.url);
+                showToast(ok ? ('Copied link: ' + (target.isGeneric ? 'Generic invite' : '#' + state.previewSelectedId)) : 'Could not copy link automatically.');
+            });
+
+            // Escape closes open modals (Queue modal skipped while actively running)
+            document.addEventListener('keydown', (e) => {
+                if (e.key !== 'Escape') return;
+                if (!$('invitePreviewModal').classList.contains('hidden')) {
+                    closeInvitePreviewModal();
+                } else if (!$('guestModal').classList.contains('hidden')) {
+                    closeGuestModal();
+                } else if (!$('queueModal').classList.contains('hidden') && $('qStepRun').classList.contains('hidden')) {
+                    closeQueueModal();
+                }
+            });
 
             // =========================================================================
-            // INITIALIZATION (Restore saved preferences; auto-reconnect if PIN in session)
+            // INITIALIZE SAVED PREFERENCES & OPTIONAL SESSION RESTORE
             // =========================================================================
-            const savedApi = localStorage.getItem(STORAGE_API_KEY) || '';
-            $('apiUrlInput').value = savedApi;
-            $('chkUseWeb').checked = localStorage.getItem(STORAGE_WEB_MODE) === '1';
-            state.hidePhones = localStorage.getItem(STORAGE_HIDE_PHONES) === '1';
+            // Sync all PDF guide links from the single GUIDE_PDF_URL constant
+            ['headerGuidePdfLink', 'toolsGuidePdfLink', 'loginGuidePdfLink'].forEach(linkId => {
+                const el = $(linkId);
+                if (el) el.href = GUIDE_PDF_URL;
+            });
+
+            const savedApi = safeGetStorage(localStorage, STORAGE_API_KEY, '');
+            if (isValidApiUrl(savedApi)) {
+                $('apiUrlInput').value = savedApi;
+            }
+            $('chkUseWeb').checked = safeGetStorage(localStorage, STORAGE_WEB_MODE, '0') === '1';
+            state.hidePhones = safeGetStorage(localStorage, STORAGE_HIDE_PHONES, '0') === '1';
+            state.viewMode = safeGetStorage(localStorage, STORAGE_VIEW_MODE, 'grid') === 'list' ? 'list' : 'grid';
             syncPhoneVisibilityUI();
+            syncViewModeUI();
 
-            let sessionPin = '';
-            try { sessionPin = sessionStorage.getItem(STORAGE_PIN_SESSION) || ''; } catch (err) { /* ignore */ }
+            const sessionPin = safeGetStorage(sessionStorage, STORAGE_PIN_SESSION, '');
             if (isValidApiUrl(savedApi) && sessionPin) {
                 state.apiUrl = savedApi;
                 state.pin = sessionPin;
@@ -1978,7 +3142,7 @@
                         showDashboard();
                     })
                     .catch(() => {
-                        try { sessionStorage.removeItem(STORAGE_PIN_SESSION); } catch (err) { /* ignore */ }
+                        safeRemoveStorage(sessionStorage, STORAGE_PIN_SESSION);
                         showLogin('Session expired. Please re-enter your Family PIN.');
                     });
             }
