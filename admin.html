@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#581111">
+    <title>મહેમાન વ્યવસ્થાપન | ચિ. રાજ અને ચિ. જીનલ</title>
+
+    <!-- Google Fonts matching index.html -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Serif+Gujarati:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FDF8F0',
+                        cream: '#F7EFE0',
+                        maroon: {
+                            DEFAULT: '#7A1C1C',
+                            dark: '#581111',
+                            light: '#9A2B2B',
+                        },
+                        gold: {
+                            DEFAULT: '#E0A81E',
+                            light: '#F7D76B',
+                            dark: '#B8820B',
+                        },
+                        marigold: '#D97706',
+                    },
+                    fontFamily: {
+                        serifGu: ['"Noto Serif Gujarati"', 'serif'],
+                        sansGu: ['"Noto Sans Gujarati"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F4EBD9;
+            background-image:
+                radial-gradient(#E0A81E 0.5px, transparent 0.5px),
+                radial-gradient(#E0A81E 0.5px, #F4EBD9 0.5px);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+            color: #3D1A1A;
+            font-family: 'Noto Sans Gujarati', system-ui, -apple-system, sans-serif;
+        }
+
+        .royal-card {
+            box-shadow: 0 12px 32px rgba(88, 17, 17, 0.1), 0 0 0 1px rgba(224, 168, 30, 0.45);
+        }
+
+        .prog-fill {
+            background: linear-gradient(90deg, #7A1C1C, #E0A81E);
+            transition: width 0.25s ease;
+        }
+
+        /* Subtle scrollbars inside modals */
+        .thin-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .thin-scroll::-webkit-scrollbar-thumb {
+            background: rgba(184, 130, 11, 0.45);
+            border-radius: 9999px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .prog-fill { transition: none; }
+        }
+    </style>
+</head>
+<body class="min-h-screen overflow-x-hidden antialiased">
+
+    <!-- Toast Notification Banner (Replaces alert/confirm) -->
+    <div id="toastBanner"
+         class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[80] max-w-[92vw] bg-maroon-dark text-ivory border border-gold/80 px-4 py-2.5 rounded-full shadow-2xl text-xs sm:text-sm font-medium text-center">
+    </div>
+
+    <!-- =====================================================================
+         SCREEN 1: CONNECT & UNLOCK (Apps Script API + Server-Side Family PIN)
+         ===================================================================== -->
+    <section id="loginScreen" class="min-h-screen flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-ivory royal-card rounded-3xl overflow-hidden border border-gold/60">
+            <!-- Header -->
+            <div class="bg-gradient-to-br from-maroon-dark via-maroon to-maroon-light text-ivory text-center px-6 py-6 border-b-2 border-gold">
+                <p class="font-serifGu text-xs font-bold text-gold-light tracking-wide">|| શ્રી ગણેશાય નમઃ ||</p>
+                <h1 class="font-serifGu text-2xl font-extrabold mt-1">Guest Admin Dashboard</h1>
+                <p class="font-serifGu text-sm text-gold-light/95 mt-1">
+                    ચિ. રાજ <span class="text-gold-light px-1">♥</span> ચિ. જીનલ
+                </p>
+            </div>
+
+            <!-- Unlock Form -->
+            <form id="loginForm" class="p-5 sm:p-6 space-y-4">
+                <div id="loginError" class="hidden rounded-xl bg-red-50 border border-red-300 text-red-800 px-3.5 py-2.5 text-xs leading-relaxed"></div>
+
+                <div>
+                    <label for="apiUrlInput" class="block text-xs font-bold text-maroon mb-1">
+                        Apps Script Web App URL (<code>/exec</code>)
+                    </label>
+                    <input id="apiUrlInput" type="url" autocomplete="off"
+                           placeholder="https://script.google.com/macros/s/.../exec"
+                           class="w-full rounded-xl border border-gold/70 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-maroon/35">
+                    <p class="text-[11px] text-gray-600 mt-1">
+                        Saved only in this browser. Zero guest data or passwords are stored in GitHub.
+                    </p>
+                </div>
+
+                <div>
+                    <label for="pinInput" class="block text-xs font-bold text-maroon mb-1">
+                        Family PIN (Verified by Google Sheets)
+                    </label>
+                    <div class="relative">
+                        <input id="pinInput" type="password" inputmode="text" autocomplete="current-password"
+                               placeholder="Enter your PIN"
+                               class="w-full rounded-xl border border-gold/70 bg-white px-3.5 py-2.5 pr-16 text-sm focus:outline-none focus:ring-2 focus:ring-maroon/35">
+                        <button type="button" id="btnToggleLoginPin"
+                                class="absolute right-2 top-1/2 -translate-y-1/2 text-[11px] font-bold text-maroon px-2.5 py-1 rounded-lg hover:bg-cream">
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <label class="inline-flex items-center gap-2 text-xs text-gray-700 cursor-pointer select-none">
+                    <input id="chkRememberUrl" type="checkbox" checked class="w-4 h-4 accent-maroon">
+                    <span>Remember Web App URL on this device</span>
+                </label>
+
+                <button type="submit" id="btnUnlock"
+                        class="w-full py-3 px-4 rounded-xl bg-maroon hover:bg-maroon-dark text-ivory text-sm font-bold shadow-md transition-all active:scale-[0.99] disabled:opacity-50">
+                    Unlock Dashboard
+                </button>
+
+                <div class="relative flex items-center py-1">
+                    <div class="flex-grow border-t border-gold/40"></div>
+                    <span class="shrink-0 mx-3 text-[11px] font-semibold text-gray-500 uppercase">or</span>
+                    <div class="flex-grow border-t border-gold/40"></div>
+                </div>
+
+                <button type="button" id="btnDemoMode"
+                        class="w-full py-2.5 px-4 rounded-xl bg-cream hover:bg-gold/25 border border-gold text-maroon text-xs sm:text-sm font-bold transition-colors">
+                    Explore Demo Preview (Sample Data)
+                </button>
+
+                <details class="bg-cream/65 border border-gold/40 rounded-xl px-3.5 py-2.5 text-[11px] text-gray-700">
+                    <summary class="font-bold text-maroon cursor-pointer">First-time setup (3 steps)</summary>
+                    <ol class="list-decimal list-inside space-y-1 mt-2 leading-relaxed">
+                        <li>Open your Google Sheet → <strong>Extensions → Apps Script</strong> and save the updated <code>Code.gs</code>.</li>
+                        <li>Reload the sheet → <strong>Wedding Invites → Set / Change Admin PIN</strong>.</li>
+                        <li>Click <strong>Deploy → New deployment → Web app</strong> (<em>Execute as: Me</em>, <em>Who has access: Anyone</em>) and paste the <code>/exec</code> URL above.</li>
+                    </ol>
+                </details>
+            </form>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SCREEN 2: MAIN ADMIN DASHBOARD
+         ===================================================================== -->
+    <div id="dashboardScreen" class="hidden min-h-screen flex flex-col">
+
+        <!-- Sticky Header -->
+        <header class="sticky top-0 z-30 bg-gradient-to-r from-maroon-dark via-maroon to-maroon-dark text-ivory border-b-2 border-gold shadow-lg">
+            <div class="max-w-5xl mx-auto px-3 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2.5">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 class="font-serifGu text-base sm:text-lg font-bold leading-tight truncate">
+                            ચિ. રાજ <span class="text-gold-light">♥</span> ચિ. જીનલ
+                        </h1>
+                        <span id="syncModeBadge"
+                              class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-gold/25 border border-gold-light/60 text-gold-light uppercase">
+                            Live
+                        </span>
+                    </div>
+                    <p id="syncMetaText" class="text-[11px] text-gold-light/85 truncate mt-0.5">
+                        Connected to Guests sheet
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <button type="button" id="btnRefresh" title="Refresh from Google Sheet"
+                            class="px-2.5 sm:px-3 py-2 rounded-xl bg-ivory/10 hover:bg-ivory/20 border border-gold/40 text-xs font-semibold transition-colors">
+                        ↻ Sync
+                    </button>
+                    <button type="button" id="btnAddGuest"
+                            class="px-3 py-2 rounded-xl bg-gold hover:bg-gold-light text-maroon-dark text-xs font-bold shadow transition-colors">
+                        + Add Guest
+                    </button>
+                    <button type="button" id="btnToggleTools" aria-expanded="false"
+                            class="px-2.5 sm:px-3 py-2 rounded-xl bg-ivory/10 hover:bg-ivory/20 border border-gold/40 text-xs font-semibold transition-colors">
+                        Tools
+                    </button>
+                    <button type="button" id="btnLock"
+                            class="px-2.5 sm:px-3 py-2 rounded-xl bg-maroon-dark hover:bg-black/40 border border-ivory/25 text-ivory/90 text-xs font-semibold transition-colors">
+                        Lock
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-5 py-4 space-y-4">
+
+            <!-- Demo Mode Banner -->
+            <div id="demoBanner"
+                 class="hidden rounded-2xl bg-amber-50 border border-amber-400 text-amber-900 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span>
+                    <strong>Demo Preview Mode:</strong> Showing 5 sample guests only. Changes are temporary and do not touch your live Google Sheet.
+                </span>
+                <button type="button" id="btnExitDemo"
+                        class="px-3 py-1.5 rounded-lg bg-maroon hover:bg-maroon-dark text-ivory font-semibold shrink-0">
+                    Connect Live Sheet
+                </button>
+            </div>
+
+            <!-- Collapsible Tools & Settings (No WhatsApp Broadcast) -->
+            <section id="toolsPanel" class="hidden bg-ivory royal-card rounded-2xl p-4 border border-gold/55 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <h2 class="font-serifGu text-sm sm:text-base font-bold text-maroon">Tools &amp; Settings</h2>
+                    <button type="button" id="btnCloseTools" class="text-xs font-bold text-maroon hover:underline">Close</button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <button type="button" id="btnExportCsv"
+                            class="px-3.5 py-2.5 rounded-xl bg-cream hover:bg-gold/25 border border-gold/60 text-maroon text-xs font-bold text-left transition-colors">
+                        ↓ Download CSV Backup
+                        <span class="block text-[10px] font-normal text-gray-600 mt-0.5">UTF-8 Excel-friendly Gujarati export</span>
+                    </button>
+
+                    <button type="button" id="btnRunSetupPrompt"
+                            class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-cream border border-gold/60 text-maroon text-xs font-bold text-left transition-colors">
+                        ⚙ Re-run Sheet Setup
+                        <span class="block text-[10px] font-normal text-gray-600 mt-0.5">Checks dropdowns, Sent At &amp; Col K</span>
+                    </button>
+
+                    <button type="button" id="btnResetApi"
+                            class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-red-50 border border-red-200 text-red-700 text-xs font-bold text-left transition-colors">
+                        ⇄ Change API URL / Sign Out
+                        <span class="block text-[10px] font-normal text-red-600/80 mt-0.5">Returns to Unlock screen</span>
+                    </button>
+                </div>
+
+                <!-- Inline Setup Confirmation -->
+                <div id="setupConfirmBox" class="hidden rounded-xl bg-cream border border-gold px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span class="text-maroon font-medium">Run <code>setupDropdownsAndBackfill()</code> safely on your Guests tab? (Preserves existing values.)</span>
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="btnConfirmRunSetup" class="px-3 py-1.5 rounded-lg bg-maroon text-ivory font-bold">Yes, Run</button>
+                        <button type="button" id="btnCancelRunSetup" class="px-3 py-1.5 rounded-lg bg-white border border-gold/60 text-gray-700 font-semibold">Cancel</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Summary Stat Cards (Clickable Quick Filters) -->
+            <section class="grid grid-cols-2 sm:grid-cols-5 gap-2.5" aria-label="Guest list summary">
+                <button type="button" data-stat-filter="all"
+                        class="stat-btn bg-ivory royal-card rounded-2xl p-3 text-left border border-gold/45 hover:border-maroon transition-colors">
+                    <span class="text-[11px] font-semibold text-gray-600">Total Guests</span>
+                    <span id="statTotal" class="block font-serifGu text-2xl font-extrabold text-maroon mt-0.5">0</span>
+                </button>
+                <button type="button" data-stat-filter="pending"
+                        class="stat-btn bg-ivory royal-card rounded-2xl p-3 text-left border border-amber-300 hover:border-amber-600 transition-colors">
+                    <span class="text-[11px] font-semibold text-amber-800">Pending</span>
+                    <span id="statPending" class="block font-serifGu text-2xl font-extrabold text-amber-700 mt-0.5">0</span>
+                </button>
+                <button type="button" data-stat-filter="sent"
+                        class="stat-btn bg-ivory royal-card rounded-2xl p-3 text-left border border-emerald-300 hover:border-emerald-600 transition-colors">
+                    <span class="text-[11px] font-semibold text-emerald-800">Sent</span>
+                    <span id="statSent" class="block font-serifGu text-2xl font-extrabold text-emerald-700 mt-0.5">0</span>
+                </button>
+                <button type="button" data-stat-filter="groupAll"
+                        class="stat-btn bg-ivory royal-card rounded-2xl p-3 text-left border border-gold/45 hover:border-maroon transition-colors">
+                    <span class="text-[11px] font-semibold text-gray-600">Group: All</span>
+                    <span id="statAllGroup" class="block font-serifGu text-2xl font-extrabold text-maroon mt-0.5">0</span>
+                </button>
+                <button type="button" data-stat-filter="groupMorning"
+                        class="stat-btn col-span-2 sm:col-span-1 bg-ivory royal-card rounded-2xl p-3 text-left border border-gold/45 hover:border-maroon transition-colors">
+                    <span class="text-[11px] font-semibold text-gray-600">Morning Only</span>
+                    <span id="statMorning" class="block font-serifGu text-2xl font-extrabold text-gold-dark mt-0.5">0</span>
+                </button>
+            </section>
+
+            <!-- Safe Send Queue Callout -->
+            <section class="bg-gradient-to-r from-cream via-ivory to-cream royal-card rounded-2xl p-3.5 sm:p-4 border border-gold/65 flex flex-wrap items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <h2 class="font-serifGu text-sm sm:text-base font-bold text-maroon">Personalized WhatsApp Send Queue</h2>
+                    <p id="queueBannerSub" class="text-xs text-gray-700 mt-0.5">
+                        0 checked • 0 pending — protected with 4-step confirmation before sending.
+                    </p>
+                </div>
+                <button type="button" id="btnOpenQueue"
+                        class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow transition-colors">
+                    Open Safe Send Queue →
+                </button>
+            </section>
+
+            <!-- Search, Filters, Selection & Hide/Show Phones Toolbar -->
+            <section class="bg-ivory royal-card rounded-2xl p-3.5 sm:p-4 border border-gold/55 space-y-3">
+                <!-- Search -->
+                <div class="relative">
+                    <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+                    </svg>
+                    <input id="searchInput" type="search"
+                           placeholder="Search Gujarati name, English name, ID, or phone..."
+                           class="w-full rounded-xl border border-gold/65 bg-white pl-10 pr-16 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-maroon/30">
+                    <button type="button" id="btnClearSearch"
+                            class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-[11px] font-bold text-maroon px-2 py-1 rounded-lg hover:bg-cream">
+                        Clear
+                    </button>
+                </div>
+
+                <!-- Filter Chips -->
+                <div id="filterChips" class="flex flex-wrap items-center gap-1.5 text-xs">
+                    <button type="button" data-filter="all" class="filter-chip px-3 py-1.5 rounded-full font-semibold border transition-colors">All</button>
+                    <button type="button" data-filter="pending" class="filter-chip px-3 py-1.5 rounded-full font-semibold border transition-colors">Pending</button>
+                    <button type="button" data-filter="sent" class="filter-chip px-3 py-1.5 rounded-full font-semibold border transition-colors">Sent</button>
+                    <button type="button" data-filter="checked" class="filter-chip px-3 py-1.5 rounded-full font-semibold border transition-colors">Checked</button>
+                    <button type="button" data-filter="groupAll" class="filter-chip px-3 py-1.5 rounded-full font-semibold border transition-colors">Event: All</button>
+                    <button type="button" data-filter="groupMorning" class="filter-chip px-3 py-1.5 rounded-full font-semibold border transition-colors">Morning Only</button>
+                    <button type="button" data-filter="invalidPhone" class="filter-chip px-3 py-1.5 rounded-full font-semibold border transition-colors">No/Bad Phone</button>
+                </div>
+
+                <!-- Selection Controls, Hide/Show Phones & PC Toggle -->
+                <div class="pt-2 border-t border-gold/30 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="btnSelectVisible"
+                                class="px-2.5 py-1.5 rounded-lg bg-cream hover:bg-gold/25 border border-gold/50 text-maroon font-semibold">
+                            Check Visible
+                        </button>
+                        <button type="button" id="btnClearChecks"
+                                class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-cream border border-gold/50 text-gray-700 font-semibold">
+                            Clear Checks
+                        </button>
+                        <span id="visibleCountLabel" class="text-gray-600 font-medium"></span>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button type="button" id="btnTogglePhones" aria-pressed="false" title="Hide phone numbers"
+                                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-gold/60 bg-white hover:bg-cream text-maroon text-xs font-semibold transition-colors">
+                            <svg id="iconPhoneEyeOff" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M10.584 10.587a2 2 0 102.828 2.828M9.363 5.365A9.466 9.466 0 0112 5c4.478 0 8.268 2.943 9.543 7a9.97 9.97 0 01-2.063 3.413M6.228 6.228A9.969 9.969 0 002.458 12c1.274 4.057 5.064 7 9.542 7 1.61 0 3.13-.38 4.472-1.055"/>
+                            </svg>
+                            <svg id="iconPhoneEyeOn" class="hidden w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                            </svg>
+                            <span id="togglePhonesLabel">Hide Phones</span>
+                        </button>
+                        <label class="inline-flex items-center gap-1.5 font-semibold text-maroon cursor-pointer select-none">
+                            <input id="chkUseWeb" type="checkbox" class="w-3.5 h-3.5 accent-maroon">
+                            <span>Use <code>web.whatsapp.com</code> (PC)</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Guest Cards List -->
+            <section id="guestListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3 pb-8" aria-live="polite"></section>
+
+        </main>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 1: ADD / EDIT GUEST
+         ===================================================================== -->
+    <div id="guestModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-[1px] flex items-center justify-center p-3 sm:p-4"
+         role="dialog" aria-modal="true" aria-labelledby="guestModalTitle">
+        <div class="w-full max-w-lg max-h-[92vh] bg-ivory royal-card rounded-3xl border-2 border-gold/80 flex flex-col overflow-hidden">
+            <div class="flex items-center justify-between px-5 py-3.5 bg-cream/85 border-b border-gold/45">
+                <h2 id="guestModalTitle" class="font-serifGu text-lg font-extrabold text-maroon">Add Guest</h2>
+                <button type="button" id="btnCloseGuestModal" aria-label="Close modal"
+                        class="w-8 h-8 rounded-full bg-white hover:bg-maroon hover:text-ivory border border-gold/60 text-maroon font-bold flex items-center justify-center">
+                    ×
+                </button>
+            </div>
+
+            <form id="guestForm" class="p-4 sm:p-5 space-y-3.5 overflow-y-auto thin-scroll text-sm">
+                <div id="guestFormErr" class="hidden rounded-xl bg-red-50 border border-red-300 text-red-800 px-3 py-2 text-xs"></div>
+
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label for="fId" class="block text-xs font-bold text-maroon mb-1">Guest ID *</label>
+                        <input id="fId" type="text" required placeholder="106"
+                               class="w-full rounded-xl border border-gold/70 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-maroon/35">
+                    </div>
+
+                    <div class="col-span-2">
+                        <label for="fPhone" class="block text-xs font-bold text-maroon mb-1">WhatsApp No (with 91)</label>
+                        <div class="relative">
+                            <input id="fPhone" type="tel" autocomplete="off" placeholder="919673337175"
+                                   class="w-full rounded-xl border border-gold/70 bg-white px-3 py-2 pr-14 focus:outline-none focus:ring-2 focus:ring-maroon/35">
+                            <button type="button" id="toggleEditPhoneBtn"
+                                    class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-[11px] font-bold text-maroon px-2 py-1 rounded-lg hover:bg-cream">
+                                Show
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="fName" class="block text-xs font-bold text-maroon mb-1">Gujarati Guest Name *</label>
+                    <input id="fName" type="text" required placeholder="મયંક પોકાર"
+                           class="w-full rounded-xl border border-gold/70 bg-white px-3 py-2 font-serifGu focus:outline-none focus:ring-2 focus:ring-maroon/35">
+                </div>
+
+                <div>
+                    <label for="fEnglishName" class="block text-xs font-bold text-maroon mb-1">English Name (Optional — for search)</label>
+                    <input id="fEnglishName" type="text" placeholder="Mayank Pokar"
+                           class="w-full rounded-xl border border-gold/70 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-maroon/35">
+                </div>
+
+                <div class="grid grid-cols-3 gap-2.5">
+                    <div>
+                        <label for="fMembers" class="block text-xs font-bold text-maroon mb-1">Members</label>
+                        <select id="fMembers" class="w-full rounded-xl border border-gold/70 bg-white px-2.5 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-maroon/35">
+                            <option value="સહપરિવાર">સહપરિવાર</option>
+                            <option value="બંને">બંને</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="fGroup" class="block text-xs font-bold text-maroon mb-1">Event Group</label>
+                        <select id="fGroup" class="w-full rounded-xl border border-gold/70 bg-white px-2.5 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-maroon/35">
+                            <option value="All">All</option>
+                            <option value="Morning">Morning</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="fStatus" class="block text-xs font-bold text-maroon mb-1">Status</label>
+                        <select id="fStatus" class="w-full rounded-xl border border-gold/70 bg-white px-2.5 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-maroon/35">
+                            <option value="Pending">Pending</option>
+                            <option value="Sent">Sent</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Live Message Preview -->
+                <div>
+                    <p class="text-[11px] font-bold text-maroon uppercase mb-1">Personalized WhatsApp Message Preview</p>
+                    <div id="fMsgPreview" class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-gray-800 whitespace-pre-wrap break-words leading-relaxed"></div>
+                </div>
+
+                <!-- Inline Delete Confirmation (Replaces confirm()) -->
+                <div id="deleteConfirmBox" class="hidden rounded-xl bg-red-50 border border-red-300 p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span class="font-semibold text-red-800">Delete this guest row permanently from your sheet?</span>
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="btnConfirmDelete" class="px-3 py-1.5 rounded-lg bg-red-700 hover:bg-red-800 text-white font-bold">Yes, Delete</button>
+                        <button type="button" id="btnCancelDelete" class="px-3 py-1.5 rounded-lg bg-white border border-gray-300 text-gray-700 font-semibold">Cancel</button>
+                    </div>
+                </div>
+
+                <div class="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-gold/30">
+                    <button type="button" id="btnDeleteGuestPrompt"
+                            class="hidden px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-xs font-bold">
+                        Delete Guest
+                    </button>
+                    <div class="flex items-center gap-2 ml-auto">
+                        <button type="button" id="btnCancelGuest"
+                                class="px-4 py-2 rounded-xl bg-white hover:bg-cream border border-gold/60 text-gray-700 text-xs sm:text-sm font-semibold">
+                            Cancel
+                        </button>
+                        <button type="submit" id="btnSaveGuest"
+                                class="px-5 py-2 rounded-xl bg-maroon hover:bg-maroon-dark text-ivory text-xs sm:text-sm font-bold shadow disabled:opacity-50">
+                            Save Guest
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 2: SAFE 4-STEP WHATSAPP SEND QUEUE
+         ===================================================================== -->
+    <div id="queueModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-[1px] flex items-center justify-center p-3 sm:p-4"
+         role="dialog" aria-modal="true" aria-labelledby="queueModalTitle">
+        <div class="w-full max-w-md max-h-[92vh] bg-ivory royal-card rounded-3xl border-2 border-gold/80 flex flex-col overflow-hidden">
+            <div class="flex items-center justify-between px-5 py-3.5 bg-gradient-to-r from-maroon-dark via-maroon to-maroon-dark text-ivory border-b-2 border-gold">
+                <h2 id="queueModalTitle" class="font-serifGu text-base sm:text-lg font-bold">Safe Send Queue</h2>
+                <button type="button" id="btnCloseQueueModal" aria-label="Close queue"
+                        class="w-8 h-8 rounded-full bg-ivory/15 hover:bg-ivory/25 border border-gold/50 text-ivory font-bold flex items-center justify-center">
+                    ×
+                </button>
+            </div>
+
+            <div class="p-4 sm:p-5 overflow-y-auto thin-scroll space-y-3 text-xs sm:text-sm">
+
+                <!-- STEP 1: CHOOSE BATCH -->
+                <div id="qStepSelect" class="space-y-3">
+                    <p class="text-[11px] font-bold text-maroon uppercase tracking-wide">1. Choose Who to Queue</p>
+                    <div id="qModeList" class="space-y-2"></div>
+
+                    <label class="flex items-start gap-2 text-xs text-gray-700 cursor-pointer pt-1">
+                        <input id="qChkSkipSent" type="checkbox" checked class="mt-0.5 w-4 h-4 accent-maroon">
+                        <span>Skip guests already marked <strong>Sent</strong> (recommended)</span>
+                    </label>
+
+                    <div id="qSelectWarn" class="hidden rounded-xl bg-amber-50 border border-amber-300 text-amber-900 px-3 py-2 text-xs"></div>
+
+                    <button type="button" id="btnQReview"
+                            class="w-full py-2.5 rounded-xl bg-maroon hover:bg-maroon-dark text-ivory font-bold shadow disabled:opacity-45">
+                        Review &amp; Confirm →
+                    </button>
+                </div>
+
+                <!-- STEP 2: 4-STEP CONFIRMATION GATE -->
+                <div id="qStepConfirm" class="hidden space-y-3">
+                    <div class="rounded-2xl bg-cream border border-gold/55 p-3.5">
+                        <p class="text-[11px] font-bold text-maroon uppercase">2. Confirm Before Starting</p>
+                        <p id="qConfirmSummary" class="font-bold text-sm text-maroon mt-1"></p>
+                        <p id="qConfirmBreakdown" class="text-xs text-gray-600 mt-0.5"></p>
+                        <ul id="qConfirmList" class="mt-2 divide-y divide-gold/30 max-h-28 overflow-y-auto thin-scroll text-xs"></ul>
+                    </div>
+
+                    <div id="qConfirmWarns" class="hidden rounded-xl bg-amber-50 border border-amber-300 text-amber-900 px-3 py-2 text-xs"></div>
+
+                    <div>
+                        <p class="text-[11px] font-bold text-maroon uppercase mb-1">Message Preview (First Guest)</p>
+                        <div id="qConfirmMsg" class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-gray-800 whitespace-pre-wrap break-words max-h-36 overflow-y-auto thin-scroll"></div>
+                    </div>
+
+                    <div class="rounded-xl bg-white border border-gold/50 p-3 space-y-2">
+                        <label for="qTestPhone" class="block text-[11px] font-bold text-maroon uppercase">Optional: Test on My WhatsApp First</label>
+                        <input id="qTestPhone" type="tel" autocomplete="off" placeholder="919673337175"
+                               class="w-full rounded-lg border border-gold/60 px-3 py-1.5 text-xs">
+                        <a id="qTestLink" href="#" target="_blank" rel="noopener noreferrer"
+                           class="block text-center py-2 rounded-lg bg-gold/90 hover:bg-gold text-maroon-dark font-bold text-xs">
+                            Send Test to My WhatsApp
+                        </a>
+                        <p id="qTestHint" class="text-[11px] text-gray-600"></p>
+                    </div>
+
+                    <div class="rounded-xl bg-white border border-maroon/30 p-3">
+                        <div id="qGateMulti" class="hidden space-y-1.5">
+                            <label for="qConfirmType" class="block text-[11px] font-bold text-maroon uppercase">Type <strong>SEND</strong> to Unlock Queue</label>
+                            <input id="qConfirmType" type="text" autocomplete="off" placeholder="Type SEND here"
+                                   class="w-full rounded-lg border border-gold/70 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-maroon/30">
+                        </div>
+                        <label id="qGateSingle" class="hidden flex items-center gap-2 text-xs text-maroon font-semibold cursor-pointer">
+                            <input id="qChkSingleConfirm" type="checkbox" class="w-4 h-4 accent-maroon">
+                            <span>Yes, open WhatsApp for this guest</span>
+                        </label>
+                    </div>
+
+                    <button type="button" id="btnQStart" disabled
+                            class="w-full py-2.5 rounded-xl bg-maroon hover:bg-maroon-dark text-ivory font-bold shadow disabled:opacity-45">
+                        Start Sending Queue
+                    </button>
+                    <button type="button" id="btnQBackSelect"
+                            class="w-full py-2 rounded-xl bg-white hover:bg-cream border border-gold/60 text-maroon text-xs font-semibold">
+                        ← Back
+                    </button>
+                </div>
+
+                <!-- STEP 3: ACTIVE QUEUE -->
+                <div id="qStepRun" class="hidden space-y-3">
+                    <div class="flex items-center justify-between text-xs font-bold text-maroon">
+                        <span id="qrProgress">Guest 1 of 1</span>
+                        <span id="qrCounts" class="text-gray-600 font-semibold">Sent: 0 • Skipped: 0</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-cream overflow-hidden">
+                        <div id="qrProgBar" class="prog-fill h-full" style="width: 0%;"></div>
+                    </div>
+
+                    <div class="rounded-2xl bg-white border border-gold/60 p-3.5 space-y-2 shadow-sm">
+                        <div class="flex items-center justify-between gap-2">
+                            <span id="qrId" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-maroon/10 text-maroon">#101</span>
+                            <div class="flex items-center gap-1.5">
+                                <span id="qrGroup" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-gold/25 text-maroon">All</span>
+                                <span id="qrStatus" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Pending</span>
+                            </div>
+                        </div>
+                        <p id="qrName" class="font-serifGu text-lg font-bold text-maroon"></p>
+                        <p id="qrSub" class="text-xs text-gray-600"></p>
+                        <div id="qrAlreadyWarn" class="hidden rounded-lg bg-amber-50 border border-amber-300 text-amber-900 px-2.5 py-1.5 text-[11px]"></div>
+                        <div id="qrMsg" class="rounded-xl bg-emerald-50 border border-emerald-200 p-2.5 text-xs text-gray-800 whitespace-pre-wrap break-words max-h-36 overflow-y-auto thin-scroll"></div>
+                    </div>
+
+                    <div id="qRunErr" class="hidden rounded-xl bg-red-50 border border-red-300 text-red-800 px-3 py-2 text-xs"></div>
+
+                    <a id="btnQOpenWa" href="#" target="_blank" rel="noopener noreferrer"
+                       class="block text-center w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold shadow">
+                        1. Open WhatsApp ↗
+                    </a>
+                    <p class="text-[11px] text-center text-gray-600">Press Send in WhatsApp, then click below:</p>
+                    <button type="button" id="btnQMarkSent"
+                            class="w-full py-2.5 rounded-xl bg-maroon hover:bg-maroon-dark text-ivory font-bold shadow disabled:opacity-50">
+                        2. Mark Sent &amp; Next ✓
+                    </button>
+
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" id="btnQPrev" class="py-2 rounded-xl bg-white hover:bg-cream border border-gold/60 text-maroon text-xs font-semibold disabled:opacity-45">← Back</button>
+                        <button type="button" id="btnQSkip" class="py-2 rounded-xl bg-white hover:bg-cream border border-gold/60 text-maroon text-xs font-semibold">Skip →</button>
+                        <button type="button" id="btnQStop" class="py-2 rounded-xl bg-white hover:bg-cream border border-red-200 text-red-700 text-xs font-semibold">Stop</button>
+                    </div>
+                </div>
+
+                <!-- STEP 4: SUMMARY -->
+                <div id="qStepDone" class="hidden space-y-3 text-center">
+                    <div class="rounded-2xl bg-cream border border-gold/55 p-4 space-y-3">
+                        <div class="text-3xl">🙏</div>
+                        <h3 id="qdTitle" class="font-serifGu text-lg font-extrabold text-maroon">Queue Complete!</h3>
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="bg-white rounded-xl p-2 border border-gold/40">
+                                <span id="qdSent" class="block text-lg font-extrabold text-emerald-700">0</span>
+                                <span class="text-[10px] font-semibold text-gray-600">Marked Sent</span>
+                            </div>
+                            <div class="bg-white rounded-xl p-2 border border-gold/40">
+                                <span id="qdSkipped" class="block text-lg font-extrabold text-amber-700">0</span>
+                                <span class="text-[10px] font-semibold text-gray-600">Skipped</span>
+                            </div>
+                            <div class="bg-white rounded-xl p-2 border border-gold/40">
+                                <span id="qdLeft" class="block text-lg font-extrabold text-maroon">0</span>
+                                <span class="text-[10px] font-semibold text-gray-600">Remaining</span>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-gray-600">All updated statuses and IST timestamps are synced.</p>
+                    </div>
+
+                    <button type="button" id="btnQDoneRestart"
+                            class="w-full py-2.5 rounded-xl bg-maroon hover:bg-maroon-dark text-ivory font-bold shadow">
+                        Send Another Batch
+                    </button>
+                    <button type="button" id="btnQDoneClose"
+                            class="w-full py-2 rounded-xl bg-white hover:bg-cream border border-gold/60 text-maroon text-xs font-semibold">
+                        Close Queue
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // =========================================================================
+            // CONSTANTS & RUNTIME STATE
+            // =========================================================================
+            const STORAGE_API_KEY = 'raj_jinal_admin_api_url';
+            const STORAGE_WEB_MODE = 'raj_jinal_admin_use_web';
+            const STORAGE_HIDE_PHONES = 'raj_jinal_admin_hide_phones';
+            const STORAGE_PIN_SESSION = 'raj_jinal_admin_pin';
+            const BASE_INVITE_URL = 'https://rajpokar.github.io/raj-jinal-wedding/';
+
+            const $ = (id) => document.getElementById(id);
+
+            const state = {
+                demoMode: false,
+                apiUrl: '',
+                pin: '',
+                guests: [],
+                counts: { total: 0, pending: 0, sent: 0, checked: 0, groupAll: 0, groupMorning: 0, invalidPhone: 0 },
+                nextSuggestedId: '101',
+                testPhone: '',
+                useMorningWording: false,
+                serverTime: '',
+                filter: 'all',
+                search: '',
+                hidePhones: false,
+                editPhoneRevealed: false,
+                busy: false,
+                editingGuest: null,
+                // Queue modal state
+                qMode: 'checked',
+                qList: [],
+                qInvalid: [],
+                qIdx: 0,
+                qSentCount: 0,
+                qSkipCount: 0,
+                qMarkedIds: {}
+            };
+
+            let toastTimer = null;
+
+            // =========================================================================
+            // HELPERS (Phone, Message Builder, Clipboard, CSV, Toast)
+            // =========================================================================
+            function showToast(msg) {
+                const el = $('toastBanner');
+                if (!el) return;
+                el.textContent = msg;
+                el.classList.remove('hidden');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    el.classList.add('hidden');
+                }, 3200);
+            }
+
+            function isValidApiUrl(url) {
+                return /^https:\/\/script\.google(usercontent)?\.com\//i.test(String(url || '').trim());
+            }
+
+            function normalizePhone(raw) {
+                const d = String(raw || '').replace(/[^0-9]/g, '');
+                return d.length === 10 ? '91' + d : d;
+            }
+
+            function isPhoneValid(digits) {
+                return digits.length >= 10 && digits.length <= 15;
+            }
+
+            /**
+             * Formats a valid phone number based on the Hide/Show Phone Numbers toggle.
+             */
+            function formatPhoneDisplay(phone) {
+                if (state.hidePhones) return 'Phone hidden';
+                return '+' + phone;
+            }
+
+            function buildInviteLink(id) {
+                const cleanId = String(id || '').trim();
+                return cleanId ? BASE_INVITE_URL + '?id=' + encodeURIComponent(cleanId) : BASE_INVITE_URL;
+            }
+
+            function buildMessageText(name, inviteLink, group) {
+                const cleanName = String(name || 'મહેમાન').trim() || 'મહેમાન';
+                const eventPhrase = (state.useMorningWording && /morning/i.test(String(group || '')))
+                    ? 'શુભ પ્રસંગે'
+                    : 'શુભ લગ્ન પ્રસંગે';
+                return (
+                    'જય લક્ષ્મીનારાયણ *' + cleanName + '* 🙏\n\n' +
+                    '*ચિ. રાજ* અને *ચિ. જીનલ* નાં ' + eventPhrase + ' આપશ્રીને પધારવા ભાવભર્યું નિમંત્રણ છે.\n\n' +
+                    'આપણું નિમંત્રણ જોવા અહીં ક્લિક કરો:\n' +
+                    inviteLink
+                );
+            }
+
+            function buildWaUrl(digitsPhone, msgText, useWeb) {
+                const base = useWeb
+                    ? 'https://web.whatsapp.com/send?phone='
+                    : 'https://api.whatsapp.com/send?phone=';
+                const marker = '🙏';
+                const pos = msgText.indexOf(marker);
+                if (pos >= 0) {
+                    return (
+                        base +
+                        encodeURIComponent(digitsPhone) +
+                        '&text=' +
+                        encodeURIComponent(msgText.slice(0, pos)) +
+                        '%F0%9F%99%8F' +
+                        encodeURIComponent(msgText.slice(pos + marker.length))
+                    );
+                }
+                return base + encodeURIComponent(digitsPhone) + '&text=' + encodeURIComponent(msgText);
+            }
+
+            function copyTextToClipboard(text) {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.setAttribute('readonly', '');
+                    ta.style.position = 'fixed';
+                    ta.style.left = '-9999px';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    const ok = document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    return ok;
+                } catch (err) {
+                    return false;
+                }
+            }
+
+            function recomputeCounts() {
+                const c = {
+                    total: 0,
+                    pending: 0,
+                    sent: 0,
+                    checked: 0,
+                    checkedPending: 0,
+                    pendingAll: 0,
+                    pendingMorning: 0,
+                    groupAll: 0,
+                    groupMorning: 0,
+                    invalidPhone: 0
+                };
+                let maxNum = 100;
+                state.guests.forEach(g => {
+                    c.total++;
+                    if (/^\d+$/.test(String(g.id))) {
+                        maxNum = Math.max(maxNum, parseInt(g.id, 10));
+                    }
+                    if (g.group === 'Morning') c.groupMorning++;
+                    else c.groupAll++;
+                    if (g.status === 'Sent') {
+                        c.sent++;
+                    } else {
+                        c.pending++;
+                        if (g.group === 'Morning') c.pendingMorning++;
+                        else c.pendingAll++;
+                    }
+                    if (g.selected) {
+                        c.checked++;
+                        if (g.status !== 'Sent') c.checkedPending++;
+                    }
+                    if (!g.phoneValid) c.invalidPhone++;
+                });
+                state.counts = c;
+                state.nextSuggestedId = String(maxNum + 1);
+            }
+
+            function hydrateGuest(raw) {
+                const id = String(raw.id || '').trim();
+                const name = String(raw.name || '').trim();
+                const englishName = String(raw.englishName || '').trim();
+                const members = String(raw.members || 'સહપરિવાર').trim().replace(/^આપ\s+બંને$/, 'બંને') === 'બંને' ? 'બંને' : 'સહપરિવાર';
+                const phone = normalizePhone(raw.phone || raw.rawPhone || '');
+                const phoneValid = isPhoneValid(phone);
+                const group = /morning/i.test(String(raw.group || '')) ? 'Morning' : 'All';
+                const status = /^sent$/i.test(String(raw.status || '')) ? 'Sent' : 'Pending';
+                const inviteLink = String(raw.inviteLink || buildInviteLink(id)).trim();
+                const messageText = String(raw.messageText || buildMessageText(name || englishName, inviteLink, group));
+                return {
+                    row: raw.row,
+                    id,
+                    name,
+                    englishName,
+                    members,
+                    rawPhone: String(raw.rawPhone || raw.phone || ''),
+                    phone,
+                    phoneValid,
+                    inviteLink,
+                    status,
+                    group,
+                    sentAt: String(raw.sentAt || ''),
+                    selected: Boolean(raw.selected),
+                    messageText,
+                    apiUrl: phoneValid ? (raw.apiUrl || buildWaUrl(phone, messageText, false)) : '',
+                    webUrl: phoneValid ? (raw.webUrl || buildWaUrl(phone, messageText, true)) : ''
+                };
+            }
+
+            function applySnapshot(snap) {
+                state.guests = (snap.guests || []).map(hydrateGuest);
+                state.useMorningWording = Boolean(snap.useMorningWording);
+                if (typeof snap.testPhone === 'string') state.testPhone = snap.testPhone;
+                if (snap.serverTime) state.serverTime = snap.serverTime;
+                if (snap.counts) state.counts = snap.counts;
+                else recomputeCounts();
+                if (snap.nextSuggestedId) state.nextSuggestedId = String(snap.nextSuggestedId);
+                else recomputeCounts();
+                renderDashboard();
+            }
+
+            // =========================================================================
+            // SAMPLE DEMO DATA (Zero real guest data; used ONLY in Demo Preview mode)
+            // =========================================================================
+            function loadDemoGuests() {
+                const samples = [
+                    { row: 2, id: '101', name: 'રમેશભાઈ પટેલ', englishName: 'Rameshbhai Patel', members: 'સહપરિવાર', phone: '910000000101', group: 'All', status: 'Pending', selected: true },
+                    { row: 3, id: '102', name: 'સુરેશભાઈ શાહ', englishName: 'Sureshbhai Shah', members: 'બંને', phone: '910000000102', group: 'Morning', status: 'Pending', selected: true },
+                    { row: 4, id: '103', name: 'મહેશભાઈ દેસાઈ', englishName: 'Maheshbhai Desai', members: 'સહપરિવાર', phone: '910000000103', group: 'All', status: 'Sent', sentAt: '26-Dec-2026 07:45 PM', selected: false },
+                    { row: 5, id: '104', name: 'હરેશભાઈ પંડ્યા', englishName: 'Hareshbhai Pandya', members: 'સહપરિવાર', phone: '', group: 'All', status: 'Pending', selected: false },
+                    { row: 6, id: '105', name: 'નિલેશભાઈ વ્યાસ', englishName: 'Nileshbhai Vyas', members: 'બંને', phone: '910000000105', group: 'Morning', status: 'Sent', sentAt: '26-Dec-2026 08:10 PM', selected: false }
+                ];
+                state.demoMode = true;
+                state.testPhone = '910000000100';
+                state.serverTime = 'Demo Mode (In-Memory)';
+                state.guests = samples.map(hydrateGuest);
+                recomputeCounts();
+                showDashboard();
+            }
+
+            // =========================================================================
+            // API CLIENT (Supports both Live Code.gs Web App & Demo Preview)
+            // =========================================================================
+            function formatNowShort() {
+                try {
+                    return new Date().toLocaleString('en-IN', {
+                        day: '2-digit',
+                        month: 'short',
+                        year: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                } catch (err) {
+                    return 'Just now';
+                }
+            }
+
+            async function apiCall(action, payload = {}) {
+                if (state.demoMode) {
+                    return handleDemoApiCall(action, payload);
+                }
+
+                const resp = await fetch(state.apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(Object.assign({ pin: state.pin, action }, payload))
+                });
+
+                if (!resp.ok) {
+                    throw new Error('Server returned HTTP ' + resp.status);
+                }
+
+                const text = await resp.text();
+                let data;
+                try {
+                    data = JSON.parse(text);
+                } catch (err) {
+                    throw new Error('Unexpected response from Web App URL. Verify you deployed Code.gs as a Web App.');
+                }
+
+                if (!data.ok) {
+                    const errObj = new Error(data.error || 'Request failed.');
+                    errObj.code = data.code || '';
+                    throw errObj;
+                }
+                return data;
+            }
+
+            function handleDemoApiCall(action, payload) {
+                if (action === 'ping' || action === 'getGuests' || action === 'runSetup') {
+                    recomputeCounts();
+                    return Promise.resolve({
+                        ok: true,
+                        guests: state.guests,
+                        counts: state.counts,
+                        nextSuggestedId: state.nextSuggestedId,
+                        testPhone: state.testPhone,
+                        useMorningWording: state.useMorningWording,
+                        serverTime: 'Demo Mode (In-Memory)'
+                    });
+                }
+                if (action === 'saveTestPhone') {
+                    state.testPhone = normalizePhone(payload.phone);
+                    return Promise.resolve({ ok: true, testPhone: state.testPhone });
+                }
+                if (action === 'toggleSelect') {
+                    const g = state.guests.find(x => x.id === String(payload.expectedId) || x.row === payload.row);
+                    if (g) g.selected = Boolean(payload.selected);
+                    recomputeCounts();
+                    return Promise.resolve({ ok: true });
+                }
+                if (action === 'bulkSelect') {
+                    if (payload.clearAll) {
+                        state.guests.forEach(g => { g.selected = false; });
+                    } else if (Array.isArray(payload.targets)) {
+                        const idSet = new Set(payload.targets.map(t => String(t.id)));
+                        state.guests.forEach(g => {
+                            if (idSet.has(String(g.id))) g.selected = Boolean(payload.selected);
+                        });
+                    }
+                    recomputeCounts();
+                    return Promise.resolve({
+                        ok: true, guests: state.guests, counts: state.counts, nextSuggestedId: state.nextSuggestedId, serverTime: 'Demo Mode (In-Memory)'
+                    });
+                }
+                if (action === 'markSent') {
+                    const g = state.guests.find(x => x.id === String(payload.expectedId) || x.row === payload.row);
+                    const nowStr = formatNowShort();
+                    if (g) {
+                        g.status = 'Sent';
+                        g.sentAt = nowStr;
+                        if (payload.uncheckAfter !== false) g.selected = false;
+                    }
+                    recomputeCounts();
+                    return Promise.resolve({
+                        ok: true, result: { ok: true, sentAt: nowStr }, guests: state.guests, counts: state.counts, nextSuggestedId: state.nextSuggestedId, serverTime: 'Demo Mode (In-Memory)'
+                    });
+                }
+                if (action === 'markPending') {
+                    const g = state.guests.find(x => x.id === String(payload.expectedId) || x.row === payload.row);
+                    if (g) {
+                        g.status = 'Pending';
+                        g.sentAt = '';
+                    }
+                    recomputeCounts();
+                    return Promise.resolve({
+                        ok: true, guests: state.guests, counts: state.counts, nextSuggestedId: state.nextSuggestedId, serverTime: 'Demo Mode (In-Memory)'
+                    });
+                }
+                if (action === 'addGuest') {
+                    const input = payload.guest || {};
+                    const newId = String(input.id || state.nextSuggestedId).trim();
+                    if (state.guests.some(x => x.id === newId)) {
+                        return Promise.reject(new Error('Guest ID "' + newId + '" already exists.'));
+                    }
+                    const nextRow = state.guests.reduce((m, g) => Math.max(m, g.row || 1), 1) + 1;
+                    state.guests.push(hydrateGuest(Object.assign({ row: nextRow, id: newId, selected: false }, input)));
+                    recomputeCounts();
+                    return Promise.resolve({
+                        ok: true, guests: state.guests, counts: state.counts, nextSuggestedId: state.nextSuggestedId, serverTime: 'Demo Mode (In-Memory)'
+                    });
+                }
+                if (action === 'updateGuest') {
+                    const idx = state.guests.findIndex(x => x.id === String(payload.expectedId) || x.row === payload.row);
+                    if (idx === -1) return Promise.reject(new Error('Guest not found.'));
+                    const prev = state.guests[idx];
+                    const input = payload.guest || {};
+                    const nextId = String(input.id || prev.id).trim();
+                    if (nextId !== prev.id && state.guests.some((x, i) => i !== idx && x.id === nextId)) {
+                        return Promise.reject(new Error('Guest ID "' + nextId + '" already exists.'));
+                    }
+                    const nextStatus = /^sent$/i.test(String(input.status || '')) ? 'Sent' : 'Pending';
+                    state.guests[idx] = hydrateGuest({
+                        row: prev.row,
+                        id: nextId,
+                        name: input.name,
+                        englishName: input.englishName,
+                        members: input.members,
+                        phone: input.phone,
+                        group: input.group,
+                        status: nextStatus,
+                        sentAt: nextStatus === 'Sent' ? (prev.sentAt || formatNowShort()) : '',
+                        selected: prev.selected
+                    });
+                    recomputeCounts();
+                    return Promise.resolve({
+                        ok: true, guests: state.guests, counts: state.counts, nextSuggestedId: state.nextSuggestedId, serverTime: 'Demo Mode (In-Memory)'
+                    });
+                }
+                if (action === 'deleteGuest') {
+                    state.guests = state.guests.filter(x => x.id !== String(payload.expectedId));
+                    recomputeCounts();
+                    return Promise.resolve({
+                        ok: true, guests: state.guests, counts: state.counts, nextSuggestedId: state.nextSuggestedId, serverTime: 'Demo Mode (In-Memory)'
+                    });
+                }
+                return Promise.reject(new Error('Unsupported demo action.'));
+            }
+
+            // =========================================================================
+            // PHONE VISIBILITY SYNC (Hide / Show Phones Toggle)
+            // =========================================================================
+            function syncEditPhoneField() {
+                const inp = $('fPhone');
+                const peekBtn = $('toggleEditPhoneBtn');
+                if (!inp || !peekBtn) return;
+                const mask = state.hidePhones && !state.editPhoneRevealed;
+                inp.type = mask ? 'password' : 'tel';
+                peekBtn.classList.toggle('hidden', !state.hidePhones);
+                peekBtn.textContent = mask ? 'Show' : 'Hide';
+            }
+
+            function syncPhoneVisibilityUI() {
+                const btn = $('btnTogglePhones');
+                if (btn) {
+                    const hidden = state.hidePhones;
+                    btn.setAttribute('aria-pressed', hidden ? 'true' : 'false');
+                    btn.title = hidden ? 'Show phone numbers' : 'Hide phone numbers';
+                    btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition-colors ' +
+                        (hidden
+                            ? 'bg-maroon hover:bg-maroon-dark border-maroon text-ivory'
+                            : 'bg-white hover:bg-cream border-gold/60 text-maroon');
+                    $('togglePhonesLabel').textContent = hidden ? 'Show Phones' : 'Hide Phones';
+                    $('iconPhoneEyeOff').classList.toggle('hidden', hidden);
+                    $('iconPhoneEyeOn').classList.toggle('hidden', !hidden);
+                }
+
+                if ($('qTestPhone')) {
+                    $('qTestPhone').type = state.hidePhones ? 'password' : 'tel';
+                }
+                if (!$('qStepConfirm').classList.contains('hidden')) {
+                    updateQueueTestLink();
+                }
+
+                syncEditPhoneField();
+
+                if (!$('qStepRun').classList.contains('hidden') && state.qList[state.qIdx]) {
+                    const g = state.qList[state.qIdx];
+                    $('qrSub').textContent = (g.englishName ? g.englishName + ' • ' : '') + formatPhoneDisplay(g.phone) + ' • ' + g.members;
+                }
+            }
+
+            // =========================================================================
+            // FILTERING & RENDERING
+            // =========================================================================
+            function getVisibleGuests() {
+                const q = state.search.trim().toLowerCase();
+                return state.guests.filter(g => {
+                    if (state.filter === 'pending' && g.status !== 'Pending') return false;
+                    if (state.filter === 'sent' && g.status !== 'Sent') return false;
+                    if (state.filter === 'checked' && !g.selected) return false;
+                    if (state.filter === 'groupAll' && g.group !== 'All') return false;
+                    if (state.filter === 'groupMorning' && g.group !== 'Morning') return false;
+                    if (state.filter === 'invalidPhone' && g.phoneValid) return false;
+
+                    if (q) {
+                        const haystack = [g.id, g.name, g.englishName, g.phone, g.rawPhone, g.members, g.group].join(' ').toLowerCase();
+                        return haystack.includes(q);
+                    }
+                    return true;
+                });
+            }
+
+            function renderDashboard() {
+                recomputeCounts();
+                $('statTotal').textContent = state.counts.total;
+                $('statPending').textContent = state.counts.pending;
+                $('statSent').textContent = state.counts.sent;
+                $('statAllGroup').textContent = state.counts.groupAll;
+                $('statMorning').textContent = state.counts.groupMorning;
+
+                $('syncModeBadge').textContent = state.demoMode ? 'Demo' : 'Live';
+                $('syncMetaText').textContent = state.demoMode
+                    ? 'Sample preview data (changes stay in memory)'
+                    : 'Synced: ' + (state.serverTime || 'Just now');
+                $('demoBanner').classList.toggle('hidden', !state.demoMode);
+
+                $('queueBannerSub').textContent =
+                    state.counts.checked + ' checked • ' + state.counts.pending +
+                    ' pending — protected with 4-step confirmation before sending.';
+
+                // Update filter chip active states
+                document.querySelectorAll('.filter-chip').forEach(btn => {
+                    const active = btn.getAttribute('data-filter') === state.filter;
+                    btn.className = 'filter-chip px-3 py-1.5 rounded-full font-semibold border transition-colors ' +
+                        (active
+                            ? 'bg-maroon border-maroon text-ivory shadow-sm'
+                            : 'bg-white hover:bg-cream border-gold/55 text-maroon');
+                });
+
+                const visible = getVisibleGuests();
+                $('visibleCountLabel').textContent = 'Showing ' + visible.length + ' of ' + state.guests.length;
+                $('btnClearSearch').classList.toggle('hidden', state.search.length === 0);
+
+                const container = $('guestListContainer');
+                container.innerHTML = '';
+
+                if (visible.length === 0) {
+                    const empty = document.createElement('div');
+                    empty.className = 'col-span-full bg-ivory royal-card rounded-2xl p-8 text-center border border-gold/45';
+                    const title = document.createElement('p');
+                    title.className = 'font-serifGu text-base font-bold text-maroon';
+                    title.textContent = state.guests.length === 0 ? 'No guests in your list yet' : 'No matching guests found';
+                    const sub = document.createElement('p');
+                    sub.className = 'text-xs text-gray-600 mt-1';
+                    sub.textContent = state.guests.length === 0
+                        ? 'Tap "+ Add Guest" above to add your first invitee.'
+                        : 'Try clearing the search box or switching filter chips.';
+                    empty.appendChild(title);
+                    empty.appendChild(sub);
+                    container.appendChild(empty);
+                    return;
+                }
+
+                const useWeb = $('chkUseWeb').checked;
+
+                visible.forEach(g => {
+                    const card = document.createElement('article');
+                    card.className = 'bg-ivory royal-card rounded-2xl p-3.5 border transition-colors flex flex-col gap-2.5 ' +
+                        (g.selected ? 'border-maroon ring-1 ring-maroon/30' : 'border-gold/50');
+
+                    // Top row: checkbox + ID + pills
+                    const top = document.createElement('div');
+                    top.className = 'flex items-center justify-between gap-2';
+
+                    const topLeft = document.createElement('label');
+                    topLeft.className = 'inline-flex items-center gap-2 cursor-pointer select-none min-w-0';
+                    const chk = document.createElement('input');
+                    chk.type = 'checkbox';
+                    chk.checked = g.selected;
+                    chk.className = 'w-4 h-4 accent-maroon shrink-0 cursor-pointer';
+                    chk.addEventListener('change', () => handleToggleSelect(g, chk));
+                    const idSpan = document.createElement('span');
+                    idSpan.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-maroon/10 text-maroon shrink-0';
+                    idSpan.textContent = '#' + g.id;
+                    const memSpan = document.createElement('span');
+                    memSpan.className = 'text-[11px] font-medium text-gray-600 truncate';
+                    memSpan.textContent = g.members;
+                    topLeft.appendChild(chk);
+                    topLeft.appendChild(idSpan);
+                    topLeft.appendChild(memSpan);
+
+                    const badges = document.createElement('div');
+                    badges.className = 'flex items-center gap-1.5 shrink-0';
+                    const grp = document.createElement('span');
+                    grp.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full ' +
+                        (g.group === 'Morning' ? 'bg-amber-100 text-amber-900 border border-amber-300' : 'bg-gold/25 text-maroon');
+                    grp.textContent = g.group;
+                    const st = document.createElement('span');
+                    st.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full ' +
+                        (g.status === 'Sent' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-50 text-amber-800 border border-amber-200');
+                    st.textContent = g.status;
+                    badges.appendChild(grp);
+                    badges.appendChild(st);
+
+                    top.appendChild(topLeft);
+                    top.appendChild(badges);
+
+                    // Name & subtitle (respects Hide/Show Phones toggle)
+                    const info = document.createElement('div');
+                    const nameEl = document.createElement('h3');
+                    nameEl.className = 'font-serifGu text-base font-bold text-maroon leading-snug';
+                    nameEl.textContent = g.name || g.englishName || '(No name)';
+
+                    const subParts = [];
+                    if (g.englishName) subParts.push(g.englishName);
+                    subParts.push(g.phoneValid ? formatPhoneDisplay(g.phone) : 'Missing/invalid phone');
+                    if (g.status === 'Sent' && g.sentAt) subParts.push('Sent ' + g.sentAt);
+
+                    const subEl = document.createElement('p');
+                    subEl.className = 'text-xs mt-0.5 leading-relaxed ' + (g.phoneValid ? 'text-gray-600' : 'text-red-700 font-semibold');
+                    subEl.textContent = subParts.join(' • ');
+
+                    info.appendChild(nameEl);
+                    info.appendChild(subEl);
+
+                    // Action buttons row
+                    const actions = document.createElement('div');
+                    actions.className = 'pt-2 border-t border-gold/25 flex flex-wrap items-center gap-1.5 mt-auto';
+
+                    const waLink = document.createElement('a');
+                    if (g.phoneValid) {
+                        waLink.href = useWeb ? g.webUrl : g.apiUrl;
+                        waLink.target = '_blank';
+                        waLink.rel = 'noopener noreferrer';
+                        waLink.className = 'px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm transition-colors';
+                    } else {
+                        waLink.href = '#';
+                        waLink.setAttribute('aria-disabled', 'true');
+                        waLink.className = 'px-3 py-1.5 rounded-lg bg-gray-200 text-gray-500 text-xs font-bold cursor-not-allowed';
+                        waLink.addEventListener('click', (ev) => {
+                            ev.preventDefault();
+                            showToast('Add a valid WhatsApp number first.');
+                        });
+                    }
+                    waLink.textContent = 'Send WA ↗';
+
+                    const toggleStatusBtn = document.createElement('button');
+                    toggleStatusBtn.type = 'button';
+                    toggleStatusBtn.className = 'px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition-colors ' +
+                        (g.status === 'Sent'
+                            ? 'bg-white hover:bg-amber-50 border-amber-300 text-amber-800'
+                            : 'bg-cream hover:bg-maroon hover:text-ivory border-maroon/30 text-maroon');
+                    toggleStatusBtn.textContent = g.status === 'Sent' ? 'Undo Sent' : 'Mark Sent';
+                    toggleStatusBtn.addEventListener('click', () => handleToggleStatus(g, toggleStatusBtn));
+
+                    const copyBtn = document.createElement('button');
+                    copyBtn.type = 'button';
+                    copyBtn.className = 'px-2.5 py-1.5 rounded-lg bg-white hover:bg-cream border border-gold/55 text-maroon text-xs font-semibold transition-colors';
+                    copyBtn.textContent = 'Copy Link';
+                    copyBtn.addEventListener('click', () => {
+                        const ok = copyTextToClipboard(g.inviteLink);
+                        showToast(ok ? ('Copied link for #' + g.id) : 'Could not copy link automatically.');
+                    });
+
+                    const editBtn = document.createElement('button');
+                    editBtn.type = 'button';
+                    editBtn.className = 'ml-auto px-2.5 py-1.5 rounded-lg bg-white hover:bg-cream border border-gold/55 text-gray-700 text-xs font-semibold transition-colors';
+                    editBtn.textContent = 'Edit';
+                    editBtn.addEventListener('click', () => openGuestModal(g));
+
+                    actions.appendChild(waLink);
+                    actions.appendChild(toggleStatusBtn);
+                    actions.appendChild(copyBtn);
+                    actions.appendChild(editBtn);
+
+                    card.appendChild(top);
+                    card.appendChild(info);
+                    card.appendChild(actions);
+                    container.appendChild(card);
+                });
+            }
+
+            // =========================================================================
+            // SCREEN SWITCHING & LOGIN FLOW
+            // =========================================================================
+            function showLogin(errorMsg = '') {
+                $('dashboardScreen').classList.add('hidden');
+                $('loginScreen').classList.remove('hidden');
+                const errEl = $('loginError');
+                if (errorMsg) {
+                    errEl.textContent = errorMsg;
+                    errEl.classList.remove('hidden');
+                } else {
+                    errEl.classList.add('hidden');
+                }
+            }
+
+            function showDashboard() {
+                $('loginScreen').classList.add('hidden');
+                $('dashboardScreen').classList.remove('hidden');
+                syncPhoneVisibilityUI();
+                renderDashboard();
+            }
+
+            async function refreshGuests(quiet = false) {
+                if (!quiet) showToast('Syncing guest list…');
+                try {
+                    const snap = await apiCall('getGuests');
+                    applySnapshot(snap);
+                    if (!quiet) showToast('Synced ' + state.counts.total + ' guests.');
+                } catch (err) {
+                    showToast('Sync failed: ' + err.message);
+                }
+            }
+
+            $('loginForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const apiUrl = $('apiUrlInput').value.trim();
+                const pin = $('pinInput').value.trim();
+                const errEl = $('loginError');
+                errEl.classList.add('hidden');
+
+                if (!isValidApiUrl(apiUrl)) {
+                    errEl.textContent = 'Please paste a valid Google Apps Script /exec URL (starts with https://script.google.com/).';
+                    errEl.classList.remove('hidden');
+                    return;
+                }
+                if (!pin) {
+                    errEl.textContent = 'Please enter your Family PIN.';
+                    errEl.classList.remove('hidden');
+                    return;
+                }
+
+                $('btnUnlock').disabled = true;
+                $('btnUnlock').textContent = 'Connecting…';
+                try {
+                    state.demoMode = false;
+                    state.apiUrl = apiUrl;
+                    state.pin = pin;
+                    const snap = await apiCall('getGuests');
+
+                    if ($('chkRememberUrl').checked) {
+                        localStorage.setItem(STORAGE_API_KEY, apiUrl);
+                    } else {
+                        localStorage.removeItem(STORAGE_API_KEY);
+                    }
+                    try { sessionStorage.setItem(STORAGE_PIN_SESSION, pin); } catch (err) { /* ignore */ }
+
+                    applySnapshot(snap);
+                    showDashboard();
+                    showToast('Connected! ' + state.counts.total + ' guests loaded.');
+                } catch (err) {
+                    errEl.textContent = err.message || 'Could not connect.';
+                    errEl.classList.remove('hidden');
+                } finally {
+                    $('btnUnlock').disabled = false;
+                    $('btnUnlock').textContent = 'Unlock Dashboard';
+                }
+            });
+
+            $('btnToggleLoginPin').addEventListener('click', () => {
+                const inp = $('pinInput');
+                const show = inp.type === 'password';
+                inp.type = show ? 'text' : 'password';
+                $('btnToggleLoginPin').textContent = show ? 'Hide' : 'Show';
+            });
+
+            $('btnDemoMode').addEventListener('click', () => {
+                loadDemoGuests();
+                showToast('Demo preview opened with 5 sample guests.');
+            });
+
+            $('btnExitDemo').addEventListener('click', () => {
+                state.demoMode = false;
+                state.guests = [];
+                showLogin();
+            });
+
+            $('btnLock').addEventListener('click', () => {
+                state.pin = '';
+                state.demoMode = false;
+                try { sessionStorage.removeItem(STORAGE_PIN_SESSION); } catch (err) { /* ignore */ }
+                $('pinInput').value = '';
+                showLogin();
+            });
+
+            $('btnResetApi').addEventListener('click', () => {
+                state.pin = '';
+                state.demoMode = false;
+                localStorage.removeItem(STORAGE_API_KEY);
+                try { sessionStorage.removeItem(STORAGE_PIN_SESSION); } catch (err) { /* ignore */ }
+                $('apiUrlInput').value = '';
+                $('pinInput').value = '';
+                $('toolsPanel').classList.add('hidden');
+                showLogin();
+            });
+
+            // =========================================================================
+            // ROW MUTATIONS (Checkbox, Mark Sent / Pending)
+            // =========================================================================
+            async function handleToggleSelect(guest, chkEl) {
+                const target = chkEl.checked;
+                guest.selected = target;
+                renderDashboard();
+                try {
+                    await apiCall('toggleSelect', { row: guest.row, expectedId: guest.id, selected: target });
+                } catch (err) {
+                    guest.selected = !target;
+                    renderDashboard();
+                    showToast('Could not update checkbox: ' + err.message);
+                }
+            }
+
+            async function handleToggleStatus(guest, btnEl) {
+                const markingSent = guest.status !== 'Sent';
+                btnEl.disabled = true;
+                btnEl.textContent = 'Saving…';
+                try {
+                    const snap = await apiCall(markingSent ? 'markSent' : 'markPending', {
+                        row: guest.row,
+                        expectedId: guest.id,
+                        uncheckAfter: true
+                    });
+                    applySnapshot(snap);
+                    showToast(markingSent ? ('Marked #' + guest.id + ' as Sent ✓') : ('Reset #' + guest.id + ' to Pending'));
+                } catch (err) {
+                    btnEl.disabled = false;
+                    btnEl.textContent = markingSent ? 'Mark Sent' : 'Undo Sent';
+                    showToast('Failed to update status: ' + err.message);
+                }
+            }
+
+            // =========================================================================
+            // ADD / EDIT / DELETE GUEST MODAL
+            // =========================================================================
+            function updateModalMsgPreview() {
+                const id = $('fId').value.trim() || state.nextSuggestedId;
+                const name = $('fName').value.trim() || $('fEnglishName').value.trim() || 'મહેમાન';
+                const group = $('fGroup').value;
+                $('fMsgPreview').textContent = buildMessageText(name, buildInviteLink(id), group);
+            }
+
+            function openGuestModal(guest) {
+                state.editingGuest = guest || null;
+                state.editPhoneRevealed = false;
+                $('guestFormErr').classList.add('hidden');
+                $('deleteConfirmBox').classList.add('hidden');
+
+                if (guest) {
+                    $('guestModalTitle').textContent = 'Edit Guest #' + guest.id;
+                    $('fId').value = guest.id;
+                    $('fPhone').value = guest.phone || guest.rawPhone || '';
+                    $('fName').value = guest.name || '';
+                    $('fEnglishName').value = guest.englishName || '';
+                    $('fMembers').value = guest.members === 'બંને' ? 'બંને' : 'સહપરિવાર';
+                    $('fGroup').value = guest.group === 'Morning' ? 'Morning' : 'All';
+                    $('fStatus').value = guest.status === 'Sent' ? 'Sent' : 'Pending';
+                    $('btnDeleteGuestPrompt').classList.remove('hidden');
+                } else {
+                    $('guestModalTitle').textContent = 'Add New Guest';
+                    $('fId').value = state.nextSuggestedId;
+                    $('fPhone').value = '';
+                    $('fName').value = '';
+                    $('fEnglishName').value = '';
+                    $('fMembers').value = 'સહપરિવાર';
+                    $('fGroup').value = 'All';
+                    $('fStatus').value = 'Pending';
+                    $('btnDeleteGuestPrompt').classList.add('hidden');
+                }
+
+                syncEditPhoneField();
+                updateModalMsgPreview();
+                $('guestModal').classList.remove('hidden');
+            }
+
+            function closeGuestModal() {
+                $('guestModal').classList.add('hidden');
+                state.editingGuest = null;
+                state.editPhoneRevealed = false;
+            }
+
+            ['fId', 'fName', 'fEnglishName', 'fGroup'].forEach(id => {
+                $(id).addEventListener('input', updateModalMsgPreview);
+                $(id).addEventListener('change', updateModalMsgPreview);
+            });
+
+            $('guestForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const errEl = $('guestFormErr');
+                errEl.classList.add('hidden');
+
+                const payloadGuest = {
+                    id: $('fId').value.trim(),
+                    name: $('fName').value.trim(),
+                    englishName: $('fEnglishName').value.trim(),
+                    phone: $('fPhone').value.trim(),
+                    members: $('fMembers').value,
+                    group: $('fGroup').value,
+                    status: $('fStatus').value
+                };
+
+                if (!payloadGuest.name) {
+                    errEl.textContent = 'Gujarati Guest Name is required.';
+                    errEl.classList.remove('hidden');
+                    return;
+                }
+
+                $('btnSaveGuest').disabled = true;
+                $('btnSaveGuest').textContent = 'Saving…';
+                try {
+                    const snap = state.editingGuest
+                        ? await apiCall('updateGuest', {
+                            row: state.editingGuest.row,
+                            expectedId: state.editingGuest.id,
+                            guest: payloadGuest
+                        })
+                        : await apiCall('addGuest', { guest: payloadGuest });
+
+                    applySnapshot(snap);
+                    closeGuestModal();
+                    showToast(state.editingGuest ? 'Guest updated!' : ('Added guest #' + payloadGuest.id));
+                } catch (err) {
+                    errEl.textContent = err.message || 'Could not save guest.';
+                    errEl.classList.remove('hidden');
+                } finally {
+                    $('btnSaveGuest').disabled = false;
+                    $('btnSaveGuest').textContent = 'Save Guest';
+                }
+            });
+
+            $('btnDeleteGuestPrompt').addEventListener('click', () => {
+                $('deleteConfirmBox').classList.remove('hidden');
+            });
+            $('btnCancelDelete').addEventListener('click', () => {
+                $('deleteConfirmBox').classList.add('hidden');
+            });
+            $('btnConfirmDelete').addEventListener('click', async () => {
+                if (!state.editingGuest) return;
+                $('btnConfirmDelete').disabled = true;
+                try {
+                    const snap = await apiCall('deleteGuest', {
+                        row: state.editingGuest.row,
+                        expectedId: state.editingGuest.id
+                    });
+                    applySnapshot(snap);
+                    closeGuestModal();
+                    showToast('Guest deleted.');
+                } catch (err) {
+                    $('guestFormErr').textContent = err.message || 'Delete failed.';
+                    $('guestFormErr').classList.remove('hidden');
+                } finally {
+                    $('btnConfirmDelete').disabled = false;
+                }
+            });
+
+            $('btnAddGuest').addEventListener('click', () => openGuestModal(null));
+            $('btnCloseGuestModal').addEventListener('click', closeGuestModal);
+            $('btnCancelGuest').addEventListener('click', closeGuestModal);
+
+            // =========================================================================
+            // SAFE 4-STEP SEND QUEUE MODAL
+            // =========================================================================
+            function showQueueStep(stepId) {
+                ['qStepSelect', 'qStepConfirm', 'qStepRun', 'qStepDone'].forEach(id => {
+                    $(id).classList.toggle('hidden', id !== stepId);
+                });
+            }
+
+            function getQueueBatch(mode, skipSent) {
+                let matched = state.guests.filter(g => {
+                    if (mode === 'checked') return g.selected;
+                    if (mode === 'pending') return g.status === 'Pending';
+                    if (mode === 'pendingAll') return g.status === 'Pending' && g.group === 'All';
+                    if (mode === 'pendingMorning') return g.status === 'Pending' && g.group === 'Morning';
+                    return false;
+                });
+                if (skipSent) {
+                    matched = matched.filter(g => g.status !== 'Sent');
+                }
+                const valid = [];
+                const invalid = [];
+                matched.forEach(g => (g.phoneValid ? valid : invalid).push(g));
+                return { valid, invalid };
+            }
+
+            function renderQueueStepSelect() {
+                const skipSent = $('qChkSkipSent').checked;
+                const defs = [
+                    { key: 'checked', label: 'Checked rows' },
+                    { key: 'pending', label: 'All Pending guests' },
+                    { key: 'pendingAll', label: 'Pending — All Event Group' },
+                    { key: 'pendingMorning', label: 'Pending — Morning Only' }
+                ];
+
+                const wrap = $('qModeList');
+                wrap.innerHTML = '';
+                defs.forEach(d => {
+                    const res = getQueueBatch(d.key, skipSent);
+                    const row = document.createElement('button');
+                    row.type = 'button';
+                    row.className = 'w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border text-left transition-colors ' +
+                        (state.qMode === d.key
+                            ? 'bg-cream border-maroon text-maroon font-bold'
+                            : 'bg-white hover:bg-cream border-gold/50 text-gray-800 font-medium');
+
+                    const left = document.createElement('span');
+                    left.textContent = d.label;
+                    const badge = document.createElement('span');
+                    badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-maroon/10 text-maroon shrink-0';
+                    badge.textContent = res.valid.length + (res.invalid.length ? ' (+' + res.invalid.length + ' no#)' : '');
+
+                    row.appendChild(left);
+                    row.appendChild(badge);
+                    row.addEventListener('click', () => {
+                        state.qMode = d.key;
+                        renderQueueStepSelect();
+                    });
+                    wrap.appendChild(row);
+                });
+
+                const cur = getQueueBatch(state.qMode, skipSent);
+                const warn = $('qSelectWarn');
+                if (cur.valid.length === 0) {
+                    warn.textContent = state.qMode === 'checked'
+                        ? 'No eligible checked guests. Check boxes on cards or select All Pending.'
+                        : 'No eligible guests with valid WhatsApp numbers in this batch.';
+                    warn.classList.remove('hidden');
+                    $('btnQReview').disabled = true;
+                } else {
+                    warn.classList.add('hidden');
+                    $('btnQReview').disabled = false;
+                    $('btnQReview').textContent = 'Review ' + cur.valid.length + (cur.valid.length === 1 ? ' Guest →' : ' Guests →');
+                }
+                showQueueStep('qStepSelect');
+            }
+
+            function updateQueueTestLink() {
+                const norm = normalizePhone($('qTestPhone').value);
+                const sample = state.qList[0] ? state.qList[0].messageText : 'જય લક્ષ્મીનારાયણ *ટેસ્ટ* 🙏';
+                const link = $('qTestLink');
+                if (isPhoneValid(norm)) {
+                    link.href = buildWaUrl(norm, sample, $('chkUseWeb').checked);
+                    link.style.opacity = '1';
+                    link.style.pointerEvents = 'auto';
+                    $('qTestHint').textContent = state.hidePhones
+                        ? 'Ready to send preview to your saved number (does not mark any guest Sent).'
+                        : 'Ready to send preview to +' + norm + ' (does not mark any guest Sent).';
+                } else {
+                    link.href = '#';
+                    link.style.opacity = '0.5';
+                    link.style.pointerEvents = 'none';
+                    $('qTestHint').textContent = 'Enter your number with country code (e.g. 919673337175).';
+                }
+            }
+
+            function updateQueueGate() {
+                const isMulti = state.qList.length >= 2;
+                const ready = isMulti
+                    ? $('qConfirmType').value.trim().toUpperCase() === 'SEND'
+                    : $('qChkSingleConfirm').checked;
+                $('btnQStart').disabled = !ready;
+            }
+
+            function openQueueConfirm() {
+                const res = getQueueBatch(state.qMode, $('qChkSkipSent').checked);
+                state.qList = res.valid;
+                state.qInvalid = res.invalid;
+                if (state.qList.length === 0) return;
+
+                let allCnt = 0, mornCnt = 0, alreadySent = 0;
+                state.qList.forEach(g => {
+                    if (g.group === 'Morning') mornCnt++; else allCnt++;
+                    if (g.status === 'Sent') alreadySent++;
+                });
+
+                $('qConfirmSummary').textContent = 'Ready to queue ' + state.qList.length + (state.qList.length === 1 ? ' guest' : ' guests');
+                $('qConfirmBreakdown').textContent = allCnt + ' All • ' + mornCnt + ' Morning';
+
+                const listEl = $('qConfirmList');
+                listEl.innerHTML = '';
+                state.qList.slice(0, 6).forEach(g => {
+                    const li = document.createElement('li');
+                    li.className = 'py-1 flex items-center justify-between gap-2';
+                    const s1 = document.createElement('span');
+                    s1.textContent = '#' + g.id + ' ' + g.name;
+                    const s2 = document.createElement('span');
+                    s2.className = 'text-gray-500 shrink-0';
+                    s2.textContent = g.group + (g.status === 'Sent' ? ' • Sent' : '');
+                    li.appendChild(s1);
+                    li.appendChild(s2);
+                    listEl.appendChild(li);
+                });
+                if (state.qList.length > 6) {
+                    const more = document.createElement('li');
+                    more.className = 'py-1 text-gray-500';
+                    more.textContent = '+ ' + (state.qList.length - 6) + ' more guests';
+                    listEl.appendChild(more);
+                }
+
+                const warns = [];
+                if (state.qInvalid.length > 0) warns.push(state.qInvalid.length + ' guest(s) skipped due to missing/invalid phone number.');
+                if (alreadySent > 0) warns.push('Warning: ' + alreadySent + ' guest(s) are ALREADY marked Sent.');
+                if (warns.length > 0) {
+                    $('qConfirmWarns').textContent = warns.join(' ');
+                    $('qConfirmWarns').classList.remove('hidden');
+                } else {
+                    $('qConfirmWarns').classList.add('hidden');
+                }
+
+                $('qConfirmMsg').textContent = state.qList[0].messageText;
+                $('qTestPhone').value = state.testPhone || '';
+                $('qTestPhone').type = state.hidePhones ? 'password' : 'tel';
+                updateQueueTestLink();
+
+                $('qConfirmType').value = '';
+                $('qChkSingleConfirm').checked = false;
+                $('qGateMulti').classList.toggle('hidden', state.qList.length < 2);
+                $('qGateSingle').classList.toggle('hidden', state.qList.length >= 2);
+                updateQueueGate();
+
+                showQueueStep('qStepConfirm');
+            }
+
+            function renderQueueCurrentItem() {
+                if (state.qIdx >= state.qList.length) {
+                    renderQueueDone(true);
+                    return;
+                }
+                const g = state.qList[state.qIdx];
+                const total = state.qList.length;
+                $('qrProgress').textContent = 'Guest ' + (state.qIdx + 1) + ' of ' + total;
+                $('qrCounts').textContent = 'Sent: ' + state.qSentCount + ' • Skipped: ' + state.qSkipCount;
+                $('qrProgBar').style.width = Math.round(((state.qIdx + 1) / total) * 100) + '%';
+
+                $('qrId').textContent = '#' + g.id;
+                $('qrGroup').textContent = g.group;
+                const isSent = Boolean(state.qMarkedIds[g.id]) || g.status === 'Sent';
+                $('qrStatus').textContent = isSent ? 'Sent' : 'Pending';
+                $('qrStatus').className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full ' +
+                    (isSent ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800');
+
+                $('qrName').textContent = g.name || g.englishName || 'Guest';
+                $('qrSub').textContent = (g.englishName ? g.englishName + ' • ' : '') + formatPhoneDisplay(g.phone) + ' • ' + g.members;
+
+                if (isSent) {
+                    $('qrAlreadyWarn').textContent = 'Already marked Sent' + (g.sentAt ? ' on ' + g.sentAt : '') + ' — avoid duplicate sending unless intended.';
+                    $('qrAlreadyWarn').classList.remove('hidden');
+                } else {
+                    $('qrAlreadyWarn').classList.add('hidden');
+                }
+
+                $('qrMsg').textContent = g.messageText;
+                $('btnQOpenWa').href = $('chkUseWeb').checked ? g.webUrl : g.apiUrl;
+                $('btnQOpenWa').textContent = '1. Open WhatsApp ↗';
+                $('btnQMarkSent').disabled = state.busy;
+                $('btnQMarkSent').textContent = state.qMarkedIds[g.id] ? 'Next Guest →' : '2. Mark Sent & Next ✓';
+                $('btnQPrev').disabled = state.qIdx === 0 || state.busy;
+                $('qRunErr').classList.add('hidden');
+
+                showQueueStep('qStepRun');
+            }
+
+            function renderQueueDone(completed) {
+                const rem = Math.max(0, state.qList.length - state.qSentCount - state.qSkipCount);
+                $('qdTitle').textContent = completed ? 'Queue Complete!' : 'Queue Paused';
+                $('qdSent').textContent = state.qSentCount;
+                $('qdSkipped').textContent = state.qSkipCount;
+                $('qdLeft').textContent = completed ? 0 : rem;
+                showQueueStep('qStepDone');
+            }
+
+            $('btnOpenQueue').addEventListener('click', () => {
+                state.qMode = state.counts.checked > 0 ? 'checked' : 'pending';
+                $('queueModal').classList.remove('hidden');
+                renderQueueStepSelect();
+            });
+            $('btnCloseQueueModal').addEventListener('click', () => $('queueModal').classList.add('hidden'));
+            $('qChkSkipSent').addEventListener('change', renderQueueStepSelect);
+            $('btnQReview').addEventListener('click', openQueueConfirm);
+            $('btnQBackSelect').addEventListener('click', renderQueueStepSelect);
+            $('qTestPhone').addEventListener('input', updateQueueTestLink);
+            $('qTestLink').addEventListener('click', () => {
+                const norm = normalizePhone($('qTestPhone').value);
+                if (isPhoneValid(norm)) {
+                    state.testPhone = norm;
+                    apiCall('saveTestPhone', { phone: norm }).catch(() => { /* ignore non-fatal save */ });
+                }
+            });
+            $('qConfirmType').addEventListener('input', updateQueueGate);
+            $('qChkSingleConfirm').addEventListener('change', updateQueueGate);
+            $('btnQStart').addEventListener('click', () => {
+                state.qIdx = 0;
+                state.qSentCount = 0;
+                state.qSkipCount = 0;
+                state.qMarkedIds = {};
+                renderQueueCurrentItem();
+            });
+            $('btnQOpenWa').addEventListener('click', () => {
+                $('btnQOpenWa').textContent = 'Opened — Send in WhatsApp ✓';
+            });
+            $('btnQMarkSent').addEventListener('click', async () => {
+                if (state.busy) return;
+                const g = state.qList[state.qIdx];
+                if (!g) return;
+                if (state.qMarkedIds[g.id]) {
+                    state.qIdx++;
+                    renderQueueCurrentItem();
+                    return;
+                }
+                state.busy = true;
+                $('btnQMarkSent').disabled = true;
+                $('btnQMarkSent').textContent = 'Saving…';
+                $('qRunErr').classList.add('hidden');
+                try {
+                    const snap = await apiCall('markSent', { row: g.row, expectedId: g.id, uncheckAfter: true });
+                    applySnapshot(snap);
+                    state.qMarkedIds[g.id] = true;
+                    g.status = 'Sent';
+                    g.sentAt = (snap.result && snap.result.sentAt) || formatNowShort();
+                    state.qSentCount++;
+                    state.qIdx++;
+                } catch (err) {
+                    $('qRunErr').textContent = 'Failed to save Status: ' + err.message;
+                    $('qRunErr').classList.remove('hidden');
+                } finally {
+                    state.busy = false;
+                    renderQueueCurrentItem();
+                }
+            });
+            $('btnQPrev').addEventListener('click', () => {
+                if (state.qIdx > 0) {
+                    state.qIdx--;
+                    renderQueueCurrentItem();
+                }
+            });
+            $('btnQSkip').addEventListener('click', () => {
+                state.qSkipCount++;
+                state.qIdx++;
+                renderQueueCurrentItem();
+            });
+            $('btnQStop').addEventListener('click', () => renderQueueDone(false));
+            $('btnQDoneRestart').addEventListener('click', renderQueueStepSelect);
+            $('btnQDoneClose').addEventListener('click', () => $('queueModal').classList.add('hidden'));
+
+            // =========================================================================
+            // TOOLBAR, FILTERS, TOOLS & CSV BACKUP
+            // =========================================================================
+            $('btnRefresh').addEventListener('click', () => refreshGuests(false));
+
+            $('btnToggleTools').addEventListener('click', () => {
+                const hidden = $('toolsPanel').classList.toggle('hidden');
+                $('btnToggleTools').setAttribute('aria-expanded', hidden ? 'false' : 'true');
+            });
+            $('btnCloseTools').addEventListener('click', () => {
+                $('toolsPanel').classList.add('hidden');
+                $('btnToggleTools').setAttribute('aria-expanded', 'false');
+            });
+
+            $('btnRunSetupPrompt').addEventListener('click', () => $('setupConfirmBox').classList.remove('hidden'));
+            $('btnCancelRunSetup').addEventListener('click', () => $('setupConfirmBox').classList.add('hidden'));
+            $('btnConfirmRunSetup').addEventListener('click', async () => {
+                $('setupConfirmBox').classList.add('hidden');
+                try {
+                    const snap = await apiCall('runSetup');
+                    applySnapshot(snap);
+                    showToast('Sheet dropdowns & tracking columns verified!');
+                } catch (err) {
+                    showToast('Setup failed: ' + err.message);
+                }
+            });
+
+            $('btnExportCsv').addEventListener('click', () => {
+                try {
+                    const safeCsv = (val) => {
+                        let s = String(val == null ? '' : val);
+                        if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+                        return '"' + s.replace(/"/g, '""') + '"';
+                    };
+                    const lines = [['ID', 'Guest Name', 'Members', 'WhatsApp No', 'Invite Link', 'Status', 'English Name', 'Event Group', 'Sent At'].map(safeCsv).join(',')];
+                    state.guests.forEach(g => {
+                        lines.push([g.id, g.name, g.members, g.phone, g.inviteLink, g.status, g.englishName, g.group, g.sentAt].map(safeCsv).join(','));
+                    });
+                    const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'raj_jinal_guests_backup.csv';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    setTimeout(() => URL.revokeObjectURL(url), 5000);
+                    showToast('Downloaded CSV backup (' + state.guests.length + ' guests).');
+                } catch (err) {
+                    showToast('Could not export CSV.');
+                }
+            });
+
+            $('searchInput').addEventListener('input', (e) => {
+                state.search = e.target.value;
+                renderDashboard();
+            });
+            $('btnClearSearch').addEventListener('click', () => {
+                state.search = '';
+                $('searchInput').value = '';
+                renderDashboard();
+            });
+
+            document.querySelectorAll('.filter-chip').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.filter = btn.getAttribute('data-filter');
+                    renderDashboard();
+                });
+            });
+
+            document.querySelectorAll('.stat-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.filter = btn.getAttribute('data-stat-filter');
+                    renderDashboard();
+                });
+            });
+
+            $('btnSelectVisible').addEventListener('click', async () => {
+                const visible = getVisibleGuests();
+                if (visible.length === 0) return;
+                const targets = visible.map(g => ({ id: g.id, row: g.row }));
+                visible.forEach(g => { g.selected = true; });
+                renderDashboard();
+                try {
+                    const snap = await apiCall('bulkSelect', { targets, selected: true });
+                    applySnapshot(snap);
+                    showToast('Checked ' + targets.length + ' visible guests.');
+                } catch (err) {
+                    refreshGuests(true);
+                    showToast('Could not check rows: ' + err.message);
+                }
+            });
+
+            $('btnClearChecks').addEventListener('click', async () => {
+                state.guests.forEach(g => { g.selected = false; });
+                renderDashboard();
+                try {
+                    const snap = await apiCall('bulkSelect', { clearAll: true });
+                    applySnapshot(snap);
+                    showToast('All checkboxes cleared.');
+                } catch (err) {
+                    refreshGuests(true);
+                    showToast('Could not clear checks: ' + err.message);
+                }
+            });
+
+            $('chkUseWeb').addEventListener('change', () => {
+                localStorage.setItem(STORAGE_WEB_MODE, $('chkUseWeb').checked ? '1' : '0');
+                renderDashboard();
+            });
+
+            $('btnTogglePhones').addEventListener('click', () => {
+                state.hidePhones = !state.hidePhones;
+                state.editPhoneRevealed = false;
+                localStorage.setItem(STORAGE_HIDE_PHONES, state.hidePhones ? '1' : '0');
+                syncPhoneVisibilityUI();
+                renderDashboard();
+                showToast(state.hidePhones ? 'Phone numbers hidden.' : 'Phone numbers visible.');
+            });
+
+            $('toggleEditPhoneBtn').addEventListener('click', () => {
+                state.editPhoneRevealed = !state.editPhoneRevealed;
+                syncEditPhoneField();
+            });
+
+            // Close modals with Escape key or backdrop tap
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    if (!$('guestModal').classList.contains('hidden')) closeGuestModal();
+                    if (!$('queueModal').classList.contains('hidden')) $('queueModal').classList.add('hidden');
+                }
+            });
+            $('guestModal').addEventListener('click', (e) => { if (e.target === $('guestModal')) closeGuestModal(); });
+            $('queueModal').addEventListener('click', (e) => { if (e.target === $('queueModal')) $('queueModal').classList.add('hidden'); });
+
+            // =========================================================================
+            // INITIALIZATION (Restore saved preferences; auto-reconnect if PIN in session)
+            // =========================================================================
+            const savedApi = localStorage.getItem(STORAGE_API_KEY) || '';
+            $('apiUrlInput').value = savedApi;
+            $('chkUseWeb').checked = localStorage.getItem(STORAGE_WEB_MODE) === '1';
+            state.hidePhones = localStorage.getItem(STORAGE_HIDE_PHONES) === '1';
+            syncPhoneVisibilityUI();
+
+            let sessionPin = '';
+            try { sessionPin = sessionStorage.getItem(STORAGE_PIN_SESSION) || ''; } catch (err) { /* ignore */ }
+            if (isValidApiUrl(savedApi) && sessionPin) {
+                state.apiUrl = savedApi;
+                state.pin = sessionPin;
+                apiCall('getGuests')
+                    .then(snap => {
+                        applySnapshot(snap);
+                        showDashboard();
+                    })
+                    .catch(() => {
+                        try { sessionStorage.removeItem(STORAGE_PIN_SESSION); } catch (err) { /* ignore */ }
+                        showLogin('Session expired. Please re-enter your Family PIN.');
+                    });
+            }
+        });
+    </script>
+</body>
+</html>
