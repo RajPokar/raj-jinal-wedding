@@ -6,10 +6,10 @@
     <meta name="theme-color" content="#581111">
     <title>મહેમાન વ્યવસ્થાપન | ચિ. રાજ અને ચિ. જીનલ</title>
 
-    <!-- Google Fonts matching index.html -->
+    <!-- Google Fonts matching index.html (Gujarati + Devanagari + English) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Serif+Gujarati:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&family=Noto+Serif+Gujarati:wght@600;700;800&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -33,8 +33,8 @@
                         marigold: '#D97706',
                     },
                     fontFamily: {
-                        serifGu: ['"Noto Serif Gujarati"', 'serif'],
-                        sansGu: ['"Noto Sans Gujarati"', 'sans-serif'],
+                        serifGu: ['"Noto Serif Gujarati"', '"Noto Serif Devanagari"', 'serif'],
+                        sansGu: ['"Noto Sans Gujarati"', '"Noto Sans Devanagari"', 'sans-serif'],
                     }
                 }
             }
@@ -50,7 +50,7 @@
             background-size: 28px 28px;
             background-position: 0 0, 14px 14px;
             color: #3D1A1A;
-            font-family: 'Noto Sans Gujarati', system-ui, -apple-system, sans-serif;
+            font-family: 'Noto Sans Gujarati', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
         }
 
         .royal-card {
@@ -62,7 +62,6 @@
             transition: width 0.25s ease;
         }
 
-        /* Subtle scrollbars inside modals and horizontal table view */
         .thin-scroll::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -70,6 +69,10 @@
         .thin-scroll::-webkit-scrollbar-thumb {
             background: rgba(184, 130, 11, 0.45);
             border-radius: 9999px;
+        }
+
+        .font-hi {
+            font-family: 'Noto Serif Devanagari', 'Noto Sans Devanagari', serif;
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -89,16 +92,15 @@
          ===================================================================== -->
     <section id="loginScreen" class="min-h-screen flex items-center justify-center p-4">
         <div class="w-full max-w-md bg-ivory royal-card rounded-3xl overflow-hidden border border-gold/60">
-            <!-- Header -->
             <div class="bg-gradient-to-br from-maroon-dark via-maroon to-maroon-light text-ivory text-center px-6 py-6 border-b-2 border-gold">
                 <p class="font-serifGu text-xs font-bold text-gold-light tracking-wide">|| શ્રી ગણેશાય નમઃ ||</p>
                 <h1 class="font-serifGu text-2xl font-extrabold mt-1">Guest Admin Dashboard</h1>
                 <p class="font-serifGu text-sm text-gold-light/95 mt-1">
                     ચિ. રાજ <span class="text-gold-light px-1">♥</span> ચિ. જીનલ
                 </p>
+                <p class="text-[11px] text-gold-light/80 mt-1">Gujarati • हिंदी • English</p>
             </div>
 
-            <!-- Unlock Form -->
             <form id="loginForm" class="p-5 sm:p-6 space-y-4">
                 <div id="loginError" class="hidden rounded-xl bg-red-50 border border-red-300 text-red-800 px-3.5 py-2.5 text-xs leading-relaxed"></div>
 
@@ -147,17 +149,8 @@
 
                 <button type="button" id="btnDemoMode"
                         class="w-full py-2.5 px-4 rounded-xl bg-cream hover:bg-gold/25 border border-gold text-maroon text-xs sm:text-sm font-bold transition-colors">
-                    Explore Demo Preview (Sample Data)
+                    Explore Demo Preview (Sample GU / HI / EN)
                 </button>
-
-                <details class="bg-cream/65 border border-gold/40 rounded-xl px-3.5 py-2.5 text-[11px] text-gray-700">
-                    <summary class="font-bold text-maroon cursor-pointer">First-time setup (3 steps)</summary>
-                    <ol class="list-decimal list-inside space-y-1 mt-2 leading-relaxed">
-                        <li>Open your Google Sheet → <strong>Extensions → Apps Script</strong> and save the updated <code>Code.gs</code>.</li>
-                        <li>Reload the sheet → <strong>Wedding Invites → Set / Change Admin PIN</strong>.</li>
-                        <li>Click <strong>Deploy → New deployment → Web app</strong> (<em>Execute as: Me</em>, <em>Who has access: Anyone</em>) and paste the <code>/exec</code> URL above.</li>
-                    </ol>
-                </details>
 
                 <p class="text-center text-[11px] text-gray-600">
                     Need help using the dashboard?
@@ -237,7 +230,7 @@
             <div id="demoBanner"
                  class="hidden rounded-2xl bg-amber-50 border border-amber-400 text-amber-900 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span>
-                    <strong>Demo Preview Mode:</strong> Showing 5 sample guests only. Changes are temporary and do not touch your live Google Sheet.
+                    <strong>Demo Preview Mode:</strong> Showing 6 sample guests across Gujarati, Hindi &amp; English. Changes stay in memory only.
                 </span>
                 <button type="button" id="btnExitDemo"
                         class="px-3 py-1.5 rounded-lg bg-maroon hover:bg-maroon-dark text-ivory font-semibold shrink-0">
@@ -256,7 +249,7 @@
                     <button type="button" id="btnExportCsv"
                             class="px-3.5 py-2.5 rounded-xl bg-cream hover:bg-gold/25 border border-gold/60 text-maroon text-xs font-bold text-left transition-colors">
                         ↓ Download CSV Backup
-                        <span class="block text-[10px] font-normal text-gray-600 mt-0.5">UTF-8 Excel-friendly Gujarati export</span>
+                        <span class="block text-[10px] font-normal text-gray-600 mt-0.5">Includes Language &amp; Hindi Name (UTF-8 Excel)</span>
                     </button>
 
                     <a id="toolsGuidePdfLink" href="admin_user_guide.pdf" target="_blank" rel="noopener noreferrer"
@@ -268,11 +261,17 @@
                     <button type="button" id="btnRunSetupPrompt"
                             class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-cream border border-gold/60 text-maroon text-xs font-bold text-left transition-colors">
                         ⚙ Re-run Sheet Setup
-                        <span class="block text-[10px] font-normal text-gray-600 mt-0.5">Checks dropdowns, Sent At &amp; Col K</span>
+                        <span class="block text-[10px] font-normal text-gray-600 mt-0.5">Verifies dropdowns, Col L (Language) &amp; Col M (Hindi Name)</span>
+                    </button>
+
+                    <button type="button" id="btnUpdateFormulasPrompt"
+                            class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-cream border border-gold/60 text-maroon text-xs font-bold text-left transition-colors">
+                        ⇄ Update Multilingual Sheet Formulas (E &amp; F)
+                        <span class="block text-[10px] font-normal text-gray-600 mt-0.5">Upgrades E2:E500 &amp; F2:F500 for GU / HI / EN</span>
                     </button>
 
                     <button type="button" id="btnResetApi"
-                            class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-red-50 border border-red-200 text-red-700 text-xs font-bold text-left transition-colors">
+                            class="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-white hover:bg-red-50 border border-red-200 text-red-700 text-xs font-bold text-left transition-colors">
                         ⇄ Change API URL / Sign Out
                         <span class="block text-[10px] font-normal text-red-600/80 mt-0.5">Returns to Unlock screen</span>
                     </button>
@@ -280,10 +279,19 @@
 
                 <!-- Inline Setup Confirmation -->
                 <div id="setupConfirmBox" class="hidden rounded-xl bg-cream border border-gold px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span class="text-maroon font-medium">Run <code>setupDropdownsAndBackfill()</code> safely on your Guests tab? (Preserves existing values.)</span>
+                    <span class="text-maroon font-medium">Run <code>setupDropdownsAndBackfill()</code> safely on your Guests tab? (Adds Col L/M &amp; preserves data.)</span>
                     <div class="flex items-center gap-2">
                         <button type="button" id="btnConfirmRunSetup" class="px-3 py-1.5 rounded-lg bg-maroon text-ivory font-bold">Yes, Run</button>
                         <button type="button" id="btnCancelRunSetup" class="px-3 py-1.5 rounded-lg bg-white border border-gold/60 text-gray-700 font-semibold">Cancel</button>
+                    </div>
+                </div>
+
+                <!-- Inline Formula Update Confirmation -->
+                <div id="formulaConfirmBox" class="hidden rounded-xl bg-cream border border-gold px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span class="text-maroon font-medium">Replace <code>E2:E500</code> &amp; <code>F2:F500</code> with multilingual formulas reading Col L &amp; Col M?</span>
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="btnConfirmUpdateFormulas" class="px-3 py-1.5 rounded-lg bg-maroon text-ivory font-bold">Yes, Update</button>
+                        <button type="button" id="btnCancelUpdateFormulas" class="px-3 py-1.5 rounded-lg bg-white border border-gold/60 text-gray-700 font-semibold">Cancel</button>
                     </div>
                 </div>
             </section>
@@ -317,12 +325,25 @@
                 </button>
             </section>
 
+            <!-- Compact Language Breakdown Strip -->
+            <section class="flex flex-wrap items-center justify-center gap-2 text-[11px] font-bold">
+                <button type="button" data-stat-filter="langGu" class="px-3 py-1 rounded-full bg-maroon/10 hover:bg-maroon/20 text-maroon border border-maroon/20 transition-colors">
+                    Gujarati (GU): <span id="statLangGu">0</span>
+                </button>
+                <button type="button" data-stat-filter="langHi" class="px-3 py-1 rounded-full bg-orange-100 hover:bg-orange-200 text-orange-900 border border-orange-300 transition-colors">
+                    Hindi (HI): <span id="statLangHi">0</span>
+                </button>
+                <button type="button" data-stat-filter="langEn" class="px-3 py-1 rounded-full bg-blue-100 hover:bg-blue-200 text-blue-900 border border-blue-300 transition-colors">
+                    English (EN): <span id="statLangEn">0</span>
+                </button>
+            </section>
+
             <!-- Safe Send Queue Callout -->
             <section class="bg-gradient-to-r from-cream via-ivory to-cream royal-card rounded-2xl p-3.5 sm:p-4 border border-gold/65 flex flex-wrap items-center justify-between gap-3">
                 <div class="min-w-0">
                     <h2 class="font-serifGu text-sm sm:text-base font-bold text-maroon">Personalized WhatsApp Send Queue</h2>
                     <p id="queueBannerSub" class="text-xs text-gray-700 mt-0.5">
-                        0 checked • 0 pending — protected with 4-step confirmation before sending.
+                        0 checked • 0 pending — auto-sends in Gujarati, Hindi, or English with 4-step confirmation.
                     </p>
                 </div>
                 <button type="button" id="btnOpenQueue"
@@ -333,13 +354,12 @@
 
             <!-- Search, Filters, Selection, View Toggle & Hide/Show Phones Toolbar -->
             <section class="bg-ivory royal-card rounded-2xl p-3.5 sm:p-4 border border-gold/55 space-y-3">
-                <!-- Search -->
                 <div class="relative">
                     <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
                     </svg>
                     <input id="searchInput" type="search"
-                           placeholder="Search Gujarati name, English name, ID, or phone..."
+                           placeholder="Search Gujarati, Hindi, English name, ID, language, or phone..."
                            class="w-full rounded-xl border border-gold/65 bg-white pl-10 pr-16 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-maroon/30">
                     <button type="button" id="btnClearSearch"
                             class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-[11px] font-bold text-maroon px-2 py-1 rounded-lg hover:bg-cream">
@@ -347,7 +367,7 @@
                     </button>
                 </div>
 
-                <!-- Filter Chips -->
+                <!-- Filter Chips (Status, Group, Language, Phone) -->
                 <div id="filterChips" class="flex flex-wrap items-center gap-1.5 text-xs">
                     <button type="button" data-filter="all" class="filter-chip px-3 py-1.5 rounded-full font-semibold border transition-colors">All</button>
                     <button type="button" data-filter="pending" class="filter-chip px-3 py-1.5 rounded-full font-semibold border transition-colors">Pending</button>
@@ -355,6 +375,9 @@
                     <button type="button" data-filter="checked" class="filter-chip px-3 py-1.5 rounded-full font-semibold border transition-colors">Checked</button>
                     <button type="button" data-filter="groupAll" class="filter-chip px-3 py-1.5 rounded-full font-semibold border transition-colors">Event: All</button>
                     <button type="button" data-filter="groupMorning" class="filter-chip px-3 py-1.5 rounded-full font-semibold border transition-colors">Morning Only</button>
+                    <button type="button" data-filter="langGu" class="filter-chip px-3 py-1.5 rounded-full font-semibold border transition-colors">GU</button>
+                    <button type="button" data-filter="langHi" class="filter-chip px-3 py-1.5 rounded-full font-semibold border transition-colors">HI</button>
+                    <button type="button" data-filter="langEn" class="filter-chip px-3 py-1.5 rounded-full font-semibold border transition-colors">EN</button>
                     <button type="button" data-filter="invalidPhone" class="filter-chip px-3 py-1.5 rounded-full font-semibold border transition-colors">No/Bad Phone</button>
                 </div>
 
@@ -373,7 +396,7 @@
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2.5">
-                        <!-- View Toggle: Blocks (Card Grid) vs List (Row-wise Table) -->
+                        <!-- View Toggle: Blocks vs List -->
                         <div class="inline-flex rounded-lg border border-gold/60 bg-white p-0.5 shadow-sm" role="group" aria-label="Guest view format">
                             <button type="button" id="btnViewGrid" aria-pressed="true" title="Block / card grid view"
                                     class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold transition-colors bg-maroon text-ivory">
@@ -418,12 +441,12 @@
     </div>
 
     <!-- =====================================================================
-         MODAL 1: ADD / EDIT GUEST (With Automated English -> Gujarati Conversion)
+         MODAL 1: ADD / EDIT GUEST (Choose Language BEFORE Writing Name!)
          ===================================================================== -->
     <div id="guestModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-[1px] flex items-center justify-center p-3 sm:p-4"
          role="dialog" aria-modal="true" aria-labelledby="guestModalTitle">
         <div class="w-full max-w-lg max-h-[92vh] bg-ivory royal-card rounded-3xl border-2 border-gold/80 flex flex-col overflow-hidden">
-            <div class="flex items-center justify-between px-5 py-3.5 bg-cream/85 border-b border-gold/45">
+            <div class="shrink-0 flex items-center justify-between px-5 py-3.5 bg-cream/85 border-b border-gold/45">
                 <h2 id="guestModalTitle" class="font-serifGu text-lg font-extrabold text-maroon">Add Guest</h2>
                 <button type="button" id="btnCloseGuestModal" aria-label="Close modal"
                         class="w-8 h-8 rounded-full bg-white hover:bg-maroon hover:text-ivory border border-gold/60 text-maroon font-bold flex items-center justify-center">
@@ -434,6 +457,28 @@
             <form id="guestForm" class="p-4 sm:p-5 space-y-3.5 overflow-y-auto thin-scroll text-sm">
                 <div id="guestFormErr" class="hidden rounded-xl bg-red-50 border border-red-300 text-red-800 px-3 py-2 text-xs"></div>
 
+                <!-- STEP 1: CHOOSE INVITATION LANGUAGE FIRST (BEFORE WRITING NAME) -->
+                <div class="rounded-2xl bg-cream/90 border border-gold/70 p-3 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <label for="fLanguage" class="text-xs font-bold text-maroon uppercase tracking-wide">
+                            1. Invitation Language (Choose First)
+                        </label>
+                        <select id="fLanguage" class="rounded-lg border border-gold/70 bg-white px-2.5 py-1 text-xs font-bold text-maroon focus:outline-none focus:ring-2 focus:ring-maroon/35">
+                            <option value="Gujarati">Gujarati (ગુજરાતી)</option>
+                            <option value="Hindi">Hindi (हिंदी)</option>
+                            <option value="English">English</option>
+                        </select>
+                    </div>
+                    <!-- 1-Tap Visual Pills synced with the dropdown above -->
+                    <div class="grid grid-cols-3 gap-1.5" role="radiogroup" aria-label="Invitation Language">
+                        <button type="button" data-form-lang="Gujarati" class="form-lang-pill py-1.5 px-2 rounded-xl text-xs font-bold border transition-colors">ગુજરાતી</button>
+                        <button type="button" data-form-lang="Hindi" class="form-lang-pill py-1.5 px-2 rounded-xl text-xs font-bold border transition-colors">हिंदी</button>
+                        <button type="button" data-form-lang="English" class="form-lang-pill py-1.5 px-2 rounded-xl text-xs font-bold border transition-colors">English</button>
+                    </div>
+                    <p id="formLangHint" class="text-[11px] text-gray-700 leading-snug"></p>
+                </div>
+
+                <!-- Row: Guest ID + WhatsApp No -->
                 <div class="grid grid-cols-3 gap-3">
                     <div>
                         <label for="fId" class="block text-xs font-bold text-maroon mb-1">Guest ID *</label>
@@ -454,41 +499,81 @@
                     </div>
                 </div>
 
+                <!-- English Name (Type here to auto-convert into Gujarati and/or Hindi below) -->
                 <div>
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                        <label for="fEnglishName" class="block text-xs font-bold text-maroon">English Name (Type to auto-convert)</label>
-                        <div class="flex items-center gap-2">
-                            <label class="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-700 cursor-pointer select-none">
-                                <input id="chkAutoTranslit" type="checkbox" checked class="w-3.5 h-3.5 accent-maroon">
-                                <span>Auto</span>
-                            </label>
-                            <button type="button" id="btnConvertToGu"
-                                    class="px-2.5 py-0.5 rounded-lg bg-cream hover:bg-gold/30 border border-gold/70 text-maroon text-[11px] font-bold transition-colors">
-                                Convert → ગુજરાતી
-                            </button>
-                        </div>
+                        <label for="fEnglishName" class="flex items-center gap-1.5 text-xs font-bold text-maroon">
+                            <span>English Name (Col H)</span>
+                            <span id="badgeEnPrimary" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-900">Primary *</span>
+                        </label>
+                        <span class="text-[10px] font-semibold text-gray-500">Type English to auto-convert below</span>
                     </div>
-                    <input id="fEnglishName" type="text" placeholder="e.g. Mayank Pokar or Shree Rameshbhai Patel"
+                    <input id="fEnglishName" type="text" placeholder="e.g. Mayank Pokar or Shree Rajesh Sharma"
                            class="w-full rounded-xl border border-gold/70 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-maroon/35">
                 </div>
 
-                <div>
-                    <div class="flex items-center justify-between gap-2 mb-1">
-                        <label for="fName" class="block text-xs font-bold text-maroon">Gujarati Guest Name *</label>
-                        <span id="guTranslitStatus" class="text-[10px] font-semibold text-gold-dark"></span>
+                <!-- Dynamic Flex Wrapper: Brings the selected language's input directly to the top -->
+                <div class="flex flex-col gap-3">
+                    <!-- Gujarati Name Field (Col B) -->
+                    <div id="guFieldBlock" class="order-1 rounded-xl bg-white/75 border border-gold/45 p-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                            <label for="fName" class="flex items-center gap-1.5 text-xs font-bold text-maroon">
+                                <span>Gujarati Name (Col B)</span>
+                                <span id="badgeGuPrimary" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-maroon/10 text-maroon">Primary *</span>
+                            </label>
+                            <div class="flex items-center gap-2">
+                                <label class="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-700 cursor-pointer select-none">
+                                    <input id="chkAutoGu" type="checkbox" checked class="w-3.5 h-3.5 accent-maroon">
+                                    <span>Auto</span>
+                                </label>
+                                <button type="button" id="btnConvertToGu"
+                                        class="px-2 py-0.5 rounded-lg bg-cream hover:bg-gold/30 border border-gold/70 text-maroon text-[11px] font-bold transition-colors">
+                                    Convert → ગુ
+                                </button>
+                            </div>
+                        </div>
+                        <input id="fName" type="text" placeholder="મયંક પોકાર"
+                               class="w-full rounded-xl border border-gold/70 bg-white px-3 py-2 font-serifGu focus:outline-none focus:ring-2 focus:ring-maroon/35">
+                        <div class="flex items-center justify-between mt-1">
+                            <span id="guTranslitStatus" class="text-[10px] font-semibold text-gold-dark"></span>
+                        </div>
+                        <div id="guSuggestionChips" class="hidden flex flex-wrap items-center gap-1.5 mt-1.5"></div>
                     </div>
-                    <input id="fName" type="text" required placeholder="મયંક પોકાર"
-                           class="w-full rounded-xl border border-gold/70 bg-white px-3 py-2 font-serifGu focus:outline-none focus:ring-2 focus:ring-maroon/35">
-                    <!-- Clickable Gujarati spelling suggestion chips for the last typed word -->
-                    <div id="guSuggestionChips" class="hidden flex flex-wrap items-center gap-1.5 mt-1.5"></div>
+
+                    <!-- Hindi Name Field (Col M) -->
+                    <div id="hiFieldBlock" class="order-2 rounded-xl bg-white/75 border border-gold/45 p-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                            <label for="fHindiName" class="flex items-center gap-1.5 text-xs font-bold text-maroon">
+                                <span>Hindi Name (Col M)</span>
+                                <span id="badgeHiPrimary" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-100 text-orange-900">Primary *</span>
+                            </label>
+                            <div class="flex items-center gap-2">
+                                <label class="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-700 cursor-pointer select-none">
+                                    <input id="chkAutoHi" type="checkbox" class="w-3.5 h-3.5 accent-maroon">
+                                    <span>Auto</span>
+                                </label>
+                                <button type="button" id="btnConvertToHi"
+                                        class="px-2 py-0.5 rounded-lg bg-cream hover:bg-gold/30 border border-gold/70 text-maroon text-[11px] font-bold transition-colors">
+                                    Convert → हिंदी
+                                </button>
+                            </div>
+                        </div>
+                        <input id="fHindiName" type="text" placeholder="मयंक पोकार"
+                               class="w-full rounded-xl border border-gold/70 bg-white px-3 py-2 font-hi focus:outline-none focus:ring-2 focus:ring-maroon/35">
+                        <div class="flex items-center justify-between mt-1">
+                            <span id="hiTranslitStatus" class="text-[10px] font-semibold text-gold-dark"></span>
+                        </div>
+                        <div id="hiSuggestionChips" class="hidden flex flex-wrap items-center gap-1.5 mt-1.5"></div>
+                    </div>
                 </div>
 
+                <!-- Row: Members / Group / Status -->
                 <div class="grid grid-cols-3 gap-2.5">
                     <div>
                         <label for="fMembers" class="block text-xs font-bold text-maroon mb-1">Members</label>
                         <select id="fMembers" class="w-full rounded-xl border border-gold/70 bg-white px-2.5 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-maroon/35">
-                            <option value="સહપરિવાર">સહપરિવાર</option>
-                            <option value="બંને">બંને</option>
+                            <option value="સહપરિવાર">સહપરિવાર (Family)</option>
+                            <option value="બંને">બંને (Couple)</option>
                         </select>
                     </div>
                     <div>
@@ -507,9 +592,12 @@
                     </div>
                 </div>
 
-                <!-- Live Message Preview -->
+                <!-- Live Language-Matched WhatsApp Message Preview -->
                 <div>
-                    <p class="text-[11px] font-bold text-maroon uppercase mb-1">Personalized WhatsApp Message Preview</p>
+                    <div class="flex items-center justify-between mb-1">
+                        <p class="text-[11px] font-bold text-maroon uppercase">WhatsApp Preview</p>
+                        <span id="fPreviewLangBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-maroon/10 text-maroon">Gujarati</span>
+                    </div>
                     <div id="fMsgPreview" class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-gray-800 whitespace-pre-wrap break-words leading-relaxed"></div>
                 </div>
 
@@ -543,12 +631,12 @@
     </div>
 
     <!-- =====================================================================
-         MODAL 2: SAFE 4-STEP WHATSAPP SEND QUEUE
+         MODAL 2: SAFE 4-STEP WHATSAPP SEND QUEUE (Multilingual)
          ===================================================================== -->
     <div id="queueModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-[1px] flex items-center justify-center p-3 sm:p-4"
          role="dialog" aria-modal="true" aria-labelledby="queueModalTitle">
         <div class="w-full max-w-md max-h-[92vh] bg-ivory royal-card rounded-3xl border-2 border-gold/80 flex flex-col overflow-hidden">
-            <div class="flex items-center justify-between px-5 py-3.5 bg-gradient-to-r from-maroon-dark via-maroon to-maroon-dark text-ivory border-b-2 border-gold">
+            <div class="shrink-0 flex items-center justify-between px-5 py-3.5 bg-gradient-to-r from-maroon-dark via-maroon to-maroon-dark text-ivory border-b-2 border-gold">
                 <h2 id="queueModalTitle" class="font-serifGu text-base sm:text-lg font-bold">Safe Send Queue</h2>
                 <button type="button" id="btnCloseQueueModal" aria-label="Close queue"
                         class="w-8 h-8 rounded-full bg-ivory/15 hover:bg-ivory/25 border border-gold/50 text-ivory font-bold flex items-center justify-center">
@@ -561,7 +649,7 @@
                 <!-- STEP 1: CHOOSE BATCH -->
                 <div id="qStepSelect" class="space-y-3">
                     <p class="text-[11px] font-bold text-maroon uppercase tracking-wide">1. Choose Who to Queue</p>
-                    <div id="qModeList" class="space-y-2"></div>
+                    <div id="qModeList" class="space-y-1.5"></div>
 
                     <label class="flex items-start gap-2 text-xs text-gray-700 cursor-pointer pt-1">
                         <input id="qChkSkipSent" type="checkbox" checked class="mt-0.5 w-4 h-4 accent-maroon">
@@ -639,6 +727,7 @@
                         <div class="flex items-center justify-between gap-2">
                             <span id="qrId" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-maroon/10 text-maroon">#101</span>
                             <div class="flex items-center gap-1.5">
+                                <span id="qrLang" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-maroon/10 text-maroon">GU</span>
                                 <span id="qrGroup" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-gold/25 text-maroon">All</span>
                                 <span id="qrStatus" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Pending</span>
                             </div>
@@ -705,15 +794,15 @@
     </div>
 
     <!-- =====================================================================
-         MODAL 3: PREVIEW INVITATION (Select Any Guest to See Live Card View)
+         MODAL 3: PREVIEW INVITATION (With Language Override Switcher)
          ===================================================================== -->
-    <div id="invitePreviewModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-[1px] flex items-center justify-center p-3 sm:p-4"
+    <div id="invitePreviewModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-[1px] flex items-center justify-center p-2.5 sm:p-4"
          role="dialog" aria-modal="true" aria-labelledby="invitePreviewModalTitle">
-        <div class="w-full max-w-lg max-h-[90vh] bg-ivory royal-card rounded-3xl border-2 border-gold/80 flex flex-col overflow-hidden">
-            <div class="flex items-center justify-between px-5 py-3.5 bg-gradient-to-r from-maroon-dark via-maroon to-maroon-dark text-ivory border-b-2 border-gold">
+        <div class="w-full max-w-lg max-h-[90vh] sm:max-h-[88vh] bg-ivory royal-card rounded-3xl border-2 border-gold/80 flex flex-col overflow-hidden">
+            <div class="shrink-0 flex items-center justify-between gap-2 px-4 sm:px-5 py-3 bg-gradient-to-r from-maroon-dark via-maroon to-maroon-dark text-ivory border-b-2 border-gold">
                 <div class="min-w-0">
-                    <h2 id="invitePreviewModalTitle" class="font-serifGu text-base sm:text-lg font-bold">Preview Guest Invitation</h2>
-                    <p class="text-[11px] text-gold-light/90">Select a guest to see how the card looks to them</p>
+                    <h2 id="invitePreviewModalTitle" class="font-serifGu text-base sm:text-lg font-bold leading-tight">Preview Guest Invitation</h2>
+                    <p class="text-[11px] text-gold-light/90">Tap a guest to select, or tap Open ↗ directly</p>
                 </div>
                 <button type="button" id="btnCloseInvitePreview" aria-label="Close preview picker"
                         class="w-8 h-8 rounded-full bg-ivory/15 hover:bg-ivory/25 border border-gold/50 text-ivory font-bold flex items-center justify-center shrink-0">
@@ -721,65 +810,75 @@
                 </button>
             </div>
 
-            <div class="p-4 sm:p-5 space-y-3 flex-1 flex flex-col min-h-0 text-xs sm:text-sm">
-                <!-- Shown only in Demo Preview mode -->
-                <div id="previewDemoNote" class="hidden rounded-xl bg-amber-50 border border-amber-300 text-amber-900 px-3 py-2 text-[11px]">
-                    <strong>Demo Mode:</strong> Opening the live link loads the real Google Sheet entry for that <code>?id=</code> (if it exists).
+            <div class="p-3.5 sm:p-4 flex-1 min-h-0 flex flex-col gap-2.5 overflow-y-auto thin-scroll text-xs sm:text-sm">
+                <div id="previewDemoNote" class="hidden shrink-0 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 px-3 py-2 text-[11px]">
+                    <strong>Demo Mode:</strong> Opening the live link loads the real Google Sheet entry for that <code>?id=</code>.
                 </div>
 
-                <!-- Search guest -->
                 <div class="relative shrink-0">
-                    <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <svg class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
                     </svg>
                     <input id="previewSearchInput" type="search" autocomplete="off"
-                           placeholder="Search Gujarati name, English name, or #ID..."
-                           class="w-full rounded-xl border border-gold/65 bg-white pl-10 pr-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-maroon/30">
+                           placeholder="Search Gujarati, Hindi, English name, or #ID..."
+                           class="w-full rounded-xl border border-gold/65 bg-white pl-9 pr-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-maroon/30">
                 </div>
 
-                <!-- Compact group/status filter chips -->
                 <div id="previewFilterChips" class="flex flex-wrap items-center gap-1.5 text-[11px] shrink-0">
                     <button type="button" data-pfilter="all" class="pfilter-chip px-2.5 py-1 rounded-full font-semibold border transition-colors">All</button>
                     <button type="button" data-pfilter="groupAll" class="pfilter-chip px-2.5 py-1 rounded-full font-semibold border transition-colors">Event: All</button>
                     <button type="button" data-pfilter="groupMorning" class="pfilter-chip px-2.5 py-1 rounded-full font-semibold border transition-colors">Morning Only</button>
-                    <button type="button" data-pfilter="pending" class="pfilter-chip px-2.5 py-1 rounded-full font-semibold border transition-colors">Pending</button>
-                    <button type="button" data-pfilter="sent" class="pfilter-chip px-2.5 py-1 rounded-full font-semibold border transition-colors">Sent</button>
+                    <button type="button" data-pfilter="langGu" class="pfilter-chip px-2.5 py-1 rounded-full font-semibold border transition-colors">GU</button>
+                    <button type="button" data-pfilter="langHi" class="pfilter-chip px-2.5 py-1 rounded-full font-semibold border transition-colors">HI</button>
+                    <button type="button" data-pfilter="langEn" class="pfilter-chip px-2.5 py-1 rounded-full font-semibold border transition-colors">EN</button>
                 </div>
 
-                <!-- Generic root card option (no ?id=) -->
-                <button type="button" id="btnSelectGenericInvite"
-                        class="w-full shrink-0 flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-left transition-colors bg-white hover:bg-cream border-gold/55">
-                    <span class="flex items-center gap-2 min-w-0">
+                <div id="genericInviteRow"
+                     class="w-full shrink-0 flex items-center justify-between gap-2 px-3 py-2 rounded-xl border transition-colors bg-white hover:bg-cream border-gold/55">
+                    <button type="button" id="btnSelectGenericInvite"
+                            class="flex-1 min-w-0 flex items-center gap-2 text-left">
                         <span id="genericRadioDot" class="w-3.5 h-3.5 rounded-full border-2 border-gray-400 flex items-center justify-center shrink-0"></span>
                         <span class="min-w-0">
-                            <span class="block font-bold text-maroon text-xs">Generic Invitation (No Guest Name)</span>
+                            <span class="block font-bold text-maroon text-xs truncate">Generic Invitation (No Guest Name)</span>
                             <span class="block text-[10px] text-gray-500 truncate">Opens root URL without <code>?id=</code></span>
                         </span>
-                    </span>
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cream border border-gold/50 text-maroon shrink-0">Root</span>
-                </button>
-
-                <!-- Scrollable guest list -->
-                <div id="previewGuestList" class="flex-1 min-h-[160px] max-h-[300px] overflow-y-auto thin-scroll space-y-1.5 pr-1"></div>
-
-                <!-- Selected preview bar & launch buttons -->
-                <div class="shrink-0 pt-3 border-t border-gold/40 space-y-2.5">
-                    <div class="rounded-xl bg-cream/85 border border-gold/50 px-3 py-2">
-                        <p id="previewSelectedLabel" class="font-serifGu text-xs sm:text-sm font-bold text-maroon truncate">
-                            Select a guest above
-                        </p>
-                        <p id="previewSelectedUrl" class="text-[10px] text-gray-600 truncate mt-0.5 font-mono"></p>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <a id="btnLaunchInvite" href="https://rajpokar.github.io/raj-jinal-wedding/" target="_blank" rel="noopener noreferrer"
-                           class="flex-1 text-center py-2.5 px-4 rounded-xl bg-maroon hover:bg-maroon-dark text-ivory text-xs sm:text-sm font-bold shadow transition-colors whitespace-nowrap">
-                            Open Invitation ↗
+                    </button>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cream border border-gold/50 text-maroon">Root</span>
+                        <a id="btnOpenGenericInvite" href="https://rajpokar.github.io/raj-jinal-wedding/" target="_blank" rel="noopener noreferrer"
+                           class="px-2.5 py-1 rounded-lg bg-maroon hover:bg-maroon-dark text-ivory text-[11px] font-bold transition-colors whitespace-nowrap">
+                            Open ↗
                         </a>
-                        <button type="button" id="btnCopyPreviewLink"
-                                class="py-2.5 px-3.5 rounded-xl bg-white hover:bg-cream border border-gold/65 text-maroon text-xs font-bold transition-colors whitespace-nowrap">
-                            Copy Link
-                        </button>
                     </div>
+                </div>
+
+                <div id="previewGuestList" class="flex-1 min-h-[110px] overflow-y-auto thin-scroll space-y-1.5 pr-1"></div>
+            </div>
+
+            <!-- Permanently Pinned Footer -->
+            <div class="shrink-0 px-3.5 sm:px-5 py-2.5 sm:py-3 bg-cream/90 border-t border-gold/55 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-[10px] font-bold text-maroon uppercase">Open In Language:</span>
+                    <div class="inline-flex rounded-lg border border-gold/60 bg-white p-0.5 text-[10px] font-bold">
+                        <button type="button" data-plang="auto" class="plang-btn px-2 py-0.5 rounded-md transition-colors">Auto</button>
+                        <button type="button" data-plang="gu" class="plang-btn px-2 py-0.5 rounded-md transition-colors">GU</button>
+                        <button type="button" data-plang="hi" class="plang-btn px-2 py-0.5 rounded-md transition-colors">HI</button>
+                        <button type="button" data-plang="en" class="plang-btn px-2 py-0.5 rounded-md transition-colors">EN</button>
+                    </div>
+                </div>
+                <div class="rounded-xl bg-white/90 border border-gold/45 px-3 py-1.5">
+                    <p id="previewSelectedLabel" class="font-serifGu text-xs sm:text-sm font-bold text-maroon truncate">Select a guest above</p>
+                    <p id="previewSelectedUrl" class="text-[10px] text-gray-600 truncate mt-0.5 font-mono"></p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a id="btnLaunchInvite" href="https://rajpokar.github.io/raj-jinal-wedding/" target="_blank" rel="noopener noreferrer"
+                       class="flex-1 text-center py-2.5 px-4 rounded-xl bg-maroon hover:bg-maroon-dark text-ivory text-xs sm:text-sm font-bold shadow transition-colors whitespace-nowrap">
+                        Open Invitation ↗
+                    </a>
+                    <button type="button" id="btnCopyPreviewLink"
+                            class="py-2.5 px-3.5 rounded-xl bg-white hover:bg-cream border border-gold/65 text-maroon text-xs font-bold transition-colors whitespace-nowrap shrink-0">
+                        Copy Link
+                    </button>
                 </div>
             </div>
         </div>
@@ -796,10 +895,8 @@
             const STORAGE_VIEW_MODE = 'raj_jinal_admin_view_mode';
             const STORAGE_PIN_SESSION = 'raj_jinal_admin_pin';
             const BASE_INVITE_URL = 'https://rajpokar.github.io/raj-jinal-wedding/';
-            // Update this filename if you upload the compiled PDF under a different name
             const GUIDE_PDF_URL = 'admin_user_guide.pdf';
 
-            // DOM & safe browser storage helpers
             const $ = (id) => document.getElementById(id);
 
             function safeGetStorage(store, key, fallback = '') {
@@ -810,47 +907,27 @@
                     return fallback;
                 }
             }
-
             function safeSetStorage(store, key, val) {
-                try {
-                    store.setItem(key, val);
-                } catch (err) {
-                    // Ignore storage failures in restricted browser modes
-                }
+                try { store.setItem(key, val); } catch (err) { /* ignore */ }
             }
-
             function safeRemoveStorage(store, key) {
-                try {
-                    store.removeItem(key);
-                } catch (err) {
-                    // Ignore storage failures in restricted browser modes
-                }
+                try { store.removeItem(key); } catch (err) { /* ignore */ }
             }
 
-            // Runtime timers & transliteration state
             let toastTimer = null;
-            let translitDebounceTimer = null;
-            let translitReqSeq = 0;
-            let lastWordTokens = [];
-            const translitCache = new Map();
+            const translitTimers = { gu: null, hi: null };
+            const translitSeq = { gu: 0, hi: 0 };
+            const translitCache = { gu: new Map(), hi: new Map() };
 
-            // Centralized dashboard state
             const state = {
                 apiUrl: '',
                 pin: '',
                 demoMode: false,
                 guests: [],
                 counts: {
-                    total: 0,
-                    pending: 0,
-                    sent: 0,
-                    checked: 0,
-                    checkedPending: 0,
-                    pendingAll: 0,
-                    pendingMorning: 0,
-                    groupAll: 0,
-                    groupMorning: 0,
-                    invalidPhone: 0
+                    total: 0, pending: 0, sent: 0, checked: 0, checkedPending: 0,
+                    pendingAll: 0, pendingMorning: 0, groupAll: 0, groupMorning: 0,
+                    langGu: 0, langHi: 0, langEn: 0, invalidPhone: 0
                 },
                 nextSuggestedId: '101',
                 useMorningWording: false,
@@ -861,11 +938,14 @@
                 hidePhones: false,
                 editPhoneRevealed: false,
                 viewMode: 'grid',
-                autoTranslit: true,
+                formLang: 'Gujarati',
+                autoGu: true,
+                autoHi: false,
                 guManualEdit: false,
+                hiManualEdit: false,
                 editingGuest: null,
                 busy: false,
-                // Safe Send Queue modal state
+                // Send Queue state
                 qMode: 'pending',
                 qList: [],
                 qSkippedInvalid: [],
@@ -874,85 +954,232 @@
                 qSkipCount: 0,
                 qSaving: false,
                 qMarkedIds: {},
-                // Preview Invitation picker modal state
+                // Preview Invitation picker state
                 previewFilter: 'all',
                 previewSearch: '',
-                previewSelectedId: null // null = generic root URL, string = guest.id
+                previewSelectedId: null,
+                previewLangOverride: 'auto'
             };
 
-            // Preferred family & common Gujarati name spellings (prioritized over generic guesses)
-            const GU_NAME_DICT = {
-                shree: 'શ્રી', shri: 'શ્રી', sri: 'શ્રી',
-                mr: 'શ્રી', mrs: 'અ.સૌ.', ms: 'કુ.', smt: 'શ્રીમતી',
-                asau: 'અ.સૌ.', chi: 'ચિ.', dr: 'ડૉ.', prof: 'પ્રો.',
-                pokar: 'પોકાર', nakrani: 'નાકરાણી', thakrani: 'ઠાકરાણી',
-                patel: 'પટેલ', shah: 'શાહ', desai: 'દેસાઈ', mehta: 'મેહતા',
-                joshi: 'જોશી', pandya: 'પંડ્યા', vyas: 'વ્યાસ', bhatt: 'ભટ્ટ',
-                trivedi: 'ત્રિવેદી', dave: 'દવે', parikh: 'પરીખ', modi: 'મોદી',
-                soni: 'સોની', sharma: 'શર્મા', verma: 'વર્મા', gupta: 'ગુપ્તા',
-                singh: 'સિંહ', yadav: 'યાદવ', kulkarni: 'કુલકર્ણી',
-                raj: 'રાજ', jinal: 'જીનલ', mayank: 'મયંક', pankaj: 'પંકજ',
-                pravin: 'પ્રવીણ', pravinbhai: 'પ્રવીણભાઈ', gauri: 'ગૌરી', gauriben: 'ગૌરીબેન',
-                mayuri: 'મયુરી', mayuriben: 'મયુરીબેન', meet: 'મીત', dirgh: 'દિર્ઘ',
-                dhanji: 'ધનજી', devka: 'દેવકા', devkaben: 'દેવકાબેન',
-                devendra: 'દેવેન્દ્ર', mansukh: 'મનસુખ', vimla: 'વિમળા', vimlaben: 'વિમળાબેન',
-                chandu: 'ચંદુ', chandulal: 'ચંદુલાલ', jayshree: 'જયશ્રી', jayshreeben: 'જયશ્રીબેન',
-                ramesh: 'રમેશ', rameshbhai: 'રમેશભાઈ', suresh: 'સુરેશ', sureshbhai: 'સુરેશભાઈ',
-                mahesh: 'મહેશ', maheshbhai: 'મહેશભાઈ', haresh: 'હરેશ', hareshbhai: 'હરેશભાઈ',
-                nilesh: 'નિલેશ', dinesh: 'દિનેશ', mukesh: 'મુકેશ', rakesh: 'રાકેશ',
-                rajesh: 'રાજેશ', kiran: 'કિરણ', vipul: 'વિપુલ', amit: 'અમિત',
-                rohit: 'રોહિત', mohit: 'મોહિત', chirag: 'ચિરાગ', sagar: 'સાગર'
+            // =========================================================================
+            // LANGUAGE HELPERS
+            // =========================================================================
+            function normalizeLanguageLabel(raw) {
+                const s = String(raw || '').trim().toLowerCase();
+                if (s === 'hi' || s.startsWith('hin') || s === 'हिंदी' || s === 'हिन्दी') return 'Hindi';
+                if (s === 'en' || s.startsWith('eng')) return 'English';
+                return 'Gujarati';
+            }
+
+            function langLabelToCode(label) {
+                const l = normalizeLanguageLabel(label);
+                return l === 'Hindi' ? 'hi' : (l === 'English' ? 'en' : 'gu');
+            }
+
+            function langShort(code) {
+                return code === 'hi' ? 'HI' : (code === 'en' ? 'EN' : 'GU');
+            }
+
+            function langBadgeClass(code) {
+                if (code === 'hi') return 'bg-orange-100 text-orange-900 border border-orange-300';
+                if (code === 'en') return 'bg-blue-100 text-blue-900 border border-blue-300';
+                return 'bg-maroon/10 text-maroon border border-maroon/15';
+            }
+
+            function pickDisplayName(g) {
+                const code = g.langCode || langLabelToCode(g.language);
+                if (code === 'hi') return g.hindiName || g.englishName || g.name || '(No name)';
+                if (code === 'en') return g.englishName || g.name || g.hindiName || '(No name)';
+                return g.name || g.englishName || g.hindiName || '(No name)';
+            }
+
+            function buildInviteLink(id, langCode = 'gu') {
+                const cleanId = String(id || '').trim();
+                if (!cleanId) return BASE_INVITE_URL;
+                let url = BASE_INVITE_URL + '?id=' + encodeURIComponent(cleanId);
+                if (langCode === 'hi') url += '&lang=hi';
+                else if (langCode === 'en') url += '&lang=en';
+                return url;
+            }
+
+            function buildMessageText(name, inviteLink, group, langCode = 'gu') {
+                const isMorning = state.useMorningWording && /morning/i.test(String(group || ''));
+                if (langCode === 'hi') {
+                    const cleanName = String(name || 'अतिथि').trim() || 'अतिथि';
+                    const phrase = isMorning ? 'शुभ प्रसंग' : 'शुभ विवाह प्रसंग';
+                    return (
+                        'जय लक्ष्मीनारायण *' + cleanName + '* 🙏\n\n' +
+                        '*चि. राज* और *चि. जीनल* के ' + phrase + ' पर आपको सस्नेह निमंत्रण है।\n\n' +
+                        'हमारा निमंत्रण देखने के लिए यहाँ क्लिक करें:\n' +
+                        inviteLink
+                    );
+                }
+                if (langCode === 'en') {
+                    const cleanName = String(name || 'Guest').trim() || 'Guest';
+                    const phrase = isMorning ? 'auspicious celebrations' : 'auspicious wedding';
+                    return (
+                        'Jai Laxminarayan *' + cleanName + '* 🙏\n\n' +
+                        'You are cordially invited to the ' + phrase + ' of *Raj* & *Jinal*.\n\n' +
+                        'Tap below to view your personalized invitation:\n' +
+                        inviteLink
+                    );
+                }
+                const cleanName = String(name || 'મહેમાન').trim() || 'મહેમાન';
+                const phrase = isMorning ? 'શુભ પ્રસંગે' : 'શુભ લગ્ન પ્રસંગે';
+                return (
+                    'જય લક્ષ્મીનારાયણ *' + cleanName + '* 🙏\n\n' +
+                    '*ચિ. રાજ* અને *ચિ. જીનલ* નાં ' + phrase + ' આપશ્રીને પધારવા ભાવભર્યું નિમંત્રણ છે.\n\n' +
+                    'આપણું નિમંત્રણ જોવા અહીં ક્લિક કરો:\n' +
+                    inviteLink
+                );
+            }
+
+            // =========================================================================
+            // UNIFIED ENGLISH -> GUJARATI & ENGLISH -> HINDI TRANSLITERATION ENGINE
+            // =========================================================================
+            const TRANSLIT_CONFIG = {
+                gu: {
+                    itc: 'gu-t-i0-und',
+                    nativeRange: /[\u0A80-\u0AFF]/,
+                    halant: '્',
+                    anusvara: 'ં',
+                    longA: 'ા',
+                    inputId: 'fName',
+                    statusId: 'guTranslitStatus',
+                    chipsId: 'guSuggestionChips',
+                    autoFlag: 'autoGu',
+                    manualFlag: 'guManualEdit',
+                    dict: {
+                        shree: 'શ્રી', shri: 'શ્રી', sri: 'શ્રી',
+                        mr: 'શ્રી', mrs: 'અ.સૌ.', ms: 'કુ.', smt: 'શ્રીમતી',
+                        asau: 'અ.સૌ.', chi: 'ચિ.', dr: 'ડૉ.', prof: 'પ્રો.',
+                        pokar: 'પોકાર', nakrani: 'નાકરાણી', thakrani: 'ઠાકરાણી',
+                        patel: 'પટેલ', shah: 'શાહ', desai: 'દેસાઈ', mehta: 'મેહતા',
+                        joshi: 'જોશી', pandya: 'પંડ્યા', vyas: 'વ્યાસ', bhatt: 'ભટ્ટ',
+                        trivedi: 'ત્રિવેદી', dave: 'દવે', parikh: 'પરીખ', modi: 'મોદી',
+                        soni: 'સોની', sharma: 'શર્મા', verma: 'વર્મા', gupta: 'ગુપ્તા',
+                        singh: 'સિંહ', yadav: 'યાદવ', kulkarni: 'કુલકર્ણી',
+                        raj: 'રાજ', jinal: 'જીનલ', mayank: 'મયંક', pankaj: 'પંકજ',
+                        pravin: 'પ્રવીણ', pravinbhai: 'પ્રવીણભાઈ', gauri: 'ગૌરી', gauriben: 'ગૌરીબેન',
+                        mayuri: 'મયુરી', mayuriben: 'મયુરીબેન', meet: 'મીત', dirgh: 'દિર્ઘ',
+                        dhanji: 'ધનજી', devka: 'દેવકા', devkaben: 'દેવકાબેન',
+                        devendra: 'દેવેન્દ્ર', mansukh: 'મનસુખ', vimla: 'વિમળા', vimlaben: 'વિમળાબેન',
+                        chandu: 'ચંદુ', chandulal: 'ચંદુલાલ', jayshree: 'જયશ્રી', jayshreeben: 'જયશ્રીબેન',
+                        ramesh: 'રમેશ', rameshbhai: 'રમેશભાઈ', suresh: 'સુરેશ', sureshbhai: 'સુરેશભાઈ',
+                        mahesh: 'મહેશ', maheshbhai: 'મહેશભાઈ', haresh: 'હરેશ', hareshbhai: 'હરેશભાઈ',
+                        nilesh: 'નિલેશ', dinesh: 'દિનેશ', mukesh: 'મુકેશ', rakesh: 'રાકેશ',
+                        rajesh: 'રાજેશ', kiran: 'કિરણ', vipul: 'વિપુલ', amit: 'અમિત',
+                        rohit: 'રોહિત', mohit: 'મોહિત', chirag: 'ચિરાગ', sagar: 'સાગર'
+                    },
+                    suffixes: [
+                        ['bhai', 'ભાઈ'], ['bahen', 'બહેન'], ['ben', 'બેન'],
+                        ['kumar', 'કુમાર'], ['lal', 'લાલ'], ['kant', 'કાંત'],
+                        ['kaka', 'કાકા'], ['kaki', 'કાકી'], ['mama', 'મામા'],
+                        ['mami', 'મામી'], ['ji', 'જી'], ['parivar', 'પરિવાર']
+                    ],
+                    consonants: [
+                        ['ksh', 'ક્ષ'], ['dny', 'જ્ઞ'], ['gny', 'જ્ઞ'], ['chh', 'છ'],
+                        ['kh', 'ખ'], ['gh', 'ઘ'], ['ch', 'ચ'], ['jh', 'ઝ'],
+                        ['th', 'થ'], ['dh', 'ધ'], ['ph', 'ફ'], ['bh', 'ભ'],
+                        ['sh', 'શ'], ['gn', 'જ્ઞ'], ['gy', 'જ્ઞ'],
+                        ['k', 'ક'], ['g', 'ગ'], ['c', 'ક'], ['j', 'જ'],
+                        ['t', 'ત'], ['d', 'દ'], ['n', 'ન'], ['p', 'પ'],
+                        ['f', 'ફ'], ['b', 'બ'], ['m', 'મ'], ['y', 'ય'],
+                        ['r', 'ર'], ['l', 'લ'], ['v', 'વ'], ['w', 'વ'],
+                        ['s', 'સ'], ['h', 'હ'], ['z', 'ઝ'], ['q', 'ક'], ['x', 'ક્ષ']
+                    ],
+                    vowels: [
+                        ['aa', 'આ', 'ા'], ['ee', 'ઈ', 'ી'], ['ii', 'ઈ', 'ી'],
+                        ['oo', 'ઊ', 'ૂ'], ['uu', 'ઊ', 'ૂ'], ['ai', 'ઐ', 'ૈ'],
+                        ['ei', 'ઐ', 'ૈ'], ['au', 'ઔ', 'ૌ'], ['ou', 'ઔ', 'ૌ'],
+                        ['a', 'અ', ''], ['i', 'ઇ', 'િ'], ['u', 'ઉ', 'ુ'],
+                        ['e', 'એ', 'ે'], ['o', 'ઓ', 'ો']
+                    ]
+                },
+                hi: {
+                    itc: 'hi-t-i0-und',
+                    nativeRange: /[\u0900-\u097F]/,
+                    halant: '्',
+                    anusvara: 'ं',
+                    longA: 'ा',
+                    inputId: 'fHindiName',
+                    statusId: 'hiTranslitStatus',
+                    chipsId: 'hiSuggestionChips',
+                    autoFlag: 'autoHi',
+                    manualFlag: 'hiManualEdit',
+                    dict: {
+                        shree: 'श्री', shri: 'श्री', sri: 'श्री',
+                        mr: 'श्री', mrs: 'अ.सौ.', ms: 'कु.', smt: 'श्रीमती',
+                        asau: 'अ.सौ.', chi: 'चि.', dr: 'डॉ.', prof: 'प्रो.',
+                        pokar: 'पोकार', nakrani: 'नाकराणी', thakrani: 'ठाकराणी',
+                        patel: 'पटेल', shah: 'शाह', desai: 'देसाई', mehta: 'मेहता',
+                        joshi: 'जोशी', pandya: 'पंड्या', vyas: 'व्यास', bhatt: 'भट्ट',
+                        trivedi: 'त्रिवेदी', dave: 'दवे', parikh: 'परीख', modi: 'मोदी',
+                        soni: 'सोनी', sharma: 'शर्मा', verma: 'वर्मा', gupta: 'गुप्ता',
+                        singh: 'सिंह', yadav: 'यादव', kulkarni: 'कुलकर्णी', agarwal: 'अग्रवाल',
+                        jain: 'जैन', tiwari: 'तिवारी', mishra: 'मिश्र', pandey: 'पांडे',
+                        chauhan: 'चौहान', rathore: 'राठौड़', solanki: 'सोलंकी', parmar: 'परमार',
+                        raj: 'राज', jinal: 'जीनल', mayank: 'मयंक', pankaj: 'पंकज',
+                        pravin: 'प्रवीण', pravinbhai: 'प्रवीणभाई', gauri: 'गौरी', gauriben: 'गौरीबेन',
+                        mayuri: 'मयुरी', mayuriben: 'मयुरीबेन', meet: 'मीत', dirgh: 'दीर्घ',
+                        dhanji: 'धनजी', devka: 'देवका', devkaben: 'देवकाबेन',
+                        devendra: 'देवेंद्र', mansukh: 'मनसुख', vimla: 'विमला', vimlaben: 'विमलाबेन',
+                        chandu: 'चंदु', chandulal: 'चंदुलाल', jayshree: 'जयश्री', jayshreeben: 'जयश्रीबेन',
+                        ramesh: 'रमेश', rameshbhai: 'रमेशभाई', suresh: 'सुरेश', sureshbhai: 'सुरेशभाई',
+                        mahesh: 'महेश', maheshbhai: 'महेशभाई', haresh: 'हरेश', hareshbhai: 'हरेशभाई',
+                        nilesh: 'निलेश', dinesh: 'दिनेश', mukesh: 'मुकेश', rakesh: 'राकेश',
+                        rajesh: 'राजेश', kiran: 'किरण', vipul: 'विपुल', amit: 'अमित',
+                        rohit: 'रोहित', mohit: 'मोहित', chirag: 'चिराग', sagar: 'सागर',
+                        anil: 'अनिल', sunil: 'सुनील', deepak: 'दीपक', ashok: 'अशोक',
+                        sanjay: 'संजय', vijay: 'विजय', ajay: 'अजय', vikas: 'विकास',
+                        rahul: 'राहुल', rohan: 'रोहन', akash: 'आकाश', vivek: 'विवेक',
+                        nikhil: 'निखिल', harsh: 'हर्ष', parth: 'पार्थ', parivar: 'परिवार'
+                    },
+                    suffixes: [
+                        ['bhai', 'भाई'], ['bahen', 'बहन'], ['ben', 'बेन'],
+                        ['kumar', 'कुमार'], ['lal', 'लाल'], ['kant', 'कांत'],
+                        ['kaka', 'काका'], ['kaki', 'काकी'], ['mama', 'मामा'],
+                        ['mami', 'मामी'], ['ji', 'जी'], ['parivar', 'परिवार']
+                    ],
+                    consonants: [
+                        ['ksh', 'क्ष'], ['dny', 'ज्ञ'], ['gny', 'ज्ञ'], ['chh', 'छ'],
+                        ['kh', 'ख'], ['gh', 'घ'], ['ch', 'च'], ['jh', 'झ'],
+                        ['th', 'थ'], ['dh', 'ध'], ['ph', 'फ'], ['bh', 'भ'],
+                        ['sh', 'श'], ['gn', 'ज्ञ'], ['gy', 'ज्ञ'],
+                        ['k', 'क'], ['g', 'ग'], ['c', 'क'], ['j', 'ज'],
+                        ['t', 'त'], ['d', 'द'], ['n', 'न'], ['p', 'प'],
+                        ['f', 'फ'], ['b', 'ब'], ['m', 'म'], ['y', 'य'],
+                        ['r', 'र'], ['l', 'ल'], ['v', 'व'], ['w', 'व'],
+                        ['s', 'स'], ['h', 'ह'], ['z', 'ज़'], ['q', 'क'], ['x', 'क्ष']
+                    ],
+                    vowels: [
+                        ['aa', 'आ', 'ा'], ['ee', 'ई', 'ी'], ['ii', 'ई', 'ी'],
+                        ['oo', 'ऊ', 'ू'], ['uu', 'ऊ', 'ू'], ['ai', 'ऐ', 'ै'],
+                        ['ei', 'ऐ', 'ै'], ['au', 'औ', 'ौ'], ['ou', 'औ', 'ौ'],
+                        ['a', 'अ', ''], ['i', 'इ', 'ि'], ['u', 'उ', 'ु'],
+                        ['e', 'ए', 'े'], ['o', 'ओ', 'ो']
+                    ]
+                }
             };
-
-            const GU_CONSONANTS = [
-                ['ksh', 'ક્ષ'], ['dny', 'જ્ઞ'], ['gny', 'જ્ઞ'], ['chh', 'છ'],
-                ['kh', 'ખ'], ['gh', 'ઘ'], ['ch', 'ચ'], ['jh', 'ઝ'],
-                ['th', 'થ'], ['dh', 'ધ'], ['ph', 'ફ'], ['bh', 'ભ'],
-                ['sh', 'શ'], ['gn', 'જ્ઞ'], ['gy', 'જ્ઞ'],
-                ['k', 'ક'], ['g', 'ગ'], ['c', 'ક'], ['j', 'જ'],
-                ['t', 'ત'], ['d', 'દ'], ['n', 'ન'], ['p', 'પ'],
-                ['f', 'ફ'], ['b', 'બ'], ['m', 'મ'], ['y', 'ય'],
-                ['r', 'ર'], ['l', 'લ'], ['v', 'વ'], ['w', 'વ'],
-                ['s', 'સ'], ['h', 'હ'], ['z', 'ઝ'], ['q', 'ક'], ['x', 'ક્ષ']
-            ];
-
-            const GU_VOWELS = [
-                ['aa', 'આ', 'ા'], ['ee', 'ઈ', 'ી'], ['ii', 'ઈ', 'ી'],
-                ['oo', 'ઊ', 'ૂ'], ['uu', 'ઊ', 'ૂ'], ['ai', 'ઐ', 'ૈ'],
-                ['ei', 'ઐ', 'ૈ'], ['au', 'ઔ', 'ૌ'], ['ou', 'ઔ', 'ૌ'],
-                ['a', 'અ', ''], ['i', 'ઇ', 'િ'], ['u', 'ઉ', 'ુ'],
-                ['e', 'એ', 'ે'], ['o', 'ઓ', 'ો']
-            ];
 
             function matchPrefix(str, pos, table) {
                 for (let i = 0; i < table.length; i++) {
-                    const key = table[i][0];
-                    if (str.startsWith(key, pos)) return table[i];
+                    if (str.startsWith(table[i][0], pos)) return table[i];
                 }
                 return null;
             }
 
-            /**
-             * Pure JavaScript phonetic English-to-Gujarati converter used instantly
-             * if Google Input Tools is unreachable or blocked offline.
-             */
-            function offlinePhoneticWordToGu(rawWord) {
+            function offlinePhoneticWord(rawWord, script) {
+                const cfg = TRANSLIT_CONFIG[script];
                 const lower = String(rawWord || '').toLowerCase();
                 if (!lower) return '';
-                if (/[\u0A80-\u0AFF]/.test(lower)) return rawWord;
-                if (GU_NAME_DICT[lower]) return GU_NAME_DICT[lower];
+                if (cfg.nativeRange.test(lower)) return rawWord;
+                if (cfg.dict[lower]) return cfg.dict[lower];
 
-                // Handle common Gujarati name suffixes cleanly (e.g., Rameshbhai -> રમેશ + ભાઈ)
-                const suffixRules = [
-                    ['bhai', 'ભાઈ'], ['bahen', 'બહેન'], ['ben', 'બેન'],
-                    ['kumar', 'કુમાર'], ['lal', 'લાલ'], ['kant', 'કાંત'],
-                    ['kaka', 'કાકા'], ['kaki', 'કાકી'], ['mama', 'મામા'],
-                    ['mami', 'મામી'], ['parivar', 'પરિવાર']
-                ];
-                for (let i = 0; i < suffixRules.length; i++) {
-                    const [suf, guSuf] = suffixRules[i];
+                for (let i = 0; i < cfg.suffixes.length; i++) {
+                    const [suf, nativeSuf] = cfg.suffixes[i];
                     if (lower.length > suf.length + 1 && lower.endsWith(suf)) {
-                        return offlinePhoneticWordToGu(lower.slice(0, -suf.length)) + guSuf;
+                        return offlinePhoneticWord(lower.slice(0, -suf.length), script) + nativeSuf;
                     }
                 }
 
@@ -961,40 +1188,32 @@
                 const len = lower.length;
 
                 while (i < len) {
-                    const cons = matchPrefix(lower, i, GU_CONSONANTS);
+                    const cons = matchPrefix(lower, i, cfg.consonants);
                     if (cons) {
                         const [cKey, cGlyph] = cons;
                         i += cKey.length;
 
-                        // Convert nasal "n" before a consonant (e.g., Pankaj -> પંકજ) to anusvara
                         if (cKey === 'n' && i < len) {
-                            const nextCons = matchPrefix(lower, i, GU_CONSONANTS);
+                            const nextCons = matchPrefix(lower, i, cfg.consonants);
                             if (nextCons && nextCons[0] !== 'n' && nextCons[0] !== 'h' && nextCons[0] !== 'y') {
-                                out += 'ં';
+                                out += cfg.anusvara;
                                 continue;
                             }
                         }
 
                         out += cGlyph;
-
-                        const vow = matchPrefix(lower, i, GU_VOWELS);
+                        const vow = matchPrefix(lower, i, cfg.vowels);
                         if (vow) {
                             const [vKey, , vMatra] = vow;
                             i += vKey.length;
-                            // Final single "a" after a consonant in Indian surnames (Mehta, Sharma) is long "ા"
-                            if (vKey === 'a' && i === len) {
-                                out += 'ા';
-                            } else {
-                                out += vMatra;
-                            }
-                        } else if (i < len && matchPrefix(lower, i, GU_CONSONANTS)) {
-                            // Consonant cluster without intervening vowel gets halant
-                            out += '્';
+                            out += (vKey === 'a' && i === len) ? cfg.longA : vMatra;
+                        } else if (i < len && matchPrefix(lower, i, cfg.consonants)) {
+                            out += cfg.halant;
                         }
                         continue;
                     }
 
-                    const vow = matchPrefix(lower, i, GU_VOWELS);
+                    const vow = matchPrefix(lower, i, cfg.vowels);
                     if (vow) {
                         out += vow[1];
                         i += vow[0].length;
@@ -1007,26 +1226,22 @@
                 return out;
             }
 
-            /**
-             * Fetches Gujarati transliteration candidates for a single English word via
-             * Google Input Tools (cached in memory with a timeout fallback to offline phonetics).
-             */
-            async function fetchGuWordCandidates(word) {
+            async function fetchWordCandidates(word, script) {
+                const cfg = TRANSLIT_CONFIG[script];
                 const clean = String(word || '').trim();
                 const lower = clean.toLowerCase();
                 if (!clean) return { candidates: [''], source: 'empty' };
-                if (/[\u0A80-\u0AFF]/.test(clean) || /^\d+$/.test(clean)) {
+                if (cfg.nativeRange.test(clean) || /^\d+$/.test(clean)) {
                     return { candidates: [clean], source: 'direct' };
                 }
 
-                // Instant match for dotted honorific shortcuts like "a.sau."
                 const dotless = lower.replace(/\./g, '');
-                if (dotless === 'asau') return { candidates: ['અ.સૌ.'], source: 'dict' };
+                if (dotless === 'asau') return { candidates: [cfg.dict.asau], source: 'dict' };
 
-                const cached = translitCache.get(lower);
+                const cached = translitCache[script].get(lower);
                 if (cached) return cached;
 
-                const preferred = GU_NAME_DICT[lower] || null;
+                const preferred = cfg.dict[lower] || null;
                 let controller = null;
                 let timeoutId = null;
 
@@ -1037,7 +1252,7 @@
                     }
                     const url = 'https://inputtools.google.com/request?text=' +
                         encodeURIComponent(clean) +
-                        '&itc=gu-t-i0-und&num=5&cp=0&cs=1&ie=utf-8&oe=utf-8&app=demopage';
+                        '&itc=' + cfg.itc + '&num=5&cp=0&cs=1&ie=utf-8&oe=utf-8&app=demopage';
                     const resp = await fetch(url, controller ? { signal: controller.signal } : undefined);
                     if (!resp.ok) throw new Error('HTTP ' + resp.status);
                     const data = await resp.json();
@@ -1052,36 +1267,31 @@
                         list = [preferred].concat(list.filter(item => item !== preferred));
                     }
                     const res = { candidates: Array.from(new Set(list)).slice(0, 5), source: 'google' };
-                    translitCache.set(lower, res);
+                    translitCache[script].set(lower, res);
                     return res;
                 } catch (err) {
-                    const fallback = preferred || offlinePhoneticWordToGu(clean);
+                    const fallback = preferred || offlinePhoneticWord(clean, script);
                     return { candidates: [fallback].filter(Boolean), source: 'offline' };
                 } finally {
                     if (timeoutId) clearTimeout(timeoutId);
                 }
             }
 
-            /**
-             * Splits an English name into transliterable word tokens and preserved separators.
-             */
             function tokenizeNameForTranslit(text) {
                 const tokens = [];
-                const re = /(a\.sau\.|mr\.|mrs\.|ms\.|smt\.|dr\.|chi\.|prof\.|[A-Za-z\u0A80-\u0AFF]+|[^A-Za-z\u0A80-\u0AFF]+)/gi;
+                const re = /(a\.sau\.|mr\.|mrs\.|ms\.|smt\.|dr\.|chi\.|prof\.|[A-Za-z\u0A80-\u0AFF\u0900-\u097F]+|[^A-Za-z\u0A80-\u0AFF\u0900-\u097F]+)/gi;
                 let match;
                 while ((match = re.exec(text)) !== null) {
                     const raw = match[0];
-                    const isWord = /[A-Za-z\u0A80-\u0AFF]/.test(raw);
-                    tokens.push({ isWord, raw, gu: raw, candidates: [raw], source: 'direct' });
+                    const isWord = /[A-Za-z\u0A80-\u0AFF\u0900-\u097F]/.test(raw);
+                    tokens.push({ isWord, raw, out: raw, candidates: [raw], source: 'direct' });
                 }
                 return tokens;
             }
 
-            /**
-             * Renders clickable Gujarati spelling suggestion chips for the last word typed.
-             */
-            function renderGuSuggestionChips(tokens) {
-                const wrap = $('guSuggestionChips');
+            function renderSuggestionChips(tokens, script) {
+                const cfg = TRANSLIT_CONFIG[script];
+                const wrap = $(cfg.chipsId);
                 if (!wrap) return;
                 wrap.innerHTML = '';
 
@@ -1109,21 +1319,22 @@
                 wrap.appendChild(label);
 
                 targetToken.candidates.forEach(cand => {
-                    const active = cand === targetToken.gu;
+                    const active = cand === targetToken.out;
                     const chip = document.createElement('button');
                     chip.type = 'button';
-                    chip.className = 'px-2.5 py-0.5 rounded-full text-xs font-serifGu border transition-colors ' +
+                    chip.className = 'px-2.5 py-0.5 rounded-full text-xs border transition-colors ' +
+                        (script === 'hi' ? 'font-hi ' : 'font-serifGu ') +
                         (active
                             ? 'bg-maroon border-maroon text-ivory font-bold'
                             : 'bg-white hover:bg-cream border-gold/60 text-maroon');
                     chip.textContent = cand;
                     chip.addEventListener('click', () => {
-                        targetToken.gu = cand;
-                        $('fName').value = tokens.map(t => t.gu).join('').replace(/\s{2,}/g, ' ').trimStart();
-                        state.guManualEdit = false;
-                        renderGuSuggestionChips(tokens);
+                        targetToken.out = cand;
+                        $(cfg.inputId).value = tokens.map(t => t.out).join('').replace(/\s{2,}/g, ' ').trimStart();
+                        state[cfg.manualFlag] = false;
+                        renderSuggestionChips(tokens, script);
                         updateModalMsgPreview();
-                        $('guTranslitStatus').textContent = 'Selected: ' + cand;
+                        $(cfg.statusId).textContent = 'Selected: ' + cand;
                     });
                     wrap.appendChild(chip);
                 });
@@ -1131,32 +1342,28 @@
                 wrap.classList.remove('hidden');
             }
 
-            /**
-             * Converts the full English Name input into Gujarati automatically and updates
-             * the Gujarati Name field, suggestion chips, status indicator, and WA preview.
-             */
-            async function runAutoTransliteration(force = false) {
+            async function runTransliteration(script, force = false) {
+                const cfg = TRANSLIT_CONFIG[script];
                 const engText = ($('fEnglishName').value || '').trim();
-                const statusEl = $('guTranslitStatus');
-                const chipsEl = $('guSuggestionChips');
+                const statusEl = $(cfg.statusId);
+                const chipsEl = $(cfg.chipsId);
 
-                if (!force && (!state.autoTranslit || state.guManualEdit)) return;
+                if (!force && (!state[cfg.autoFlag] || state[cfg.manualFlag])) return;
 
                 if (!engText) {
-                    if (!state.guManualEdit) {
-                        $('fName').value = '';
+                    if (!state[cfg.manualFlag]) {
+                        $(cfg.inputId).value = '';
                         updateModalMsgPreview();
                     }
-                    lastWordTokens = [];
                     if (chipsEl) {
                         chipsEl.innerHTML = '';
                         chipsEl.classList.add('hidden');
                     }
-                    if (statusEl) statusEl.textContent = state.autoTranslit ? 'Auto-converts from English' : '';
+                    if (statusEl) statusEl.textContent = state[cfg.autoFlag] ? 'Auto-converts from English' : '';
                     return;
                 }
 
-                const seq = ++translitReqSeq;
+                const seq = ++translitSeq[script];
                 if (statusEl) statusEl.textContent = 'Converting…';
 
                 const tokens = tokenizeNameForTranslit(engText);
@@ -1168,18 +1375,16 @@
                 const results = await Promise.all(
                     wordIndices.map(idx => {
                         const raw = tokens[idx].raw;
-                        const cleanedHonorific = raw.toLowerCase().replace(/\.$/, '');
-                        if (['mr', 'mrs', 'ms', 'smt', 'dr', 'chi', 'prof'].includes(cleanedHonorific) && raw.endsWith('.')) {
-                            const glyph = GU_NAME_DICT[cleanedHonorific] || raw;
-                            return Promise.resolve({ candidates: [glyph], source: 'dict' });
+                        const cleanedHon = raw.toLowerCase().replace(/\.$/, '');
+                        if (['mr', 'mrs', 'ms', 'smt', 'dr', 'chi', 'prof'].includes(cleanedHon) && raw.endsWith('.')) {
+                            return Promise.resolve({ candidates: [cfg.dict[cleanedHon] || raw], source: 'dict' });
                         }
-                        return fetchGuWordCandidates(raw);
+                        return fetchWordCandidates(raw, script);
                     })
                 );
 
-                // Ignore stale out-of-order responses
-                if (seq !== translitReqSeq) return;
-                if (!force && (!state.autoTranslit || state.guManualEdit)) return;
+                if (seq !== translitSeq[script]) return;
+                if (!force && (!state[cfg.autoFlag] || state[cfg.manualFlag])) return;
 
                 let usedOffline = false;
                 let usedGoogle = false;
@@ -1187,17 +1392,15 @@
                 wordIndices.forEach((tokIdx, rIdx) => {
                     const res = results[rIdx];
                     tokens[tokIdx].candidates = res.candidates;
-                    tokens[tokIdx].gu = res.candidates[0] || tokens[tokIdx].raw;
+                    tokens[tokIdx].out = res.candidates[0] || tokens[tokIdx].raw;
                     if (res.source === 'offline') usedOffline = true;
                     if (res.source === 'google') usedGoogle = true;
                 });
 
-                lastWordTokens = tokens;
-                const combined = tokens.map(t => t.gu).join('').replace(/\s{2,}/g, ' ').trim();
-                $('fName').value = combined;
-                state.guManualEdit = false;
+                $(cfg.inputId).value = tokens.map(t => t.out).join('').replace(/\s{2,}/g, ' ').trim();
+                state[cfg.manualFlag] = false;
 
-                renderGuSuggestionChips(tokens);
+                renderSuggestionChips(tokens, script);
                 updateModalMsgPreview();
 
                 if (statusEl) {
@@ -1207,8 +1410,85 @@
                 }
             }
 
+            /**
+             * Syncs Add/Edit modal layout, badges, required markers, and helper text
+             * based on the chosen Invitation Language BEFORE typing a name.
+             */
+            function syncFormLanguageUI(langLabel, triggerAutoIfEmpty = false) {
+                const norm = normalizeLanguageLabel(langLabel);
+                state.formLang = norm;
+                $('fLanguage').value = norm;
+
+                document.querySelectorAll('.form-lang-pill').forEach(btn => {
+                    const active = btn.getAttribute('data-form-lang') === norm;
+                    btn.className = 'form-lang-pill py-1.5 px-2 rounded-xl text-xs font-bold border transition-colors ' +
+                        (active
+                            ? 'bg-maroon border-maroon text-ivory shadow-sm'
+                            : 'bg-white hover:bg-cream border-gold/60 text-maroon');
+                });
+
+                const guBlock = $('guFieldBlock');
+                const hiBlock = $('hiFieldBlock');
+                const bGu = $('badgeGuPrimary');
+                const bHi = $('badgeHiPrimary');
+                const bEn = $('badgeEnPrimary');
+                const hint = $('formLangHint');
+                const previewBadge = $('fPreviewLangBadge');
+
+                bGu.classList.add('hidden');
+                bHi.classList.add('hidden');
+                bEn.classList.add('hidden');
+
+                if (norm === 'Hindi') {
+                    // Put Hindi directly underneath English Name and highlight it
+                    hiBlock.className = 'order-1 rounded-xl bg-orange-50/60 border-2 border-orange-300 p-2.5';
+                    guBlock.className = 'order-2 rounded-xl bg-white/75 border border-gold/45 p-2.5';
+                    bHi.classList.remove('hidden');
+                    hint.textContent = 'Type English Name below — it will auto-convert to Hindi (Devanagari). Gujarati is optional (fallback if you change Col L later).';
+                    previewBadge.textContent = 'Hindi (HI)';
+                    previewBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full ' + langBadgeClass('hi');
+                } else if (norm === 'English') {
+                    guBlock.className = 'order-1 rounded-xl bg-white/75 border border-gold/45 p-2.5';
+                    hiBlock.className = 'order-2 rounded-xl bg-white/75 border border-gold/45 p-2.5';
+                    bEn.classList.remove('hidden');
+                    hint.textContent = 'English invite uses English Name directly. Gujarati & Hindi names below are optional (fallback if you change Col L later).';
+                    previewBadge.textContent = 'English (EN)';
+                    previewBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full ' + langBadgeClass('en');
+                } else {
+                    guBlock.className = 'order-1 rounded-xl bg-cream/65 border-2 border-maroon/35 p-2.5';
+                    hiBlock.className = 'order-2 rounded-xl bg-white/75 border border-gold/45 p-2.5';
+                    bGu.classList.remove('hidden');
+                    hint.textContent = 'Type English Name below — it will auto-convert to Gujarati automatically. Hindi Name is optional.';
+                    previewBadge.textContent = 'Gujarati (GU)';
+                    previewBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full ' + langBadgeClass('gu');
+                }
+
+                // When adding a new guest and switching language, auto-enable the chosen script's Auto switch
+                if (triggerAutoIfEmpty && !state.editingGuest) {
+                    if (norm === 'Hindi') {
+                        state.autoHi = true;
+                        $('chkAutoHi').checked = true;
+                        if ($('fEnglishName').value.trim() && !$('fHindiName').value.trim()) {
+                            runTransliteration('hi', true);
+                        } else if (!$('fHindiName').value.trim()) {
+                            $('hiTranslitStatus').textContent = 'Auto-converts from English';
+                        }
+                    } else if (norm === 'Gujarati') {
+                        state.autoGu = true;
+                        $('chkAutoGu').checked = true;
+                        if ($('fEnglishName').value.trim() && !$('fName').value.trim()) {
+                            runTransliteration('gu', true);
+                        } else if (!$('fName').value.trim()) {
+                            $('guTranslitStatus').textContent = 'Auto-converts from English';
+                        }
+                    }
+                }
+
+                updateModalMsgPreview();
+            }
+
             // =========================================================================
-            // HELPERS (Phone, Message Builder, Clipboard, CSV, Toast)
+            // GENERAL HELPERS (Toast, Phone, Clipboard, CSV, Counts)
             // =========================================================================
             function showToast(msg) {
                 const el = $('toastBanner');
@@ -1216,9 +1496,7 @@
                 el.textContent = msg;
                 el.classList.remove('hidden');
                 clearTimeout(toastTimer);
-                toastTimer = setTimeout(() => {
-                    el.classList.add('hidden');
-                }, 3200);
+                toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
             }
 
             function isValidApiUrl(url) {
@@ -1234,30 +1512,8 @@
                 return digits.length >= 10 && digits.length <= 15;
             }
 
-            /**
-             * Formats a valid phone number based on the Hide/Show Phone Numbers toggle.
-             */
             function formatPhoneDisplay(phone) {
-                if (state.hidePhones) return 'Phone hidden';
-                return '+' + phone;
-            }
-
-            function buildInviteLink(id) {
-                const cleanId = String(id || '').trim();
-                return cleanId ? BASE_INVITE_URL + '?id=' + encodeURIComponent(cleanId) : BASE_INVITE_URL;
-            }
-
-            function buildMessageText(name, inviteLink, group) {
-                const cleanName = String(name || 'મહેમાન').trim() || 'મહેમાન';
-                const eventPhrase = (state.useMorningWording && /morning/i.test(String(group || '')))
-                    ? 'શુભ પ્રસંગે'
-                    : 'શુભ લગ્ન પ્રસંગે';
-                return (
-                    'જય લક્ષ્મીનારાયણ *' + cleanName + '* 🙏\n\n' +
-                    '*ચિ. રાજ* અને *ચિ. જીનલ* નાં ' + eventPhrase + ' આપશ્રીને પધારવા ભાવભર્યું નિમંત્રણ છે.\n\n' +
-                    'આપણું નિમંત્રણ જોવા અહીં ક્લિક કરો:\n' +
-                    inviteLink
-                );
+                return state.hidePhones ? 'Phone hidden' : ('+' + phone);
             }
 
             function buildWaUrl(digitsPhone, msgText, useWeb) {
@@ -1303,23 +1559,18 @@
 
             function exportGuestsCsv() {
                 try {
-                    const header = ['ID', 'Guest Name', 'Members', 'WhatsApp No', 'Invite Link', 'Status', 'English Name', 'Event Group', 'Sent At', 'Selected'];
+                    const header = [
+                        'ID', 'Guest Name (Gujarati)', 'Members', 'WhatsApp No', 'Invite Link',
+                        'Status', 'English Name', 'Event Group', 'Sent At', 'Selected', 'Language', 'Hindi Name'
+                    ];
                     const lines = [header.map(csvCell).join(',')];
                     state.guests.forEach(g => {
                         lines.push([
-                            g.id,
-                            g.name,
-                            g.members,
-                            g.phone || g.rawPhone,
-                            g.inviteLink,
-                            g.status,
-                            g.englishName,
-                            g.group,
-                            g.sentAt,
-                            g.selected ? 'TRUE' : 'FALSE'
+                            g.id, g.name, g.members, g.phone || g.rawPhone, g.inviteLink,
+                            g.status, g.englishName, g.group, g.sentAt,
+                            g.selected ? 'TRUE' : 'FALSE', g.language, g.hindiName
                         ].map(csvCell).join(','));
                     });
-                    // Prepend UTF-8 BOM so Microsoft Excel displays Gujarati script correctly
                     const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
                     const url = URL.createObjectURL(blob);
                     const a = document.createElement('a');
@@ -1328,10 +1579,8 @@
                     document.body.appendChild(a);
                     a.click();
                     document.body.removeChild(a);
-                    setTimeout(() => {
-                        try { URL.revokeObjectURL(url); } catch (err) { /* ignore */ }
-                    }, 10000);
-                    showToast('Exported ' + state.guests.length + ' guests to CSV backup.');
+                    setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) { /* ignore */ } }, 10000);
+                    showToast('Exported ' + state.guests.length + ' guests (including Language & Hindi Name).');
                 } catch (err) {
                     showToast('Could not generate CSV backup.');
                 }
@@ -1339,25 +1588,19 @@
 
             function recomputeCounts() {
                 const c = {
-                    total: 0,
-                    pending: 0,
-                    sent: 0,
-                    checked: 0,
-                    checkedPending: 0,
-                    pendingAll: 0,
-                    pendingMorning: 0,
-                    groupAll: 0,
-                    groupMorning: 0,
-                    invalidPhone: 0
+                    total: 0, pending: 0, sent: 0, checked: 0, checkedPending: 0,
+                    pendingAll: 0, pendingMorning: 0, groupAll: 0, groupMorning: 0,
+                    langGu: 0, langHi: 0, langEn: 0, invalidPhone: 0
                 };
                 let maxNum = 100;
                 state.guests.forEach(g => {
                     c.total++;
-                    if (/^\d+$/.test(String(g.id))) {
-                        maxNum = Math.max(maxNum, parseInt(g.id, 10));
-                    }
+                    if (/^\d+$/.test(String(g.id))) maxNum = Math.max(maxNum, parseInt(g.id, 10));
                     if (g.group === 'Morning') c.groupMorning++;
                     else c.groupAll++;
+                    if (g.langCode === 'hi') c.langHi++;
+                    else if (g.langCode === 'en') c.langEn++;
+                    else c.langGu++;
                     if (g.status === 'Sent') {
                         c.sent++;
                     } else {
@@ -1379,28 +1622,24 @@
                 const id = String(raw.id || '').trim();
                 const name = String(raw.name || '').trim();
                 const englishName = String(raw.englishName || '').trim();
+                const hindiName = String(raw.hindiName || '').trim();
+                const language = normalizeLanguageLabel(raw.language || 'Gujarati');
+                const langCode = langLabelToCode(language);
                 const members = String(raw.members || 'સહપરિવાર').trim().replace(/^આપ\s+બંને$/, 'બંને') === 'બંને' ? 'બંને' : 'સહપરિવાર';
                 const phone = normalizePhone(raw.phone || raw.rawPhone || '');
                 const phoneValid = isPhoneValid(phone);
                 const group = /morning/i.test(String(raw.group || '')) ? 'Morning' : 'All';
                 const status = /^sent$/i.test(String(raw.status || '')) ? 'Sent' : 'Pending';
-                const inviteLink = String(raw.inviteLink || buildInviteLink(id)).trim();
-                const messageText = String(raw.messageText || buildMessageText(name || englishName, inviteLink, group));
+                const inviteLink = buildInviteLink(id, langCode);
+                const localizedName = langCode === 'hi'
+                    ? (hindiName || englishName || name)
+                    : (langCode === 'en' ? (englishName || name || hindiName) : (name || englishName || hindiName));
+                const messageText = String(raw.messageText || buildMessageText(localizedName, inviteLink, group, langCode));
                 return {
-                    row: raw.row,
-                    id,
-                    name,
-                    englishName,
-                    members,
-                    rawPhone: String(raw.rawPhone || raw.phone || ''),
-                    phone,
-                    phoneValid,
-                    inviteLink,
-                    status,
-                    group,
-                    sentAt: String(raw.sentAt || ''),
-                    selected: Boolean(raw.selected),
-                    messageText,
+                    row: raw.row, id, name, englishName, hindiName, language, langCode,
+                    members, rawPhone: String(raw.rawPhone || raw.phone || ''), phone, phoneValid,
+                    inviteLink, status, group, sentAt: String(raw.sentAt || ''),
+                    selected: Boolean(raw.selected), messageText,
                     apiUrl: phoneValid ? (raw.apiUrl || buildWaUrl(phone, messageText, false)) : '',
                     webUrl: phoneValid ? (raw.webUrl || buildWaUrl(phone, messageText, true)) : ''
                 };
@@ -1411,23 +1650,22 @@
                 state.useMorningWording = Boolean(snap.useMorningWording);
                 if (typeof snap.testPhone === 'string') state.testPhone = snap.testPhone;
                 if (snap.serverTime) state.serverTime = snap.serverTime;
-                if (snap.counts) state.counts = snap.counts;
-                else recomputeCounts();
+                recomputeCounts();
                 if (snap.nextSuggestedId) state.nextSuggestedId = String(snap.nextSuggestedId);
-                else recomputeCounts();
                 renderDashboard();
             }
 
             // =========================================================================
-            // SAMPLE DEMO DATA (Zero real guest data; used ONLY in Demo Preview mode)
+            // DEMO DATA (Sample GU / HI / EN guests — zero real personal numbers)
             // =========================================================================
             function loadDemoGuests() {
                 const samples = [
-                    { row: 2, id: '101', name: 'રમેશભાઈ પટેલ', englishName: 'Rameshbhai Patel', members: 'સહપરિવાર', phone: '910000000101', group: 'All', status: 'Pending', selected: true },
-                    { row: 3, id: '102', name: 'સુરેશભાઈ શાહ', englishName: 'Sureshbhai Shah', members: 'બંને', phone: '910000000102', group: 'Morning', status: 'Pending', selected: true },
-                    { row: 4, id: '103', name: 'મહેશભાઈ દેસાઈ', englishName: 'Maheshbhai Desai', members: 'સહપરિવાર', phone: '910000000103', group: 'All', status: 'Sent', sentAt: '26-Dec-2026 07:45 PM', selected: false },
-                    { row: 5, id: '104', name: 'હરેશભાઈ પંડ્યા', englishName: 'Hareshbhai Pandya', members: 'સહપરિવાર', phone: '', group: 'All', status: 'Pending', selected: false },
-                    { row: 6, id: '105', name: 'નિલેશભાઈ વ્યાસ', englishName: 'Nileshbhai Vyas', members: 'બંને', phone: '910000000105', group: 'Morning', status: 'Sent', sentAt: '26-Dec-2026 08:10 PM', selected: false }
+                    { row: 2, id: '101', name: 'રમેશભાઈ પટેલ', englishName: 'Rameshbhai Patel', hindiName: '', language: 'Gujarati', members: 'સહપરિવાર', phone: '910000000101', group: 'All', status: 'Pending', selected: true },
+                    { row: 3, id: '102', name: 'સુરેશભાઈ શાહ', englishName: 'Sureshbhai Shah', hindiName: '', language: 'Gujarati', members: 'બંને', phone: '910000000102', group: 'Morning', status: 'Pending', selected: true },
+                    { row: 4, id: '103', name: 'રાજેશ શર્મા', englishName: 'Rajesh Sharma', hindiName: 'राजेश शर्मा', language: 'Hindi', members: 'સહપરિવાર', phone: '910000000103', group: 'All', status: 'Pending', selected: false },
+                    { row: 5, id: '104', name: '', englishName: 'Amit Desai', hindiName: '', language: 'English', members: 'બંને', phone: '910000000104', group: 'All', status: 'Sent', sentAt: '01-Jan-2027 10:15 AM', selected: false },
+                    { row: 6, id: '105', name: '', englishName: 'Deepak Verma', hindiName: 'दीपक वर्मा', language: 'Hindi', members: 'સહપરિવાર', phone: '', group: 'Morning', status: 'Pending', selected: false },
+                    { row: 7, id: '106', name: '', englishName: 'Rohan Kulkarni', hindiName: '', language: 'English', members: 'સહપરિવાર', phone: '910000000106', group: 'All', status: 'Sent', sentAt: '01-Jan-2027 11:05 AM', selected: false }
                 ];
                 state.demoMode = true;
                 state.testPhone = '910000000100';
@@ -1438,16 +1676,12 @@
             }
 
             // =========================================================================
-            // API CLIENT (Supports both Live Code.gs Web App & Demo Preview)
+            // API CLIENT (Live Code.gs Web App + Demo Preview)
             // =========================================================================
             function formatNowShort() {
                 try {
                     return new Date().toLocaleString('en-IN', {
-                        day: '2-digit',
-                        month: 'short',
-                        year: 'numeric',
-                        hour: '2-digit',
-                        minute: '2-digit'
+                        day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
                     });
                 } catch (err) {
                     return 'Just now';
@@ -1455,28 +1689,21 @@
             }
 
             async function apiCall(action, payload = {}) {
-                if (state.demoMode) {
-                    return handleDemoApiCall(action, payload);
-                }
+                if (state.demoMode) return handleDemoApiCall(action, payload);
 
                 const resp = await fetch(state.apiUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify(Object.assign({ pin: state.pin, action }, payload))
                 });
-
-                if (!resp.ok) {
-                    throw new Error('Server returned HTTP ' + resp.status);
-                }
-
+                if (!resp.ok) throw new Error('Server returned HTTP ' + resp.status);
                 const text = await resp.text();
                 let data;
                 try {
                     data = JSON.parse(text);
                 } catch (err) {
-                    throw new Error('Unexpected response from Web App URL. Verify you deployed Code.gs as a Web App.');
+                    throw new Error('Unexpected response from Web App URL. Verify Code.gs is deployed as a Web App.');
                 }
-
                 if (!data.ok) {
                     const errObj = new Error(data.error || 'Request failed.');
                     errObj.code = data.code || '';
@@ -1486,16 +1713,11 @@
             }
 
             function handleDemoApiCall(action, payload) {
-                if (action === 'ping' || action === 'getGuests' || action === 'runSetup') {
+                if (action === 'ping' || action === 'getGuests' || action === 'runSetup' || action === 'updateFormulas') {
                     recomputeCounts();
                     return Promise.resolve({
-                        ok: true,
-                        guests: state.guests,
-                        counts: state.counts,
-                        nextSuggestedId: state.nextSuggestedId,
-                        testPhone: state.testPhone,
-                        useMorningWording: state.useMorningWording,
-                        serverTime: 'Demo Mode (In-Memory)'
+                        ok: true, guests: state.guests, counts: state.counts, nextSuggestedId: state.nextSuggestedId,
+                        testPhone: state.testPhone, useMorningWording: state.useMorningWording, serverTime: 'Demo Mode (In-Memory)'
                     });
                 }
                 if (action === 'saveTestPhone') {
@@ -1509,55 +1731,35 @@
                     return Promise.resolve({ ok: true });
                 }
                 if (action === 'bulkSelect') {
-                    if (payload.clearAll) {
-                        state.guests.forEach(g => { g.selected = false; });
-                    } else if (Array.isArray(payload.targets)) {
+                    if (payload.clearAll) state.guests.forEach(g => { g.selected = false; });
+                    else if (Array.isArray(payload.targets)) {
                         const idSet = new Set(payload.targets.map(t => String(t.id)));
-                        state.guests.forEach(g => {
-                            if (idSet.has(String(g.id))) g.selected = Boolean(payload.selected);
-                        });
+                        state.guests.forEach(g => { if (idSet.has(String(g.id))) g.selected = Boolean(payload.selected); });
                     }
                     recomputeCounts();
-                    return Promise.resolve({
-                        ok: true, guests: state.guests, counts: state.counts, nextSuggestedId: state.nextSuggestedId, serverTime: 'Demo Mode (In-Memory)'
-                    });
+                    return Promise.resolve({ ok: true, guests: state.guests, counts: state.counts, nextSuggestedId: state.nextSuggestedId, serverTime: 'Demo Mode (In-Memory)' });
                 }
                 if (action === 'markSent') {
                     const g = state.guests.find(x => x.id === String(payload.expectedId) || x.row === payload.row);
                     const nowStr = formatNowShort();
-                    if (g) {
-                        g.status = 'Sent';
-                        g.sentAt = nowStr;
-                        if (payload.uncheckAfter !== false) g.selected = false;
-                    }
+                    if (g) { g.status = 'Sent'; g.sentAt = nowStr; if (payload.uncheckAfter !== false) g.selected = false; }
                     recomputeCounts();
-                    return Promise.resolve({
-                        ok: true, result: { ok: true, sentAt: nowStr }, guests: state.guests, counts: state.counts, nextSuggestedId: state.nextSuggestedId, serverTime: 'Demo Mode (In-Memory)'
-                    });
+                    return Promise.resolve({ ok: true, result: { ok: true, sentAt: nowStr }, guests: state.guests, counts: state.counts, nextSuggestedId: state.nextSuggestedId, serverTime: 'Demo Mode (In-Memory)' });
                 }
                 if (action === 'markPending') {
                     const g = state.guests.find(x => x.id === String(payload.expectedId) || x.row === payload.row);
-                    if (g) {
-                        g.status = 'Pending';
-                        g.sentAt = '';
-                    }
+                    if (g) { g.status = 'Pending'; g.sentAt = ''; }
                     recomputeCounts();
-                    return Promise.resolve({
-                        ok: true, guests: state.guests, counts: state.counts, nextSuggestedId: state.nextSuggestedId, serverTime: 'Demo Mode (In-Memory)'
-                    });
+                    return Promise.resolve({ ok: true, guests: state.guests, counts: state.counts, nextSuggestedId: state.nextSuggestedId, serverTime: 'Demo Mode (In-Memory)' });
                 }
                 if (action === 'addGuest') {
                     const input = payload.guest || {};
                     const newId = String(input.id || state.nextSuggestedId).trim();
-                    if (state.guests.some(x => x.id === newId)) {
-                        return Promise.reject(new Error('Guest ID "' + newId + '" already exists.'));
-                    }
+                    if (state.guests.some(x => x.id === newId)) return Promise.reject(new Error('Guest ID "' + newId + '" already exists.'));
                     const nextRow = state.guests.reduce((m, g) => Math.max(m, g.row || 1), 1) + 1;
                     state.guests.push(hydrateGuest(Object.assign({ row: nextRow, id: newId, selected: false }, input)));
                     recomputeCounts();
-                    return Promise.resolve({
-                        ok: true, guests: state.guests, counts: state.counts, nextSuggestedId: state.nextSuggestedId, serverTime: 'Demo Mode (In-Memory)'
-                    });
+                    return Promise.resolve({ ok: true, guests: state.guests, counts: state.counts, nextSuggestedId: state.nextSuggestedId, serverTime: 'Demo Mode (In-Memory)' });
                 }
                 if (action === 'updateGuest') {
                     const idx = state.guests.findIndex(x => x.id === String(payload.expectedId) || x.row === payload.row);
@@ -1570,33 +1772,23 @@
                     }
                     const nextStatus = /^sent$/i.test(String(input.status || '')) ? 'Sent' : 'Pending';
                     state.guests[idx] = hydrateGuest({
-                        row: prev.row,
-                        id: nextId,
-                        name: input.name,
-                        englishName: input.englishName,
-                        members: input.members,
-                        phone: input.phone,
-                        group: input.group,
-                        status: nextStatus,
-                        sentAt: nextStatus === 'Sent' ? (prev.sentAt || formatNowShort()) : '',
+                        row: prev.row, id: nextId, name: input.name, englishName: input.englishName,
+                        hindiName: input.hindiName, language: input.language,
+                        members: input.members, phone: input.phone, group: input.group,
+                        status: nextStatus, sentAt: nextStatus === 'Sent' ? (prev.sentAt || formatNowShort()) : '',
                         selected: prev.selected
                     });
                     recomputeCounts();
-                    return Promise.resolve({
-                        ok: true, guests: state.guests, counts: state.counts, nextSuggestedId: state.nextSuggestedId, serverTime: 'Demo Mode (In-Memory)'
-                    });
+                    return Promise.resolve({ ok: true, guests: state.guests, counts: state.counts, nextSuggestedId: state.nextSuggestedId, serverTime: 'Demo Mode (In-Memory)' });
                 }
                 if (action === 'deleteGuest') {
                     state.guests = state.guests.filter(x => x.id !== String(payload.expectedId));
                     recomputeCounts();
-                    return Promise.resolve({
-                        ok: true, guests: state.guests, counts: state.counts, nextSuggestedId: state.nextSuggestedId, serverTime: 'Demo Mode (In-Memory)'
-                    });
+                    return Promise.resolve({ ok: true, guests: state.guests, counts: state.counts, nextSuggestedId: state.nextSuggestedId, serverTime: 'Demo Mode (In-Memory)' });
                 }
                 return Promise.reject(new Error('Unsupported demo action.'));
             }
 
-            // If Google Sheets PIN changed in another tab, gracefully return to Unlock screen
             function handleAuthErrorIfNeeded(err) {
                 if (err && (err.code === 'BAD_PIN' || err.code === 'PIN_NOT_SET')) {
                     safeRemoveStorage(sessionStorage, STORAGE_PIN_SESSION);
@@ -1611,7 +1803,7 @@
             }
 
             // =========================================================================
-            // PHONE VISIBILITY SYNC & VIEW MODE SYNC
+            // PHONE VISIBILITY & VIEW MODE UI SYNC
             // =========================================================================
             function syncEditPhoneField() {
                 const inp = $('fPhone');
@@ -1635,47 +1827,31 @@
                     eyeOff.classList.toggle('hidden', state.hidePhones);
                     eyeOn.classList.toggle('hidden', !state.hidePhones);
                     btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition-colors ' +
-                        (state.hidePhones
-                            ? 'bg-maroon border-maroon text-ivory shadow-sm'
-                            : 'border-gold/60 bg-white hover:bg-cream text-maroon');
+                        (state.hidePhones ? 'bg-maroon border-maroon text-ivory shadow-sm' : 'border-gold/60 bg-white hover:bg-cream text-maroon');
                 }
-
                 const qTestPhone = $('qTestPhone');
-                if (qTestPhone) {
-                    qTestPhone.type = state.hidePhones ? 'password' : 'tel';
-                }
-                if (!$('qStepConfirm').classList.contains('hidden')) {
-                    updateQueueTestLink();
-                }
-
+                if (qTestPhone) qTestPhone.type = state.hidePhones ? 'password' : 'tel';
+                if (!$('qStepConfirm').classList.contains('hidden')) updateQueueTestLink();
                 syncEditPhoneField();
-
                 if (!$('qStepRun').classList.contains('hidden') && state.qList[state.qIdx]) {
                     const g = state.qList[state.qIdx];
-                    $('qrSub').textContent = (g.englishName ? g.englishName + ' • ' : '') + formatPhoneDisplay(g.phone) + ' • ' + g.members;
+                    $('qrSub').textContent = g.language + ' • ' + formatPhoneDisplay(g.phone) + ' • ' + g.members;
                 }
             }
 
-            /**
-             * Syncs active styling on the Blocks / List view toggle buttons.
-             */
             function syncViewModeUI() {
                 const isList = state.viewMode === 'list';
                 const btnGrid = $('btnViewGrid');
                 const btnList = $('btnViewList');
                 if (!btnGrid || !btnList) return;
-
                 btnGrid.setAttribute('aria-pressed', isList ? 'false' : 'true');
                 btnList.setAttribute('aria-pressed', isList ? 'true' : 'false');
-
-                btnGrid.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ' +
-                    (!isList ? 'bg-maroon text-ivory shadow-sm' : 'text-maroon hover:bg-cream');
-                btnList.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ' +
-                    (isList ? 'bg-maroon text-ivory shadow-sm' : 'text-maroon hover:bg-cream');
+                btnGrid.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ' + (!isList ? 'bg-maroon text-ivory shadow-sm' : 'text-maroon hover:bg-cream');
+                btnList.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ' + (isList ? 'bg-maroon text-ivory shadow-sm' : 'text-maroon hover:bg-cream');
             }
 
             // =========================================================================
-            // GUEST ACTIONS (Checkbox Selection & Sent / Pending Toggle)
+            // GUEST ACTIONS
             // =========================================================================
             async function handleToggleSelect(guest, chkEl) {
                 const desired = Boolean(chkEl.checked);
@@ -1683,20 +1859,13 @@
                 guest.selected = desired;
                 recomputeCounts();
                 renderDashboard();
-
                 try {
-                    await apiCall('toggleSelect', {
-                        row: guest.row,
-                        expectedId: guest.id,
-                        selected: desired
-                    });
+                    await apiCall('toggleSelect', { row: guest.row, expectedId: guest.id, selected: desired });
                 } catch (err) {
                     guest.selected = previous;
                     recomputeCounts();
                     renderDashboard();
-                    if (!handleAuthErrorIfNeeded(err)) {
-                        showToast('Could not update checkbox: ' + (err.message || err));
-                    }
+                    if (!handleAuthErrorIfNeeded(err)) showToast('Could not update checkbox: ' + (err.message || err));
                 }
             }
 
@@ -1705,24 +1874,13 @@
                 state.busy = true;
                 btnEl.disabled = true;
                 const action = guest.status === 'Sent' ? 'markPending' : 'markSent';
-
                 try {
-                    const snap = await apiCall(action, {
-                        row: guest.row,
-                        expectedId: guest.id,
-                        uncheckAfter: true
-                    });
+                    const snap = await apiCall(action, { row: guest.row, expectedId: guest.id, uncheckAfter: true });
                     applySnapshot(snap);
-                    showToast(
-                        action === 'markSent'
-                            ? ('Marked #' + guest.id + ' as Sent ✓')
-                            : ('Reset #' + guest.id + ' back to Pending')
-                    );
+                    showToast(action === 'markSent' ? ('Marked #' + guest.id + ' as Sent ✓') : ('Reset #' + guest.id + ' back to Pending'));
                 } catch (err) {
                     btnEl.disabled = false;
-                    if (!handleAuthErrorIfNeeded(err)) {
-                        showToast('Failed to update status: ' + (err.message || err));
-                    }
+                    if (!handleAuthErrorIfNeeded(err)) showToast('Failed to update status: ' + (err.message || err));
                 } finally {
                     state.busy = false;
                 }
@@ -1739,11 +1897,14 @@
                     if (state.filter === 'checked' && !g.selected) return false;
                     if (state.filter === 'groupAll' && g.group !== 'All') return false;
                     if (state.filter === 'groupMorning' && g.group !== 'Morning') return false;
+                    if (state.filter === 'langGu' && g.langCode !== 'gu') return false;
+                    if (state.filter === 'langHi' && g.langCode !== 'hi') return false;
+                    if (state.filter === 'langEn' && g.langCode !== 'en') return false;
                     if (state.filter === 'invalidPhone' && g.phoneValid) return false;
 
                     if (q) {
-                        const haystack = [g.id, g.name, g.englishName, g.phone, g.rawPhone, g.members, g.group].join(' ').toLowerCase();
-                        return haystack.includes(q);
+                        const hay = [g.id, g.name, g.hindiName, g.englishName, g.language, g.langCode, g.phone, g.rawPhone, g.members, g.group].join(' ').toLowerCase();
+                        return hay.includes(q);
                     }
                     return true;
                 });
@@ -1756,24 +1917,24 @@
                 $('statSent').textContent = state.counts.sent;
                 $('statAllGroup').textContent = state.counts.groupAll;
                 $('statMorning').textContent = state.counts.groupMorning;
+                $('statLangGu').textContent = state.counts.langGu;
+                $('statLangHi').textContent = state.counts.langHi;
+                $('statLangEn').textContent = state.counts.langEn;
 
                 $('syncModeBadge').textContent = state.demoMode ? 'Demo' : 'Live';
                 $('syncMetaText').textContent = state.demoMode
-                    ? 'Sample preview data (changes stay in memory)'
+                    ? 'Sample preview data (GU / HI / EN)'
                     : 'Synced: ' + (state.serverTime || 'Just now');
                 $('demoBanner').classList.toggle('hidden', !state.demoMode);
 
                 $('queueBannerSub').textContent =
                     state.counts.checked + ' checked • ' + state.counts.pending +
-                    ' pending — protected with 4-step confirmation before sending.';
+                    ' pending — auto-sends in Gujarati, Hindi, or English with 4-step confirmation.';
 
-                // Update filter chip active states
                 document.querySelectorAll('.filter-chip').forEach(btn => {
                     const active = btn.getAttribute('data-filter') === state.filter;
                     btn.className = 'filter-chip px-3 py-1.5 rounded-full font-semibold border transition-colors ' +
-                        (active
-                            ? 'bg-maroon border-maroon text-ivory shadow-sm'
-                            : 'bg-white hover:bg-cream border-gold/55 text-maroon');
+                        (active ? 'bg-maroon border-maroon text-ivory shadow-sm' : 'bg-white hover:bg-cream border-gold/55 text-maroon');
                 });
 
                 const visible = getVisibleGuests();
@@ -1803,7 +1964,6 @@
 
                 const useWeb = $('chkUseWeb').checked;
 
-                // Shared factory for guest action controls across Blocks & List views
                 function createGuestActions(g, compact) {
                     const waLink = document.createElement('a');
                     const pad = compact ? 'px-2 py-1 text-[11px]' : 'px-3 py-1.5 text-xs';
@@ -1840,7 +2000,7 @@
                     copyBtn.textContent = compact ? 'Copy' : 'Copy Link';
                     copyBtn.addEventListener('click', () => {
                         const ok = copyTextToClipboard(g.inviteLink);
-                        showToast(ok ? ('Copied link for #' + g.id) : 'Could not copy link automatically.');
+                        showToast(ok ? ('Copied ' + langShort(g.langCode) + ' link for #' + g.id) : 'Could not copy link automatically.');
                     });
 
                     const editBtn = document.createElement('button');
@@ -1863,7 +2023,7 @@
                     scroller.className = 'overflow-x-auto thin-scroll';
 
                     const table = document.createElement('table');
-                    table.className = 'w-full text-left border-collapse min-w-[740px]';
+                    table.className = 'w-full text-left border-collapse min-w-[820px]';
 
                     const thead = document.createElement('thead');
                     thead.className = 'bg-cream border-b border-gold/50 text-[11px] font-bold uppercase text-maroon tracking-wide';
@@ -1872,11 +2032,12 @@
                             '<th class="py-2.5 pl-3 pr-2 w-9 text-center">Sel</th>' +
                             '<th class="py-2.5 px-2 w-16">ID</th>' +
                             '<th class="py-2.5 px-2">Guest Name</th>' +
+                            '<th class="py-2.5 px-2 w-16">Lang</th>' +
                             '<th class="py-2.5 px-2 w-24">Members</th>' +
                             '<th class="py-2.5 px-2 w-32">WhatsApp</th>' +
-                            '<th class="py-2.5 px-2 w-24">Group</th>' +
+                            '<th class="py-2.5 px-2 w-20">Group</th>' +
                             '<th class="py-2.5 px-2 w-28">Status</th>' +
-                            '<th class="py-2.5 pl-2 pr-3 text-right w-56">Actions</th>' +
+                            '<th class="py-2.5 pl-2 pr-3 text-right w-52">Actions</th>' +
                         '</tr>';
 
                     const tbody = document.createElement('tbody');
@@ -1886,7 +2047,6 @@
                         const tr = document.createElement('tr');
                         tr.className = 'transition-colors ' + (g.selected ? 'bg-cream/80' : 'hover:bg-cream/45');
 
-                        // Checkbox cell
                         const tdChk = document.createElement('td');
                         tdChk.className = 'py-2.5 pl-3 pr-2 text-center align-middle';
                         const chk = document.createElement('input');
@@ -1897,7 +2057,6 @@
                         chk.addEventListener('change', () => handleToggleSelect(g, chk));
                         tdChk.appendChild(chk);
 
-                        // ID cell
                         const tdId = document.createElement('td');
                         tdId.className = 'py-2.5 px-2 align-middle';
                         const idSpan = document.createElement('span');
@@ -1905,46 +2064,47 @@
                         idSpan.textContent = '#' + g.id;
                         tdId.appendChild(idSpan);
 
-                        // Name cell
                         const tdName = document.createElement('td');
                         tdName.className = 'py-2.5 px-2 align-middle';
+                        const primaryName = pickDisplayName(g);
                         const nameMain = document.createElement('div');
-                        nameMain.className = 'font-serifGu text-sm font-bold text-maroon leading-snug';
-                        nameMain.textContent = g.name || g.englishName || '(No name)';
+                        nameMain.className = (g.langCode === 'hi' ? 'font-hi ' : 'font-serifGu ') + 'text-sm font-bold text-maroon leading-snug';
+                        nameMain.textContent = primaryName;
                         tdName.appendChild(nameMain);
-                        if (g.englishName && g.name) {
+                        const altNames = [g.name, g.hindiName, g.englishName].filter(n => n && n !== primaryName);
+                        if (altNames.length > 0) {
                             const nameSub = document.createElement('div');
                             nameSub.className = 'text-[11px] text-gray-500 leading-tight';
-                            nameSub.textContent = g.englishName;
+                            nameSub.textContent = Array.from(new Set(altNames)).join(' • ');
                             tdName.appendChild(nameSub);
                         }
 
-                        // Members cell
+                        const tdLang = document.createElement('td');
+                        tdLang.className = 'py-2.5 px-2 align-middle';
+                        const langPill = document.createElement('span');
+                        langPill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap ' + langBadgeClass(g.langCode);
+                        langPill.textContent = langShort(g.langCode);
+                        tdLang.appendChild(langPill);
+
                         const tdMem = document.createElement('td');
                         tdMem.className = 'py-2.5 px-2 align-middle text-gray-700 font-medium whitespace-nowrap';
                         tdMem.textContent = g.members;
 
-                        // Phone cell (respects Hide Phones toggle)
                         const tdPhone = document.createElement('td');
-                        tdPhone.className = 'py-2.5 px-2 align-middle whitespace-nowrap ' +
-                            (g.phoneValid ? 'text-gray-700' : 'text-red-700 font-semibold');
+                        tdPhone.className = 'py-2.5 px-2 align-middle whitespace-nowrap ' + (g.phoneValid ? 'text-gray-700' : 'text-red-700 font-semibold');
                         tdPhone.textContent = g.phoneValid ? formatPhoneDisplay(g.phone) : 'Missing/invalid';
 
-                        // Group cell
                         const tdGrp = document.createElement('td');
                         tdGrp.className = 'py-2.5 px-2 align-middle';
                         const grp = document.createElement('span');
-                        grp.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap ' +
-                            (g.group === 'Morning' ? 'bg-amber-100 text-amber-900 border border-amber-300' : 'bg-gold/25 text-maroon');
+                        grp.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap ' + (g.group === 'Morning' ? 'bg-amber-100 text-amber-900 border border-amber-300' : 'bg-gold/25 text-maroon');
                         grp.textContent = g.group;
                         tdGrp.appendChild(grp);
 
-                        // Status cell (+ Sent At subtitle)
                         const tdSt = document.createElement('td');
                         tdSt.className = 'py-2.5 px-2 align-middle';
                         const st = document.createElement('span');
-                        st.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap ' +
-                            (g.status === 'Sent' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-50 text-amber-800 border border-amber-200');
+                        st.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap ' + (g.status === 'Sent' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-50 text-amber-800 border border-amber-200');
                         st.textContent = g.status;
                         tdSt.appendChild(st);
                         if (g.status === 'Sent' && g.sentAt) {
@@ -1954,7 +2114,6 @@
                             tdSt.appendChild(sentLine);
                         }
 
-                        // Actions cell
                         const tdAct = document.createElement('td');
                         tdAct.className = 'py-2.5 pl-2 pr-3 align-middle';
                         const actWrap = document.createElement('div');
@@ -1969,6 +2128,7 @@
                         tr.appendChild(tdChk);
                         tr.appendChild(tdId);
                         tr.appendChild(tdName);
+                        tr.appendChild(tdLang);
                         tr.appendChild(tdMem);
                         tr.appendChild(tdPhone);
                         tr.appendChild(tdGrp);
@@ -1985,7 +2145,7 @@
                     return;
                 }
 
-                // BLOCKS (CARD GRID) VIEW — preserved intact
+                // BLOCKS (CARD GRID) VIEW
                 container.className = 'grid grid-cols-1 md:grid-cols-2 gap-3 pb-8';
 
                 visible.forEach(g => {
@@ -1993,7 +2153,6 @@
                     card.className = 'bg-ivory royal-card rounded-2xl p-3.5 border transition-colors flex flex-col gap-2.5 ' +
                         (g.selected ? 'border-maroon ring-1 ring-maroon/30' : 'border-gold/50');
 
-                    // Top row: checkbox + ID + pills
                     const top = document.createElement('div');
                     top.className = 'flex items-center justify-between gap-2';
 
@@ -2016,29 +2175,32 @@
                     topLeft.appendChild(memSpan);
 
                     const badges = document.createElement('div');
-                    badges.className = 'flex items-center gap-1.5 shrink-0';
+                    badges.className = 'flex items-center gap-1 shrink-0';
+                    const langPill = document.createElement('span');
+                    langPill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full ' + langBadgeClass(g.langCode);
+                    langPill.textContent = langShort(g.langCode);
                     const grp = document.createElement('span');
-                    grp.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full ' +
-                        (g.group === 'Morning' ? 'bg-amber-100 text-amber-900 border border-amber-300' : 'bg-gold/25 text-maroon');
+                    grp.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full ' + (g.group === 'Morning' ? 'bg-amber-100 text-amber-900 border border-amber-300' : 'bg-gold/25 text-maroon');
                     grp.textContent = g.group;
                     const st = document.createElement('span');
-                    st.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full ' +
-                        (g.status === 'Sent' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-50 text-amber-800 border border-amber-200');
+                    st.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full ' + (g.status === 'Sent' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-50 text-amber-800 border border-amber-200');
                     st.textContent = g.status;
+                    badges.appendChild(langPill);
                     badges.appendChild(grp);
                     badges.appendChild(st);
 
                     top.appendChild(topLeft);
                     top.appendChild(badges);
 
-                    // Name & subtitle (respects Hide/Show Phones toggle)
                     const info = document.createElement('div');
+                    const primaryName = pickDisplayName(g);
                     const nameEl = document.createElement('h3');
-                    nameEl.className = 'font-serifGu text-base font-bold text-maroon leading-snug';
-                    nameEl.textContent = g.name || g.englishName || '(No name)';
+                    nameEl.className = (g.langCode === 'hi' ? 'font-hi ' : 'font-serifGu ') + 'text-base font-bold text-maroon leading-snug';
+                    nameEl.textContent = primaryName;
 
                     const subParts = [];
-                    if (g.englishName) subParts.push(g.englishName);
+                    const altNames = Array.from(new Set([g.name, g.hindiName, g.englishName].filter(n => n && n !== primaryName)));
+                    altNames.forEach(n => subParts.push(n));
                     subParts.push(g.phoneValid ? formatPhoneDisplay(g.phone) : 'Missing/invalid phone');
                     if (g.status === 'Sent' && g.sentAt) subParts.push('Sent ' + g.sentAt);
 
@@ -2049,7 +2211,6 @@
                     info.appendChild(nameEl);
                     info.appendChild(subEl);
 
-                    // Action buttons row
                     const actions = document.createElement('div');
                     actions.className = 'pt-2 border-t border-gold/25 flex flex-wrap items-center gap-1.5 mt-auto';
                     const { waLink, toggleStatusBtn, copyBtn, editBtn } = createGuestActions(g, false);
@@ -2066,7 +2227,7 @@
             }
 
             // =========================================================================
-            // SCREEN SWITCHING & LOGIN FLOW
+            // SCREEN SWITCHING
             // =========================================================================
             function showLogin(errorMsg = '') {
                 $('dashboardScreen').classList.add('hidden');
@@ -2098,9 +2259,7 @@
                     applySnapshot(snap);
                     if (!silentToast) showToast('Synced ' + state.guests.length + ' guests.');
                 } catch (err) {
-                    if (!handleAuthErrorIfNeeded(err)) {
-                        showToast('Sync failed: ' + (err.message || err));
-                    }
+                    if (!handleAuthErrorIfNeeded(err)) showToast('Sync failed: ' + (err.message || err));
                 } finally {
                     state.busy = false;
                     $('btnRefresh').textContent = '↻ Sync';
@@ -2112,128 +2271,190 @@
             // MODAL 1: ADD / EDIT GUEST
             // =========================================================================
             function updateModalMsgPreview() {
-                const name = $('fName').value.trim() || $('fEnglishName').value.trim() || 'મહેમાન';
+                const langCode = langLabelToCode(state.formLang);
+                const gu = $('fName').value.trim();
+                const hi = $('fHindiName').value.trim();
+                const en = $('fEnglishName').value.trim();
                 const id = $('fId').value.trim();
                 const group = $('fGroup').value;
-                $('fMsgPreview').textContent = buildMessageText(name, buildInviteLink(id), group);
+
+                const previewName = langCode === 'hi'
+                    ? (hi || en || gu || 'अतिथि')
+                    : (langCode === 'en' ? (en || gu || hi || 'Guest') : (gu || en || hi || 'મહેમાન'));
+
+                $('fMsgPreview').textContent = buildMessageText(previewName, buildInviteLink(id, langCode), group, langCode);
             }
 
             function openGuestModal(guest) {
                 state.editingGuest = guest || null;
                 state.editPhoneRevealed = false;
                 state.guManualEdit = false;
-                clearTimeout(translitDebounceTimer);
-                translitReqSeq++;
-                lastWordTokens = [];
+                state.hiManualEdit = false;
+                clearTimeout(translitTimers.gu);
+                clearTimeout(translitTimers.hi);
+                translitSeq.gu++;
+                translitSeq.hi++;
+
                 $('guSuggestionChips').innerHTML = '';
                 $('guSuggestionChips').classList.add('hidden');
+                $('hiSuggestionChips').innerHTML = '';
+                $('hiSuggestionChips').classList.add('hidden');
                 $('guestFormErr').classList.add('hidden');
                 $('deleteConfirmBox').classList.add('hidden');
 
                 if (guest) {
-                    // Keep Auto OFF when opening Edit so verified Gujarati names are never overwritten accidentally
-                    state.autoTranslit = false;
-                    $('chkAutoTranslit').checked = false;
-                    $('guTranslitStatus').textContent = 'Toggle Auto or click Convert to replace';
+                    // Protect verified names when opening Edit mode
+                    state.autoGu = false;
+                    state.autoHi = false;
+                    $('chkAutoGu').checked = false;
+                    $('chkAutoHi').checked = false;
+                    $('guTranslitStatus').textContent = 'Toggle Auto or click Convert';
+                    $('hiTranslitStatus').textContent = 'Toggle Auto or click Convert';
+
                     $('guestModalTitle').textContent = 'Edit Guest #' + guest.id;
                     $('fId').value = guest.id;
                     $('fPhone').value = guest.phone || guest.rawPhone || '';
                     $('fName').value = guest.name || '';
+                    $('fHindiName').value = guest.hindiName || '';
                     $('fEnglishName').value = guest.englishName || '';
                     $('fMembers').value = guest.members === 'બંને' ? 'બંને' : 'સહપરિવાર';
                     $('fGroup').value = guest.group === 'Morning' ? 'Morning' : 'All';
                     $('fStatus').value = guest.status === 'Sent' ? 'Sent' : 'Pending';
                     $('btnDeleteGuestPrompt').classList.remove('hidden');
+                    syncFormLanguageUI(guest.language || 'Gujarati', false);
                 } else {
-                    // Auto-convert ON by default when adding a new guest
-                    state.autoTranslit = true;
-                    $('chkAutoTranslit').checked = true;
+                    state.autoGu = true;
+                    state.autoHi = false;
+                    $('chkAutoGu').checked = true;
+                    $('chkAutoHi').checked = false;
                     $('guTranslitStatus').textContent = 'Auto-converts from English';
+                    $('hiTranslitStatus').textContent = 'Optional — enable Auto or click Convert';
+
                     $('guestModalTitle').textContent = 'Add New Guest';
                     $('fId').value = state.nextSuggestedId;
                     $('fPhone').value = '';
                     $('fName').value = '';
+                    $('fHindiName').value = '';
                     $('fEnglishName').value = '';
                     $('fMembers').value = 'સહપરિવાર';
                     $('fGroup').value = 'All';
                     $('fStatus').value = 'Pending';
                     $('btnDeleteGuestPrompt').classList.add('hidden');
+                    syncFormLanguageUI('Gujarati', false);
                 }
 
                 syncEditPhoneField();
-                updateModalMsgPreview();
                 $('guestModal').classList.remove('hidden');
             }
 
             function closeGuestModal() {
-                clearTimeout(translitDebounceTimer);
-                translitReqSeq++;
+                clearTimeout(translitTimers.gu);
+                clearTimeout(translitTimers.hi);
+                translitSeq.gu++;
+                translitSeq.hi++;
                 $('guestModal').classList.add('hidden');
                 state.editingGuest = null;
                 state.editPhoneRevealed = false;
                 state.guManualEdit = false;
+                state.hiManualEdit = false;
             }
+
+            // Language selector bindings (dropdown + 1-tap pills)
+            $('fLanguage').addEventListener('change', (e) => syncFormLanguageUI(e.target.value, true));
+            document.querySelectorAll('.form-lang-pill').forEach(btn => {
+                btn.addEventListener('click', () => syncFormLanguageUI(btn.getAttribute('data-form-lang'), true));
+            });
 
             ['fId', 'fGroup'].forEach(id => {
                 $(id).addEventListener('input', updateModalMsgPreview);
                 $(id).addEventListener('change', updateModalMsgPreview);
             });
 
-            // Typing in English triggers debounced Gujarati transliteration when Auto is enabled
+            // Typing in English triggers debounced transliteration for enabled scripts
             $('fEnglishName').addEventListener('input', () => {
                 updateModalMsgPreview();
-                clearTimeout(translitDebounceTimer);
-                if (state.autoTranslit && !state.guManualEdit) {
-                    translitDebounceTimer = setTimeout(() => runAutoTransliteration(false), 280);
-                }
+                ['gu', 'hi'].forEach(script => {
+                    const cfg = TRANSLIT_CONFIG[script];
+                    clearTimeout(translitTimers[script]);
+                    if (state[cfg.autoFlag] && !state[cfg.manualFlag]) {
+                        translitTimers[script] = setTimeout(() => runTransliteration(script, false), 280);
+                    }
+                });
             });
 
-            // Manual edits in the Gujarati field pause auto-overwrite until cleared or Convert is clicked
+            // Manual edits pause auto-overwrite for that specific script
             $('fName').addEventListener('input', () => {
                 const hasText = $('fName').value.trim().length > 0;
                 state.guManualEdit = hasText;
                 $('guSuggestionChips').classList.add('hidden');
-                $('guTranslitStatus').textContent = hasText
-                    ? 'Edited manually'
-                    : (state.autoTranslit ? 'Auto-converts from English' : '');
+                $('guTranslitStatus').textContent = hasText ? 'Edited manually' : (state.autoGu ? 'Auto-converts from English' : '');
+                updateModalMsgPreview();
+            });
+            $('fHindiName').addEventListener('input', () => {
+                const hasText = $('fHindiName').value.trim().length > 0;
+                state.hiManualEdit = hasText;
+                $('hiSuggestionChips').classList.add('hidden');
+                $('hiTranslitStatus').textContent = hasText ? 'Edited manually' : (state.autoHi ? 'Auto-converts from English' : '');
                 updateModalMsgPreview();
             });
 
-            $('chkAutoTranslit').addEventListener('change', () => {
-                state.autoTranslit = $('chkAutoTranslit').checked;
-                if (state.autoTranslit) {
+            // Auto checkboxes & 1-click Convert buttons
+            $('chkAutoGu').addEventListener('change', () => {
+                state.autoGu = $('chkAutoGu').checked;
+                if (state.autoGu) {
                     state.guManualEdit = false;
-                    if ($('fEnglishName').value.trim()) {
-                        runAutoTransliteration(true);
-                    } else {
-                        $('guTranslitStatus').textContent = 'Auto-converts from English';
-                    }
+                    if ($('fEnglishName').value.trim()) runTransliteration('gu', true);
+                    else $('guTranslitStatus').textContent = 'Auto-converts from English';
                 } else {
-                    clearTimeout(translitDebounceTimer);
+                    clearTimeout(translitTimers.gu);
                     $('guTranslitStatus').textContent = 'Auto paused';
+                }
+            });
+            $('chkAutoHi').addEventListener('change', () => {
+                state.autoHi = $('chkAutoHi').checked;
+                if (state.autoHi) {
+                    state.hiManualEdit = false;
+                    if ($('fEnglishName').value.trim()) runTransliteration('hi', true);
+                    else $('hiTranslitStatus').textContent = 'Auto-converts from English';
+                } else {
+                    clearTimeout(translitTimers.hi);
+                    $('hiTranslitStatus').textContent = 'Auto paused';
                 }
             });
 
             $('btnConvertToGu').addEventListener('click', () => {
-                clearTimeout(translitDebounceTimer);
+                clearTimeout(translitTimers.gu);
                 if (!$('fEnglishName').value.trim()) {
                     showToast('Type an English name first to convert.');
                     $('fEnglishName').focus();
                     return;
                 }
                 state.guManualEdit = false;
-                runAutoTransliteration(true);
+                runTransliteration('gu', true);
+            });
+            $('btnConvertToHi').addEventListener('click', () => {
+                clearTimeout(translitTimers.hi);
+                if (!$('fEnglishName').value.trim()) {
+                    showToast('Type an English name first to convert.');
+                    $('fEnglishName').focus();
+                    return;
+                }
+                state.hiManualEdit = false;
+                runTransliteration('hi', true);
             });
 
             $('guestForm').addEventListener('submit', async (e) => {
                 e.preventDefault();
-                clearTimeout(translitDebounceTimer);
+                clearTimeout(translitTimers.gu);
+                clearTimeout(translitTimers.hi);
                 const errEl = $('guestFormErr');
                 errEl.classList.add('hidden');
 
                 const idVal = $('fId').value.trim();
                 const nameVal = $('fName').value.trim();
+                const hindiVal = $('fHindiName').value.trim();
                 const englishVal = $('fEnglishName').value.trim();
+                const languageVal = normalizeLanguageLabel($('fLanguage').value);
                 const phoneVal = normalizePhone($('fPhone').value);
 
                 if (!idVal) {
@@ -2241,8 +2462,18 @@
                     errEl.classList.remove('hidden');
                     return;
                 }
-                if (!nameVal) {
-                    errEl.textContent = 'Gujarati Guest Name is required.';
+                if (languageVal === 'Gujarati' && !nameVal) {
+                    errEl.textContent = 'Gujarati Name (Col B) is required for Gujarati invitations.';
+                    errEl.classList.remove('hidden');
+                    return;
+                }
+                if (languageVal === 'Hindi' && !hindiVal && !englishVal) {
+                    errEl.textContent = 'Hindi Name (Col M) or English Name is required for Hindi invitations.';
+                    errEl.classList.remove('hidden');
+                    return;
+                }
+                if (languageVal === 'English' && !englishVal) {
+                    errEl.textContent = 'English Name (Col H) is required for English invitations.';
                     errEl.classList.remove('hidden');
                     return;
                 }
@@ -2250,7 +2481,9 @@
                 const guestPayload = {
                     id: idVal,
                     name: nameVal,
+                    hindiName: hindiVal,
                     englishName: englishVal,
+                    language: languageVal,
                     phone: phoneVal,
                     members: $('fMembers').value,
                     group: $('fGroup').value,
@@ -2273,7 +2506,7 @@
                     applySnapshot(snap);
                     const wasEdit = Boolean(state.editingGuest);
                     closeGuestModal();
-                    showToast(wasEdit ? ('Updated guest #' + idVal) : ('Added guest #' + idVal + ' ✓'));
+                    showToast(wasEdit ? ('Updated guest #' + idVal) : ('Added #' + idVal + ' (' + languageVal + ') ✓'));
                 } catch (err) {
                     if (!handleAuthErrorIfNeeded(err)) {
                         errEl.textContent = err.message || 'Could not save guest.';
@@ -2285,14 +2518,8 @@
                 }
             });
 
-            $('btnDeleteGuestPrompt').addEventListener('click', () => {
-                $('deleteConfirmBox').classList.remove('hidden');
-            });
-
-            $('btnCancelDelete').addEventListener('click', () => {
-                $('deleteConfirmBox').classList.add('hidden');
-            });
-
+            $('btnDeleteGuestPrompt').addEventListener('click', () => $('deleteConfirmBox').classList.remove('hidden'));
+            $('btnCancelDelete').addEventListener('click', () => $('deleteConfirmBox').classList.add('hidden'));
             $('btnConfirmDelete').addEventListener('click', async () => {
                 if (!state.editingGuest) return;
                 const target = state.editingGuest;
@@ -2300,10 +2527,7 @@
                 btn.disabled = true;
                 btn.textContent = 'Deleting…';
                 try {
-                    const snap = await apiCall('deleteGuest', {
-                        row: target.row,
-                        expectedId: target.id
-                    });
+                    const snap = await apiCall('deleteGuest', { row: target.row, expectedId: target.id });
                     applySnapshot(snap);
                     closeGuestModal();
                     showToast('Deleted guest #' + target.id + '.');
@@ -2325,7 +2549,7 @@
             });
 
             // =========================================================================
-            // MODAL 2: SAFE 4-STEP WHATSAPP SEND QUEUE
+            // MODAL 2: SAFE 4-STEP WHATSAPP SEND QUEUE (Multilingual)
             // =========================================================================
             function showQueueStep(stepId) {
                 ['qStepSelect', 'qStepConfirm', 'qStepRun', 'qStepDone'].forEach(id => {
@@ -2339,33 +2563,31 @@
                     if (mode === 'pending') return g.status === 'Pending';
                     if (mode === 'pendingAll') return g.status === 'Pending' && g.group === 'All';
                     if (mode === 'pendingMorning') return g.status === 'Pending' && g.group === 'Morning';
+                    if (mode === 'pendingGu') return g.status === 'Pending' && g.langCode === 'gu';
+                    if (mode === 'pendingHi') return g.status === 'Pending' && g.langCode === 'hi';
+                    if (mode === 'pendingEn') return g.status === 'Pending' && g.langCode === 'en';
                     return false;
                 });
-                if (skipSent) {
-                    list = list.filter(g => g.status !== 'Sent');
-                }
-                const valid = [];
-                const invalid = [];
-                list.forEach(g => {
-                    if (g.phoneValid) valid.push(g);
-                    else invalid.push(g);
-                });
+                if (skipSent) list = list.filter(g => g.status !== 'Sent');
+                const valid = [], invalid = [];
+                list.forEach(g => { if (g.phoneValid) valid.push(g); else invalid.push(g); });
                 return { valid, invalid };
             }
 
             function renderQueueSelectStep() {
                 const skipSent = $('qChkSkipSent').checked;
                 if (state.qMode === 'checked' && getQueueBatch('checked', skipSent).valid.length === 0) {
-                    if (getQueueBatch('pending', skipSent).valid.length > 0) {
-                        state.qMode = 'pending';
-                    }
+                    if (getQueueBatch('pending', skipSent).valid.length > 0) state.qMode = 'pending';
                 }
 
                 const defs = [
                     { key: 'checked', label: 'Checked guests (Col K)' },
                     { key: 'pending', label: 'All Pending guests' },
                     { key: 'pendingAll', label: 'Pending — Event: All' },
-                    { key: 'pendingMorning', label: 'Pending — Morning Only' }
+                    { key: 'pendingMorning', label: 'Pending — Morning Only' },
+                    { key: 'pendingGu', label: 'Pending — Gujarati (GU)' },
+                    { key: 'pendingHi', label: 'Pending — Hindi (HI)' },
+                    { key: 'pendingEn', label: 'Pending — English (EN)' }
                 ];
 
                 const wrap = $('qModeList');
@@ -2376,16 +2598,13 @@
                     const row = document.createElement('button');
                     row.type = 'button';
                     const active = state.qMode === d.key;
-                    row.className = 'w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border text-left transition-colors ' +
-                        (active
-                            ? 'bg-cream border-maroon ring-1 ring-maroon/25'
-                            : 'bg-white hover:bg-cream/60 border-gold/50');
+                    row.className = 'w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-left transition-colors ' +
+                        (active ? 'bg-cream border-maroon ring-1 ring-maroon/25' : 'bg-white hover:bg-cream/60 border-gold/50');
 
                     const left = document.createElement('span');
                     left.className = 'flex items-center gap-2 font-semibold text-maroon text-xs sm:text-sm';
                     const dot = document.createElement('span');
-                    dot.className = 'w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 ' +
-                        (active ? 'border-maroon' : 'border-gray-400');
+                    dot.className = 'w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 ' + (active ? 'border-maroon' : 'border-gray-400');
                     if (active) {
                         const inner = document.createElement('span');
                         inner.className = 'w-2 h-2 rounded-full bg-maroon';
@@ -2412,9 +2631,7 @@
                 const cur = getQueueBatch(state.qMode, skipSent);
                 const warn = $('qSelectWarn');
                 if (cur.valid.length === 0) {
-                    warn.textContent = state.qMode === 'checked'
-                        ? 'No eligible checked guests with valid phone numbers. Check guests first or switch to All Pending.'
-                        : 'No eligible pending guests with valid WhatsApp numbers in this filter.';
+                    warn.textContent = 'No eligible guests with valid WhatsApp numbers in this filter.';
                     warn.classList.remove('hidden');
                     $('btnQReview').disabled = true;
                     $('btnQReview').textContent = 'Review & Confirm →';
@@ -2423,15 +2640,13 @@
                     $('btnQReview').disabled = false;
                     $('btnQReview').textContent = 'Review ' + cur.valid.length + (cur.valid.length === 1 ? ' Guest →' : ' Guests →');
                 }
-
                 showQueueStep('qStepSelect');
             }
 
             function updateQueueTestLink() {
-                const raw = $('qTestPhone').value;
-                const norm = normalizePhone(raw);
+                const norm = normalizePhone($('qTestPhone').value);
                 const useWeb = $('chkUseWeb').checked;
-                const sampleMsg = state.qList[0] ? state.qList[0].messageText : buildMessageText('ટેસ્ટ', BASE_INVITE_URL, 'All');
+                const sampleMsg = state.qList[0] ? state.qList[0].messageText : buildMessageText('ટેસ્ટ', BASE_INVITE_URL, 'All', 'gu');
                 const link = $('qTestLink');
                 const hint = $('qTestHint');
 
@@ -2450,9 +2665,7 @@
 
             function updateQueueConfirmGate() {
                 const isMulti = state.qList.length >= 2;
-                const ready = isMulti
-                    ? ($('qConfirmType').value.trim().toUpperCase() === 'SEND')
-                    : $('qChkSingleConfirm').checked;
+                const ready = isMulti ? ($('qConfirmType').value.trim().toUpperCase() === 'SEND') : $('qChkSingleConfirm').checked;
                 $('btnQStart').disabled = !ready;
             }
 
@@ -2462,17 +2675,15 @@
                 state.qSkippedInvalid = res.invalid;
                 if (state.qList.length === 0) return;
 
-                let allCnt = 0;
-                let mornCnt = 0;
-                let alreadySentCnt = 0;
+                let allCnt = 0, mornCnt = 0, guCnt = 0, hiCnt = 0, enCnt = 0, alreadySentCnt = 0;
                 state.qList.forEach(g => {
-                    if (g.group === 'Morning') mornCnt++;
-                    else allCnt++;
+                    if (g.group === 'Morning') mornCnt++; else allCnt++;
+                    if (g.langCode === 'hi') hiCnt++; else if (g.langCode === 'en') enCnt++; else guCnt++;
                     if (g.status === 'Sent') alreadySentCnt++;
                 });
 
                 $('qConfirmSummary').textContent = 'Ready to queue ' + state.qList.length + (state.qList.length === 1 ? ' guest' : ' guests');
-                $('qConfirmBreakdown').textContent = allCnt + ' All • ' + mornCnt + ' Morning';
+                $('qConfirmBreakdown').textContent = allCnt + ' All • ' + mornCnt + ' Morning  |  ' + guCnt + ' GU • ' + hiCnt + ' HI • ' + enCnt + ' EN';
 
                 const listEl = $('qConfirmList');
                 listEl.innerHTML = '';
@@ -2481,10 +2692,10 @@
                     li.className = 'py-1 flex items-center justify-between gap-2';
                     const s1 = document.createElement('span');
                     s1.className = 'font-medium text-maroon truncate';
-                    s1.textContent = '#' + g.id + ' ' + (g.name || g.englishName);
+                    s1.textContent = '#' + g.id + ' ' + pickDisplayName(g);
                     const s2 = document.createElement('span');
                     s2.className = 'text-gray-500 shrink-0';
-                    s2.textContent = g.group + (g.status === 'Sent' ? ' • Sent' : '');
+                    s2.textContent = langShort(g.langCode) + ' • ' + g.group + (g.status === 'Sent' ? ' • Sent' : '');
                     li.appendChild(s1);
                     li.appendChild(s2);
                     listEl.appendChild(li);
@@ -2497,12 +2708,8 @@
                 }
 
                 const warns = [];
-                if (state.qSkippedInvalid.length > 0) {
-                    warns.push(state.qSkippedInvalid.length + ' guest(s) skipped due to missing/invalid phone number.');
-                }
-                if (alreadySentCnt > 0) {
-                    warns.push('Warning: ' + alreadySentCnt + ' guest(s) in this batch are ALREADY marked Sent.');
-                }
+                if (state.qSkippedInvalid.length > 0) warns.push(state.qSkippedInvalid.length + ' guest(s) skipped due to missing/invalid phone number.');
+                if (alreadySentCnt > 0) warns.push('Warning: ' + alreadySentCnt + ' guest(s) in this batch are ALREADY marked Sent.');
                 if (warns.length) {
                     $('qConfirmWarns').textContent = warns.join(' ');
                     $('qConfirmWarns').classList.remove('hidden');
@@ -2548,14 +2755,16 @@
                 $('qrProgBar').style.width = pct + '%';
 
                 $('qrId').textContent = '#' + g.id;
+                $('qrLang').textContent = langShort(g.langCode);
+                $('qrLang').className = 'text-[10px] font-bold px-2 py-0.5 rounded-full ' + langBadgeClass(g.langCode);
                 $('qrGroup').textContent = g.group;
                 const isSentNow = Boolean(state.qMarkedIds[g.id]) || g.status === 'Sent';
                 $('qrStatus').textContent = isSentNow ? 'Sent' : 'Pending';
-                $('qrStatus').className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full ' +
-                    (isSentNow ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800');
+                $('qrStatus').className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full ' + (isSentNow ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800');
 
-                $('qrName').textContent = g.name || g.englishName || 'Guest';
-                $('qrSub').textContent = (g.englishName ? g.englishName + ' • ' : '') + formatPhoneDisplay(g.phone) + ' • ' + g.members;
+                $('qrName').textContent = pickDisplayName(g);
+                $('qrName').className = (g.langCode === 'hi' ? 'font-hi ' : 'font-serifGu ') + 'text-lg font-bold text-maroon';
+                $('qrSub').textContent = g.language + ' • ' + formatPhoneDisplay(g.phone) + ' • ' + g.members;
 
                 if (isSentNow) {
                     $('qrAlreadyWarn').textContent = 'Already marked Sent' + (g.sentAt ? ' on ' + g.sentAt : '') + ' — skip unless re-sending intentionally.';
@@ -2571,7 +2780,6 @@
                 $('btnQMarkSent').textContent = state.qMarkedIds[g.id] ? 'Next Guest →' : '2. Mark Sent & Next ✓';
                 $('btnQPrev').disabled = state.qIdx === 0 || state.qSaving;
                 $('qRunErr').classList.add('hidden');
-
                 showQueueStep('qStepRun');
             }
 
@@ -2580,30 +2788,35 @@
                 renderQueueSelectStep();
                 $('queueModal').classList.remove('hidden');
             }
-
             function closeQueueModal() {
                 $('queueModal').classList.add('hidden');
             }
 
             // =========================================================================
-            // MODAL 3: PREVIEW INVITATION (Guest Picker Popup)
+            // MODAL 3: PREVIEW INVITATION (With Auto / GU / HI / EN Language Override)
             // =========================================================================
-            /**
-             * Resolves the currently selected guest (or generic root invite) for previewing.
-             */
+            function resolvePreviewUrl(id, guestLangCode) {
+                const targetCode = state.previewLangOverride === 'auto' ? guestLangCode : state.previewLangOverride;
+                if (!id) {
+                    if (targetCode === 'hi') return BASE_INVITE_URL + '?lang=hi';
+                    if (targetCode === 'en') return BASE_INVITE_URL + '?lang=en';
+                    return BASE_INVITE_URL;
+                }
+                return buildInviteLink(id, targetCode);
+            }
+
             function getPreviewTargetInfo() {
                 if (state.previewSelectedId !== null) {
                     const match = state.guests.find(g => String(g.id) === String(state.previewSelectedId));
                     if (match) {
-                        const url = match.inviteLink || buildInviteLink(match.id);
-                        const desc = '#' + match.id + ' ' + (match.name || match.englishName || 'Guest') +
-                            ' — ' + match.members + ' • ' + match.group;
+                        const url = resolvePreviewUrl(match.id, match.langCode);
+                        const desc = '#' + match.id + ' ' + pickDisplayName(match) + ' — ' + langShort(match.langCode) + ' • ' + match.group;
                         return { label: desc, url, isGeneric: false };
                     }
                 }
                 return {
                     label: 'Generic Invitation (No Guest Name)',
-                    url: BASE_INVITE_URL,
+                    url: resolvePreviewUrl(null, 'gu'),
                     isGeneric: true
                 };
             }
@@ -2613,55 +2826,56 @@
                 $('previewSelectedLabel').textContent = target.label;
                 $('previewSelectedUrl').textContent = target.url;
                 $('btnLaunchInvite').href = target.url;
+                $('btnOpenGenericInvite').href = resolvePreviewUrl(null, 'gu');
 
-                const genericBtn = $('btnSelectGenericInvite');
+                document.querySelectorAll('.plang-btn').forEach(btn => {
+                    const active = btn.getAttribute('data-plang') === state.previewLangOverride;
+                    btn.className = 'plang-btn px-2 py-0.5 rounded-md transition-colors ' +
+                        (active ? 'bg-maroon text-ivory' : 'text-maroon hover:bg-cream');
+                });
+
+                const genericRow = $('genericInviteRow');
                 const genericDot = $('genericRadioDot');
                 if (target.isGeneric) {
-                    genericBtn.className = 'w-full shrink-0 flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-left transition-colors bg-cream border-maroon ring-1 ring-maroon/25';
+                    genericRow.className = 'w-full shrink-0 flex items-center justify-between gap-2 px-3 py-2 rounded-xl border transition-colors bg-cream border-maroon ring-1 ring-maroon/25';
                     genericDot.className = 'w-3.5 h-3.5 rounded-full border-2 border-maroon flex items-center justify-center shrink-0';
                     genericDot.innerHTML = '<span class="w-2 h-2 rounded-full bg-maroon"></span>';
                 } else {
-                    genericBtn.className = 'w-full shrink-0 flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-left transition-colors bg-white hover:bg-cream border-gold/55';
+                    genericRow.className = 'w-full shrink-0 flex items-center justify-between gap-2 px-3 py-2 rounded-xl border transition-colors bg-white hover:bg-cream border-gold/55';
                     genericDot.className = 'w-3.5 h-3.5 rounded-full border-2 border-gray-400 flex items-center justify-center shrink-0';
                     genericDot.innerHTML = '';
                 }
             }
 
-            /**
-             * Renders the filterable guest selection rows inside the Preview Invitation modal.
-             */
-            function renderInvitePreviewList() {
+            function renderInvitePreviewList(resetScroll = false) {
                 document.querySelectorAll('.pfilter-chip').forEach(btn => {
                     const active = btn.getAttribute('data-pfilter') === state.previewFilter;
                     btn.className = 'pfilter-chip px-2.5 py-1 rounded-full font-semibold border transition-colors ' +
-                        (active
-                            ? 'bg-maroon border-maroon text-ivory shadow-sm'
-                            : 'bg-white hover:bg-cream border-gold/55 text-maroon');
+                        (active ? 'bg-maroon border-maroon text-ivory shadow-sm' : 'bg-white hover:bg-cream border-gold/55 text-maroon');
                 });
 
                 const q = state.previewSearch.trim().toLowerCase();
                 const filtered = state.guests.filter(g => {
                     if (state.previewFilter === 'groupAll' && g.group !== 'All') return false;
                     if (state.previewFilter === 'groupMorning' && g.group !== 'Morning') return false;
-                    if (state.previewFilter === 'pending' && g.status !== 'Pending') return false;
-                    if (state.previewFilter === 'sent' && g.status !== 'Sent') return false;
-
+                    if (state.previewFilter === 'langGu' && g.langCode !== 'gu') return false;
+                    if (state.previewFilter === 'langHi' && g.langCode !== 'hi') return false;
+                    if (state.previewFilter === 'langEn' && g.langCode !== 'en') return false;
                     if (q) {
-                        const hay = [g.id, g.name, g.englishName, g.members, g.group].join(' ').toLowerCase();
+                        const hay = [g.id, g.name, g.hindiName, g.englishName, g.language, g.members, g.group].join(' ').toLowerCase();
                         return hay.includes(q);
                     }
                     return true;
                 });
 
                 const wrap = $('previewGuestList');
+                const prevScrollTop = wrap.scrollTop;
                 wrap.innerHTML = '';
 
                 if (filtered.length === 0) {
                     const empty = document.createElement('div');
                     empty.className = 'rounded-xl bg-white border border-gold/40 px-4 py-6 text-center text-xs text-gray-600';
-                    empty.textContent = state.guests.length === 0
-                        ? 'No guests loaded yet — you can still open the generic invitation above.'
-                        : 'No guests match this search/filter.';
+                    empty.textContent = state.guests.length === 0 ? 'No guests loaded yet — you can still open the generic invitation above.' : 'No guests match this search/filter.';
                     wrap.appendChild(empty);
                     updatePreviewSelectionBar();
                     return;
@@ -2670,23 +2884,19 @@
                 filtered.forEach(g => {
                     const hasId = String(g.id || '').trim().length > 0;
                     const isSelected = hasId && state.previewSelectedId !== null && String(g.id) === String(state.previewSelectedId);
+                    const guestUrl = hasId ? resolvePreviewUrl(g.id, g.langCode) : '';
 
-                    const row = document.createElement('button');
-                    row.type = 'button';
-                    row.disabled = !hasId;
-                    row.className = 'w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-left transition-colors ' +
-                        (!hasId
-                            ? 'bg-gray-50 border-gray-200 opacity-60 cursor-not-allowed'
-                            : (isSelected
-                                ? 'bg-cream border-maroon ring-1 ring-maroon/25'
-                                : 'bg-white hover:bg-cream/65 border-gold/45'));
+                    const row = document.createElement('div');
+                    row.className = 'w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl border transition-colors ' +
+                        (!hasId ? 'bg-gray-50 border-gray-200 opacity-60' : (isSelected ? 'bg-cream border-maroon ring-1 ring-maroon/25' : 'bg-white hover:bg-cream/65 border-gold/45'));
 
-                    const left = document.createElement('span');
-                    left.className = 'flex items-center gap-2 min-w-0';
+                    const selectBtn = document.createElement('button');
+                    selectBtn.type = 'button';
+                    selectBtn.disabled = !hasId;
+                    selectBtn.className = 'flex-1 min-w-0 flex items-center gap-2 text-left' + (hasId ? '' : ' cursor-not-allowed');
 
                     const dot = document.createElement('span');
-                    dot.className = 'w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 ' +
-                        (isSelected ? 'border-maroon' : 'border-gray-400');
+                    dot.className = 'w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 ' + (isSelected ? 'border-maroon' : 'border-gray-400');
                     if (isSelected) {
                         const inner = document.createElement('span');
                         inner.className = 'w-2 h-2 rounded-full bg-maroon';
@@ -2696,53 +2906,57 @@
                     const textWrap = document.createElement('span');
                     textWrap.className = 'min-w-0';
                     const nameLine = document.createElement('span');
-                    nameLine.className = 'block font-serifGu text-xs sm:text-sm font-bold text-maroon truncate';
-                    nameLine.textContent = (hasId ? '#' + g.id + ' ' : '') + (g.name || g.englishName || '(No name)');
+                    nameLine.className = (g.langCode === 'hi' ? 'font-hi ' : 'font-serifGu ') + 'block text-xs sm:text-sm font-bold text-maroon truncate';
+                    nameLine.textContent = (hasId ? '#' + g.id + ' ' : '') + pickDisplayName(g);
 
                     const metaLine = document.createElement('span');
                     metaLine.className = 'block text-[10px] text-gray-600 truncate';
-                    const parts = [];
-                    if (g.englishName && g.name) parts.push(g.englishName);
-                    parts.push(g.members);
-                    if (!hasId) parts.push('Missing ID');
-                    metaLine.textContent = parts.join(' • ');
+                    metaLine.textContent = [g.language, g.members, !hasId ? 'Missing ID' : ''].filter(Boolean).join(' • ');
 
                     textWrap.appendChild(nameLine);
                     textWrap.appendChild(metaLine);
-                    left.appendChild(dot);
-                    left.appendChild(textWrap);
-
-                    const badges = document.createElement('span');
-                    badges.className = 'flex items-center gap-1 shrink-0';
-                    const grp = document.createElement('span');
-                    grp.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full ' +
-                        (g.group === 'Morning' ? 'bg-amber-100 text-amber-900 border border-amber-300' : 'bg-gold/25 text-maroon');
-                    grp.textContent = g.group;
-                    const st = document.createElement('span');
-                    st.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full ' +
-                        (g.status === 'Sent' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-50 text-amber-800 border border-amber-200');
-                    st.textContent = g.status;
-                    badges.appendChild(grp);
-                    badges.appendChild(st);
-
-                    row.appendChild(left);
-                    row.appendChild(badges);
+                    selectBtn.appendChild(dot);
+                    selectBtn.appendChild(textWrap);
 
                     if (hasId) {
-                        row.addEventListener('click', () => {
+                        selectBtn.addEventListener('click', () => {
                             state.previewSelectedId = String(g.id);
-                            renderInvitePreviewList();
+                            renderInvitePreviewList(false);
                         });
                     }
+
+                    const rightWrap = document.createElement('div');
+                    rightWrap.className = 'flex items-center gap-1.5 shrink-0';
+
+                    const langPill = document.createElement('span');
+                    langPill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full ' + langBadgeClass(g.langCode);
+                    langPill.textContent = langShort(g.langCode);
+                    rightWrap.appendChild(langPill);
+
+                    if (hasId) {
+                        const openLink = document.createElement('a');
+                        openLink.href = guestUrl;
+                        openLink.target = '_blank';
+                        openLink.rel = 'noopener noreferrer';
+                        openLink.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors whitespace-nowrap ' +
+                            (isSelected ? 'bg-maroon hover:bg-maroon-dark text-ivory shadow-sm' : 'bg-cream hover:bg-maroon hover:text-ivory border border-maroon/30 text-maroon');
+                        openLink.textContent = 'Open ↗';
+                        rightWrap.appendChild(openLink);
+                    }
+
+                    row.appendChild(selectBtn);
+                    row.appendChild(rightWrap);
                     wrap.appendChild(row);
                 });
 
+                wrap.scrollTop = resetScroll ? 0 : prevScrollTop;
                 updatePreviewSelectionBar();
             }
 
             function openInvitePreviewModal(preselectGuestId = null) {
                 state.previewFilter = 'all';
                 state.previewSearch = '';
+                state.previewLangOverride = 'auto';
                 $('previewSearchInput').value = '';
                 $('previewDemoNote').classList.toggle('hidden', !state.demoMode);
 
@@ -2753,19 +2967,18 @@
                     state.previewSelectedId = firstWithId ? String(firstWithId.id) : null;
                 }
 
-                renderInvitePreviewList();
+                renderInvitePreviewList(true);
                 $('invitePreviewModal').classList.remove('hidden');
-                setTimeout(() => {
-                    if ($('previewSearchInput')) $('previewSearchInput').focus();
-                }, 40);
+                if (window.innerWidth >= 640) {
+                    setTimeout(() => { if ($('previewSearchInput')) $('previewSearchInput').focus(); }, 40);
+                }
             }
-
             function closeInvitePreviewModal() {
                 $('invitePreviewModal').classList.add('hidden');
             }
 
             // =========================================================================
-            // EVENT LISTENERS
+            // EVENT LISTENERS (Single clean binding per control)
             // =========================================================================
             $('btnToggleLoginPin').addEventListener('click', () => {
                 const inp = $('pinInput');
@@ -2781,7 +2994,6 @@
 
                 const url = $('apiUrlInput').value.trim();
                 const pin = $('pinInput').value.trim();
-
                 if (!isValidApiUrl(url)) {
                     errEl.textContent = 'Enter a valid Google Apps Script Web App URL starting with https://script.google.com/...';
                     errEl.classList.remove('hidden');
@@ -2796,18 +3008,14 @@
                 const btn = $('btnUnlock');
                 btn.disabled = true;
                 btn.textContent = 'Verifying PIN…';
-
                 state.demoMode = false;
                 state.apiUrl = url;
                 state.pin = pin;
 
                 try {
                     const snap = await apiCall('getGuests');
-                    if ($('chkRememberUrl').checked) {
-                        safeSetStorage(localStorage, STORAGE_API_KEY, url);
-                    } else {
-                        safeRemoveStorage(localStorage, STORAGE_API_KEY);
-                    }
+                    if ($('chkRememberUrl').checked) safeSetStorage(localStorage, STORAGE_API_KEY, url);
+                    else safeRemoveStorage(localStorage, STORAGE_API_KEY);
                     safeSetStorage(sessionStorage, STORAGE_PIN_SESSION, pin);
                     applySnapshot(snap);
                     showDashboard();
@@ -2821,11 +3029,7 @@
             });
 
             $('btnDemoMode').addEventListener('click', loadDemoGuests);
-            $('btnExitDemo').addEventListener('click', () => {
-                state.demoMode = false;
-                showLogin();
-            });
-
+            $('btnExitDemo').addEventListener('click', () => { state.demoMode = false; showLogin(); });
             $('btnLock').addEventListener('click', () => {
                 safeRemoveStorage(sessionStorage, STORAGE_PIN_SESSION);
                 state.pin = '';
@@ -2851,12 +3055,12 @@
                 $('btnToggleTools').setAttribute('aria-expanded', 'false');
             });
             $('btnExportCsv').addEventListener('click', exportGuestsCsv);
+
             $('btnRunSetupPrompt').addEventListener('click', () => {
+                $('formulaConfirmBox').classList.add('hidden');
                 $('setupConfirmBox').classList.remove('hidden');
             });
-            $('btnCancelRunSetup').addEventListener('click', () => {
-                $('setupConfirmBox').classList.add('hidden');
-            });
+            $('btnCancelRunSetup').addEventListener('click', () => $('setupConfirmBox').classList.add('hidden'));
             $('btnConfirmRunSetup').addEventListener('click', async () => {
                 $('setupConfirmBox').classList.add('hidden');
                 const btn = $('btnRunSetupPrompt');
@@ -2864,15 +3068,34 @@
                 try {
                     const snap = await apiCall('runSetup');
                     applySnapshot(snap);
-                    showToast('Sheet dropdowns, Sent At & checkboxes verified ✓');
+                    showToast('Sheet dropdowns, Col L (Language) & Col M (Hindi Name) verified ✓');
                 } catch (err) {
-                    if (!handleAuthErrorIfNeeded(err)) {
-                        showToast('Setup failed: ' + (err.message || err));
-                    }
+                    if (!handleAuthErrorIfNeeded(err)) showToast('Setup failed: ' + (err.message || err));
                 } finally {
                     btn.disabled = false;
                 }
             });
+
+            $('btnUpdateFormulasPrompt').addEventListener('click', () => {
+                $('setupConfirmBox').classList.add('hidden');
+                $('formulaConfirmBox').classList.remove('hidden');
+            });
+            $('btnCancelUpdateFormulas').addEventListener('click', () => $('formulaConfirmBox').classList.add('hidden'));
+            $('btnConfirmUpdateFormulas').addEventListener('click', async () => {
+                $('formulaConfirmBox').classList.add('hidden');
+                const btn = $('btnUpdateFormulasPrompt');
+                btn.disabled = true;
+                try {
+                    const snap = await apiCall('updateFormulas');
+                    applySnapshot(snap);
+                    showToast('Updated multilingual E & F formulas through row ' + (snap.updatedThroughRow || 500) + ' ✓');
+                } catch (err) {
+                    if (!handleAuthErrorIfNeeded(err)) showToast('Formula update failed: ' + (err.message || err));
+                } finally {
+                    btn.disabled = false;
+                }
+            });
+
             $('btnResetApi').addEventListener('click', () => {
                 safeRemoveStorage(localStorage, STORAGE_API_KEY);
                 safeRemoveStorage(sessionStorage, STORAGE_PIN_SESSION);
@@ -2885,15 +3108,13 @@
                 showLogin();
             });
 
-            // Summary Stat Card quick filters
-            document.querySelectorAll('.stat-btn').forEach(btn => {
+            // Quick Filters (Stat cards, language pills, filter chips)
+            document.querySelectorAll('[data-stat-filter]').forEach(btn => {
                 btn.addEventListener('click', () => {
                     state.filter = btn.getAttribute('data-stat-filter') || 'all';
                     renderDashboard();
                 });
             });
-
-            // Filter chips
             document.querySelectorAll('.filter-chip').forEach(btn => {
                 btn.addEventListener('click', () => {
                     state.filter = btn.getAttribute('data-filter') || 'all';
@@ -2901,7 +3122,6 @@
                 });
             });
 
-            // Search input
             $('searchInput').addEventListener('input', (e) => {
                 state.search = e.target.value;
                 renderDashboard();
@@ -2912,7 +3132,6 @@
                 renderDashboard();
             });
 
-            // Bulk Check / Clear Checks
             $('btnSelectVisible').addEventListener('click', async () => {
                 const visible = getVisibleGuests();
                 if (visible.length === 0) return;
@@ -2947,7 +3166,6 @@
                 }
             });
 
-            // Hide / Show Phones Toggle
             $('btnTogglePhones').addEventListener('click', () => {
                 state.hidePhones = !state.hidePhones;
                 state.editPhoneRevealed = false;
@@ -2957,7 +3175,6 @@
                 showToast(state.hidePhones ? 'Phone numbers hidden.' : 'Phone numbers visible.');
             });
 
-            // Blocks / List View Toggle
             $('btnViewGrid').addEventListener('click', () => {
                 if (state.viewMode === 'grid') return;
                 state.viewMode = 'grid';
@@ -2965,7 +3182,6 @@
                 syncViewModeUI();
                 renderDashboard();
             });
-
             $('btnViewList').addEventListener('click', () => {
                 if (state.viewMode === 'list') return;
                 state.viewMode = 'list';
@@ -2974,29 +3190,22 @@
                 renderDashboard();
             });
 
-            // Inline Show/Hide peek button inside Add/Edit phone input
             $('toggleEditPhoneBtn').addEventListener('click', () => {
                 state.editPhoneRevealed = !state.editPhoneRevealed;
                 syncEditPhoneField();
             });
 
-            // PC web.whatsapp.com Toggle
             $('chkUseWeb').addEventListener('change', () => {
                 safeSetStorage(localStorage, STORAGE_WEB_MODE, $('chkUseWeb').checked ? '1' : '0');
                 renderDashboard();
-                if (!$('qStepConfirm').classList.contains('hidden')) {
-                    updateQueueTestLink();
-                } else if (!$('qStepRun').classList.contains('hidden')) {
-                    renderQueueRunStep();
-                }
+                if (!$('qStepConfirm').classList.contains('hidden')) updateQueueTestLink();
+                else if (!$('qStepRun').classList.contains('hidden')) renderQueueRunStep();
             });
 
-            // Queue Modal Controls
+            // Queue Modal Listeners
             $('btnCloseQueueModal').addEventListener('click', closeQueueModal);
             $('queueModal').addEventListener('click', (e) => {
-                // Only allow backdrop click to dismiss on Select/Done so active sends aren't lost
-                const onRun = !$('qStepRun').classList.contains('hidden');
-                if (e.target === $('queueModal') && !onRun) closeQueueModal();
+                if (e.target === $('queueModal') && $('qStepRun').classList.contains('hidden')) closeQueueModal();
             });
             $('qChkSkipSent').addEventListener('change', renderQueueSelectStep);
             $('btnQReview').addEventListener('click', openQueueConfirmStep);
@@ -3006,40 +3215,27 @@
                 const norm = normalizePhone($('qTestPhone').value);
                 if (isPhoneValid(norm)) {
                     state.testPhone = norm;
-                    apiCall('saveTestPhone', { phone: norm }).catch(() => { /* optional convenience */ });
+                    apiCall('saveTestPhone', { phone: norm }).catch(() => { /* optional */ });
                 }
             });
             $('qConfirmType').addEventListener('input', updateQueueConfirmGate);
             $('qChkSingleConfirm').addEventListener('change', updateQueueConfirmGate);
             $('btnQStart').addEventListener('click', () => {
-                state.qIdx = 0;
-                state.qSentCount = 0;
-                state.qSkipCount = 0;
-                state.qMarkedIds = {};
+                state.qIdx = 0; state.qSentCount = 0; state.qSkipCount = 0; state.qMarkedIds = {};
                 renderQueueRunStep();
             });
-            $('btnQOpenWa').addEventListener('click', () => {
-                $('btnQOpenWa').textContent = 'Opened — Send in WhatsApp ✓';
-            });
+            $('btnQOpenWa').addEventListener('click', () => { $('btnQOpenWa').textContent = 'Opened — Send in WhatsApp ✓'; });
             $('btnQMarkSent').addEventListener('click', async () => {
                 if (state.qSaving) return;
                 const g = state.qList[state.qIdx];
                 if (!g) return;
-                if (state.qMarkedIds[g.id]) {
-                    state.qIdx++;
-                    renderQueueRunStep();
-                    return;
-                }
+                if (state.qMarkedIds[g.id]) { state.qIdx++; renderQueueRunStep(); return; }
                 state.qSaving = true;
                 $('btnQMarkSent').disabled = true;
                 $('btnQMarkSent').textContent = 'Saving…';
                 $('qRunErr').classList.add('hidden');
                 try {
-                    const snap = await apiCall('markSent', {
-                        row: g.row,
-                        expectedId: g.id,
-                        uncheckAfter: true
-                    });
+                    const snap = await apiCall('markSent', { row: g.row, expectedId: g.id, uncheckAfter: true });
                     state.qMarkedIds[g.id] = true;
                     state.qSentCount++;
                     g.status = 'Sent';
@@ -3055,45 +3251,39 @@
                     }
                 } finally {
                     state.qSaving = false;
-                    if (!$('qStepRun').classList.contains('hidden')) {
-                        $('btnQMarkSent').disabled = false;
-                    }
+                    if (!$('qStepRun').classList.contains('hidden')) $('btnQMarkSent').disabled = false;
                 }
             });
-            $('btnQPrev').addEventListener('click', () => {
-                if (state.qIdx > 0 && !state.qSaving) {
-                    state.qIdx--;
-                    renderQueueRunStep();
-                }
-            });
-            $('btnQSkip').addEventListener('click', () => {
-                if (state.qSaving) return;
-                state.qSkipCount++;
-                state.qIdx++;
-                renderQueueRunStep();
-            });
+            $('btnQPrev').addEventListener('click', () => { if (state.qIdx > 0 && !state.qSaving) { state.qIdx--; renderQueueRunStep(); } });
+            $('btnQSkip').addEventListener('click', () => { if (state.qSaving) return; state.qSkipCount++; state.qIdx++; renderQueueRunStep(); });
             $('btnQStop').addEventListener('click', () => renderQueueDoneStep(false));
             $('btnQDoneRestart').addEventListener('click', renderQueueSelectStep);
             $('btnQDoneClose').addEventListener('click', closeQueueModal);
 
-            // Preview Invitation Picker Modal Controls
+            // Preview Invitation Picker Listeners
             $('btnCloseInvitePreview').addEventListener('click', closeInvitePreviewModal);
             $('invitePreviewModal').addEventListener('click', (e) => {
                 if (e.target === $('invitePreviewModal')) closeInvitePreviewModal();
             });
             $('previewSearchInput').addEventListener('input', (e) => {
                 state.previewSearch = e.target.value;
-                renderInvitePreviewList();
+                renderInvitePreviewList(true);
             });
             document.querySelectorAll('.pfilter-chip').forEach(btn => {
                 btn.addEventListener('click', () => {
                     state.previewFilter = btn.getAttribute('data-pfilter') || 'all';
-                    renderInvitePreviewList();
+                    renderInvitePreviewList(true);
+                });
+            });
+            document.querySelectorAll('.plang-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.previewLangOverride = btn.getAttribute('data-plang') || 'auto';
+                    renderInvitePreviewList(false);
                 });
             });
             $('btnSelectGenericInvite').addEventListener('click', () => {
                 state.previewSelectedId = null;
-                renderInvitePreviewList();
+                renderInvitePreviewList(false);
             });
             $('btnCopyPreviewLink').addEventListener('click', () => {
                 const target = getPreviewTargetInfo();
@@ -3101,31 +3291,21 @@
                 showToast(ok ? ('Copied link: ' + (target.isGeneric ? 'Generic invite' : '#' + state.previewSelectedId)) : 'Could not copy link automatically.');
             });
 
-            // Escape closes open modals (Queue modal skipped while actively running)
             document.addEventListener('keydown', (e) => {
                 if (e.key !== 'Escape') return;
-                if (!$('invitePreviewModal').classList.contains('hidden')) {
-                    closeInvitePreviewModal();
-                } else if (!$('guestModal').classList.contains('hidden')) {
-                    closeGuestModal();
-                } else if (!$('queueModal').classList.contains('hidden') && $('qStepRun').classList.contains('hidden')) {
-                    closeQueueModal();
-                }
+                if (!$('invitePreviewModal').classList.contains('hidden')) closeInvitePreviewModal();
+                else if (!$('guestModal').classList.contains('hidden')) closeGuestModal();
+                else if (!$('queueModal').classList.contains('hidden') && $('qStepRun').classList.contains('hidden')) closeQueueModal();
             });
 
-            // =========================================================================
-            // INITIALIZE SAVED PREFERENCES & OPTIONAL SESSION RESTORE
-            // =========================================================================
-            // Sync all PDF guide links from the single GUIDE_PDF_URL constant
+            // Initialize preferences & restore session if active
             ['headerGuidePdfLink', 'toolsGuidePdfLink', 'loginGuidePdfLink'].forEach(linkId => {
                 const el = $(linkId);
                 if (el) el.href = GUIDE_PDF_URL;
             });
 
             const savedApi = safeGetStorage(localStorage, STORAGE_API_KEY, '');
-            if (isValidApiUrl(savedApi)) {
-                $('apiUrlInput').value = savedApi;
-            }
+            if (isValidApiUrl(savedApi)) $('apiUrlInput').value = savedApi;
             $('chkUseWeb').checked = safeGetStorage(localStorage, STORAGE_WEB_MODE, '0') === '1';
             state.hidePhones = safeGetStorage(localStorage, STORAGE_HIDE_PHONES, '0') === '1';
             state.viewMode = safeGetStorage(localStorage, STORAGE_VIEW_MODE, 'grid') === 'list' ? 'list' : 'grid';
@@ -3137,10 +3317,7 @@
                 state.apiUrl = savedApi;
                 state.pin = sessionPin;
                 apiCall('getGuests')
-                    .then(snap => {
-                        applySnapshot(snap);
-                        showDashboard();
-                    })
+                    .then(snap => { applySnapshot(snap); showDashboard(); })
                     .catch(() => {
                         safeRemoveStorage(sessionStorage, STORAGE_PIN_SESSION);
                         showLogin('Session expired. Please re-enter your Family PIN.');
